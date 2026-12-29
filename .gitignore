@@ -8,12 +8,12 @@ release/
 .workbuddy-ai/
 .playwright-cli/
 .playwright/
-screenshots/
-test-output/
+/screenshots/
+/test-output/
 *.log
 *.miora
-desktop-*.png
-wechat-*.png
+/desktop-*.png
+/wechat-*.png
 _*.bat
 
 # OS
