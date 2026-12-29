@@ -1949,17 +1949,24 @@ body.is-resizing {
   overflow: hidden;
   background: #f3f4f7;
 }
-.theme-card-preview img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-  display: block;
-  transition: transform 0.3s ease;
+.theme-card-preview { container-type: inline-size; }
+.theme-card-preview .theme-sample {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 200%;
+  min-height: 200%;
+  transform-origin: top left;
+  transform: scale(.5);
+  padding: max(62px, 28cqw) 13cqw 6cqw;
+  font-size: 7.9cqw;
+  line-height: 1.45;
+  pointer-events: none;
+  user-select: none;
 }
-.theme-card:hover .theme-card-preview img {
-  transform: scale(1.035);
-}
+.theme-sample h2 { margin: 0; }
+.theme-sample p { margin: .36em 0; }
+.theme-sample blockquote { margin: 0; padding: .35em .75em; }
+.theme-card:focus-visible { outline: 2px solid var(--primary, #375eb5); outline-offset: 2px; }
 .theme-mood-tag {
   position: absolute;
   left: 8px;

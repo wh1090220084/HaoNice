@@ -22,7 +22,7 @@
     <path d="M0,-10 C1.5,-3 3,-1.5 10,0 C3,1.5 1.5,3 0,10 C-1.5,3 -3,1.5 -10,0 C-3,-1.5 -1.5,-3 0,-10 Z" fill="#f2c94c"/>
   </g>
 </defs>
-<g opacity="0.48">
+<g opacity="0.19">
   <use href="#f" transform="translate(76 86) rotate(-12) scale(0.92)"/>
   <use href="#b" transform="translate(212 62) rotate(18) scale(0.72)"/>
   <use href="#f" transform="translate(226 224) rotate(12) scale(0.78)"/>

@@ -867,9 +867,10 @@
     --nice-link: #2f6fd0;
     --nice-img-radius: 12px;
     background-color: #f8fbff;
-    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22300%22%20viewBox%3D%220%200%20300%20300%22%3E%20%3Cdefs%3E%20%3Cg%20id%3D%22whale%22%3E%20%3Cpath%20d%3D%22M-28%2C4%20C-26%2C-12%20-8%2C-19%208%2C-15%20C20%2C-12%2026%2C-2%2027%2C4%20C30%2C0%2036%2C-6%2042%2C-5%20C40%2C1%2037%2C6%2032%2C9%20C35%2C12%2037%2C16%2037%2C20%20C30%2C18%2024%2C14%2020%2C10%20C12%2C19%200%2C22%20-12%2C19%20C-23%2C16%20-29%2C11%20-28%2C4%20Z%22%20fill%3D%22%23c7e2ff%22%20stroke%3D%22%236fa2e0%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3Cpath%20d%3D%22M-19%2C8%20C-9%2C13%203%2C13%2011%2C9%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.9%22%2F%3E%20%3Ccircle%20cx%3D%22-14%22%20cy%3D%22-1%22%20r%3D%222.2%22%20fill%3D%22%2336578f%22%2F%3E%20%3Cpath%20d%3D%22M-9%2C-18%20C-8%2C-24%20-3%2C-27%202%2C-26%20M-3%2C-24%20C-1%2C-30%204%2C-32%208%2C-30%22%20fill%3D%22none%22%20stroke%3D%22%238fc1ff%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%20%3Ccircle%20cx%3D%22-23%22%20cy%3D%223%22%20r%3D%222.6%22%20fill%3D%22%23ffd7de%22%20opacity%3D%220.9%22%2F%3E%20%3C%2Fg%3E%20%3Cg%20id%3D%22bow%22%3E%20%3Cpath%20d%3D%22M0%2C0%20L-10%2C-6%20L-10%2C6%20Z%20M0%2C0%20L10%2C-6%20L10%2C6%20Z%22%20fill%3D%22%23e4c98f%22%20stroke%3D%22%23c9a86a%22%20stroke-width%3D%221.4%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3Ccircle%20cx%3D%220%22%20cy%3D%220%22%20r%3D%222.6%22%20fill%3D%22%23f3e2bd%22%20stroke%3D%22%23c9a86a%22%20stroke-width%3D%221.2%22%2F%3E%20%3C%2Fg%3E%20%3Cg%20id%3D%22spark%22%3E%20%3Cpath%20d%3D%22M0%2C-8%20C1.2%2C-3%202.6%2C-1.2%208%2C0%20C2.6%2C1.2%201.2%2C3%200%2C8%20C-1.2%2C3%20-2.6%2C1.2%20-8%2C0%20C-2.6%2C-1.2%20-1.2%2C-3%200%2C-8%20Z%22%20fill%3D%22%23e4c98f%22%2F%3E%20%3C%2Fg%3E%20%3C%2Fdefs%3E%20%3Cg%20opacity%3D%220.55%22%3E%20%3Cpath%20d%3D%22M10%2C212%20C22%2C200%2034%2C200%2046%2C212%20M30%2C228%20C42%2C216%2054%2C216%2066%2C228%20M232%2C250%20C244%2C238%20256%2C238%20268%2C250%22%20fill%3D%22none%22%20stroke%3D%22%23a8ccf5%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.65%22%2F%3E%20%3Cuse%20href%3D%22%23whale%22%20transform%3D%22translate(82%2086)%20rotate(-8)%20scale(1.02)%22%2F%3E%20%3Cuse%20href%3D%22%23whale%22%20transform%3D%22translate(224%20206)%20rotate(9)%20scale(0.72)%22%2F%3E%20%3Cuse%20href%3D%22%23bow%22%20transform%3D%22translate(228%2062)%20rotate(10)%20scale(1.05)%22%2F%3E%20%3Cuse%20href%3D%22%23bow%22%20transform%3D%22translate(44%20244)%20rotate(-8)%20scale(0.9)%22%2F%3E%20%3Cuse%20href%3D%22%23spark%22%20transform%3D%22translate(168%20154)%20scale(0.95)%22%2F%3E%20%3Cuse%20href%3D%22%23spark%22%20transform%3D%22translate(18%20152)%20scale(0.6)%22%2F%3E%20%3Cuse%20href%3D%22%23spark%22%20transform%3D%22translate(282%20138)%20scale(0.65)%22%2F%3E%20%3Cuse%20href%3D%22%23spark%22%20transform%3D%22translate(156%2024)%20scale(0.6)%22%2F%3E%20%3Cuse%20href%3D%22%23spark%22%20transform%3D%22translate(148%20284)%20scale(0.65)%22%2F%3E%20%3Ccircle%20cx%3D%2230%22%20cy%3D%2244%22%20r%3D%223.4%22%20fill%3D%22none%22%20stroke%3D%22%239cc4f5%22%20stroke-width%3D%221.8%22%2F%3E%20%3Ccircle%20cx%3D%2246%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%23c7e2ff%22%2F%3E%20%3Ccircle%20cx%3D%22176%22%20cy%3D%22102%22%20r%3D%222.6%22%20fill%3D%22none%22%20stroke%3D%22%239cc4f5%22%20stroke-width%3D%221.6%22%2F%3E%20%3Ccircle%20cx%3D%22188%22%20cy%3D%2290%22%20r%3D%221.7%22%20fill%3D%22%23c7e2ff%22%2F%3E%20%3Ccircle%20cx%3D%22264%22%20cy%3D%22122%22%20r%3D%222.8%22%20fill%3D%22none%22%20stroke%3D%22%239cc4f5%22%20stroke-width%3D%221.6%22%2F%3E%20%3Ccircle%20cx%3D%22132%22%20cy%3D%22246%22%20r%3D%222.2%22%20fill%3D%22%23c7e2ff%22%2F%3E%20%3Ccircle%20cx%3D%22274%22%20cy%3D%2234%22%20r%3D%222.4%22%20fill%3D%22%23e4c98f%22%2F%3E%20%3Ccircle%20cx%3D%22120%22%20cy%3D%22170%22%20r%3D%221.8%22%20fill%3D%22%23c9a86a%22%2F%3E%20%3Ccircle%20cx%3D%2214%22%20cy%3D%22102%22%20r%3D%222%22%20fill%3D%22%23c7e2ff%22%2F%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E");
-    background-repeat: repeat;
-    background-size: 300px 300px;
+    background-image: url("./whale-girl.webp?inline");
+    background-repeat: repeat-y;
+    background-position: center top;
+    background-size: min(84%, 300px) auto;
   }
   .nice-content[data-theme="whale-girl"] h1 {
     display: table;
@@ -966,19 +967,19 @@
     --nice-border: rgba(255, 207, 74, 0.26);
     --nice-muted: #aaa68f;
     --nice-quote-bg: rgba(255, 207, 74, 0.08);
-    --nice-quote-text: #efe7d0;
+    --nice-quote-text: #fff2ce;
     --nice-quote-border: #f2c14e;
     --nice-th-bg: #2b2548;
     --nice-th-color: #ffd76a;
     --nice-td-border: #3d3760;
     --nice-tr-even: rgba(255, 255, 255, 0.025);
-    --nice-code-fg: #ffd66a;
+    --nice-code-fg: #ffdf83;
     --nice-code-bg: rgba(255, 207, 74, 0.12);
     --nice-toc-bg: rgba(255, 207, 74, 0.06);
     --nice-link: #ffd76a;
     --nice-img-radius: 8px;
     background-color: #0b1230;
-    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22300%22%20viewBox%3D%220%200%20300%20300%22%3E%20%3Cdefs%3E%20%3Cg%20id%3D%22s%22%3E%20%3Cpath%20d%3D%22M0%2C-12%20C1.8%2C-4%204%2C-1.8%2012%2C0%20C4%2C1.8%201.8%2C4%200%2C12%20C-1.8%2C4%20-4%2C1.8%20-12%2C0%20C-4%2C-1.8%20-1.8%2C-4%200%2C-12%20Z%22%20fill%3D%22%23ffd66b%22%2F%3E%20%3C%2Fg%3E%20%3Cg%20id%3D%22d%22%3E%20%3Cpath%20d%3D%22M0%2C-7%20C1%2C-2.5%202.5%2C-1%207%2C0%20C2.5%2C1%201%2C2.5%200%2C7%20C-1%2C2.5%20-2.5%2C1%20-7%2C0%20C-2.5%2C-1%20-1%2C-2.5%200%2C-7%20Z%22%20fill%3D%22%23cfe0ff%22%2F%3E%20%3C%2Fg%3E%20%3C%2Fdefs%3E%20%3Cg%20opacity%3D%220.44%22%3E%20%3Cpath%20d%3D%22M34%2C76%20L74%2C56%20L112%2C88%20L98%2C130%20L52%2C142%20Z%22%20fill%3D%22none%22%20stroke%3D%22%237fb2ff%22%20stroke-width%3D%221.2%22%20stroke-dasharray%3D%223%204%22%20opacity%3D%220.58%22%2F%3E%20%3Cpath%20d%3D%22M198%2C114%20C216%2C88%20242%2C70%20278%2C64%20C254%2C78%20234%2C94%20218%2C116%20C240%2C104%20262%2C102%20282%2C108%20C256%2C114%20232%2C126%20212%2C144%20C228%2C138%20244%2C138%20260%2C144%20C234%2C152%20214%2C166%20200%2C182%22%20fill%3D%22none%22%20stroke%3D%22%23ffd66b%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.62%22%2F%3E%20%3Cpath%20d%3D%22M198%2C114%20C184%2C98%20166%2C90%20146%2C90%22%20fill%3D%22none%22%20stroke%3D%22%23ffd66b%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.45%22%2F%3E%20%3Cpath%20d%3D%22M22%2C38%20L58%2C24%20M16%2C50%20L44%2C40%20M40%2C24%20L62%2C16%22%20fill%3D%22none%22%20stroke%3D%22%23cfe0ff%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.5%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(34%2076)%20scale(0.65)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(74%2056)%20scale(0.9)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(112%2088)%20scale(0.55)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(98%20130)%20scale(0.65)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(52%20142)%20scale(0.5)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(198%20114)%20scale(1.05)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(278%2064)%20scale(0.6)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(260%20144)%20scale(0.55)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(232%20208)%20scale(0.95)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(266%20250)%20scale(0.6)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(196%20268)%20scale(0.7)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(38%20228)%20scale(0.8)%22%2F%3E%20%3Cuse%20href%3D%22%23d%22%20transform%3D%22translate(152%20196)%20scale(1.0)%22%2F%3E%20%3Cuse%20href%3D%22%23d%22%20transform%3D%22translate(252%2034)%20scale(1.1)%22%2F%3E%20%3Cuse%20href%3D%22%23d%22%20transform%3D%22translate(14%20160)%20scale(0.8)%22%2F%3E%20%3Cuse%20href%3D%22%23d%22%20transform%3D%22translate(88%20276)%20scale(0.9)%22%2F%3E%20%3Cuse%20href%3D%22%23d%22%20transform%3D%22translate(126%20162)%20scale(0.7)%22%2F%3E%20%3Ccircle%20cx%3D%2220%22%20cy%3D%2268%22%20r%3D%221.5%22%20fill%3D%22%23ffe7a8%22%2F%3E%20%3Ccircle%20cx%3D%22270%22%20cy%3D%22120%22%20r%3D%221.8%22%20fill%3D%22%23cfe0ff%22%2F%3E%20%3Ccircle%20cx%3D%22154%22%20cy%3D%22170%22%20r%3D%221.4%22%20fill%3D%22%23ffe7a8%22%2F%3E%20%3Ccircle%20cx%3D%22240%22%20cy%3D%22184%22%20r%3D%221.2%22%20fill%3D%22%23ffe7a8%22%2F%3E%20%3Ccircle%20cx%3D%22134%22%20cy%3D%22232%22%20r%3D%221.5%22%20fill%3D%22%23cfe0ff%22%2F%3E%20%3Ccircle%20cx%3D%2212%22%20cy%3D%22252%22%20r%3D%221.4%22%20fill%3D%22%23ffe7a8%22%2F%3E%20%3Ccircle%20cx%3D%22118%22%20cy%3D%2218%22%20r%3D%221.3%22%20fill%3D%22%23cfe0ff%22%2F%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22300%22%20viewBox%3D%220%200%20300%20300%22%3E%20%3Cdefs%3E%20%3Cg%20id%3D%22s%22%3E%20%3Cpath%20d%3D%22M0%2C-12%20C1.8%2C-4%204%2C-1.8%2012%2C0%20C4%2C1.8%201.8%2C4%200%2C12%20C-1.8%2C4%20-4%2C1.8%20-12%2C0%20C-4%2C-1.8%20-1.8%2C-4%200%2C-12%20Z%22%20fill%3D%22%23ffd66b%22%2F%3E%20%3C%2Fg%3E%20%3Cg%20id%3D%22d%22%3E%20%3Cpath%20d%3D%22M0%2C-7%20C1%2C-2.5%202.5%2C-1%207%2C0%20C2.5%2C1%201%2C2.5%200%2C7%20C-1%2C2.5%20-2.5%2C1%20-7%2C0%20C-2.5%2C-1%20-1%2C-2.5%200%2C-7%20Z%22%20fill%3D%22%23cfe0ff%22%2F%3E%20%3C%2Fg%3E%20%3C%2Fdefs%3E%20%3Cg%20opacity%3D%220.23%22%3E%20%3Cpath%20d%3D%22M34%2C76%20L74%2C56%20L112%2C88%20L98%2C130%20L52%2C142%20Z%22%20fill%3D%22none%22%20stroke%3D%22%237fb2ff%22%20stroke-width%3D%221.2%22%20stroke-dasharray%3D%223%204%22%20opacity%3D%220.58%22%2F%3E%20%3Cpath%20d%3D%22M198%2C114%20C216%2C88%20242%2C70%20278%2C64%20C254%2C78%20234%2C94%20218%2C116%20C240%2C104%20262%2C102%20282%2C108%20C256%2C114%20232%2C126%20212%2C144%20C228%2C138%20244%2C138%20260%2C144%20C234%2C152%20214%2C166%20200%2C182%22%20fill%3D%22none%22%20stroke%3D%22%23ffd66b%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.62%22%2F%3E%20%3Cpath%20d%3D%22M198%2C114%20C184%2C98%20166%2C90%20146%2C90%22%20fill%3D%22none%22%20stroke%3D%22%23ffd66b%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.45%22%2F%3E%20%3Cpath%20d%3D%22M22%2C38%20L58%2C24%20M16%2C50%20L44%2C40%20M40%2C24%20L62%2C16%22%20fill%3D%22none%22%20stroke%3D%22%23cfe0ff%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.5%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(34%2076)%20scale(0.65)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(74%2056)%20scale(0.9)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(112%2088)%20scale(0.55)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(98%20130)%20scale(0.65)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(52%20142)%20scale(0.5)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(198%20114)%20scale(1.05)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(278%2064)%20scale(0.6)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(260%20144)%20scale(0.55)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(232%20208)%20scale(0.95)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(266%20250)%20scale(0.6)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(196%20268)%20scale(0.7)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(38%20228)%20scale(0.8)%22%2F%3E%20%3Cuse%20href%3D%22%23d%22%20transform%3D%22translate(152%20196)%20scale(1.0)%22%2F%3E%20%3Cuse%20href%3D%22%23d%22%20transform%3D%22translate(252%2034)%20scale(1.1)%22%2F%3E%20%3Cuse%20href%3D%22%23d%22%20transform%3D%22translate(14%20160)%20scale(0.8)%22%2F%3E%20%3Cuse%20href%3D%22%23d%22%20transform%3D%22translate(88%20276)%20scale(0.9)%22%2F%3E%20%3Cuse%20href%3D%22%23d%22%20transform%3D%22translate(126%20162)%20scale(0.7)%22%2F%3E%20%3Ccircle%20cx%3D%2220%22%20cy%3D%2268%22%20r%3D%221.5%22%20fill%3D%22%23ffe7a8%22%2F%3E%20%3Ccircle%20cx%3D%22270%22%20cy%3D%22120%22%20r%3D%221.8%22%20fill%3D%22%23cfe0ff%22%2F%3E%20%3Ccircle%20cx%3D%22154%22%20cy%3D%22170%22%20r%3D%221.4%22%20fill%3D%22%23ffe7a8%22%2F%3E%20%3Ccircle%20cx%3D%22240%22%20cy%3D%22184%22%20r%3D%221.2%22%20fill%3D%22%23ffe7a8%22%2F%3E%20%3Ccircle%20cx%3D%22134%22%20cy%3D%22232%22%20r%3D%221.5%22%20fill%3D%22%23cfe0ff%22%2F%3E%20%3Ccircle%20cx%3D%2212%22%20cy%3D%22252%22%20r%3D%221.4%22%20fill%3D%22%23ffe7a8%22%2F%3E%20%3Ccircle%20cx%3D%22118%22%20cy%3D%2218%22%20r%3D%221.3%22%20fill%3D%22%23cfe0ff%22%2F%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E");
     background-repeat: repeat;
     background-size: 300px 300px;
   }
@@ -1071,11 +1072,11 @@
     --nice-primary: #e94b3c;
     --nice-text: #3b3324;
     --nice-heading: #241c0c;
-    --nice-strong: #d9482f;
+    --nice-strong: #cc442c;
     --nice-soft: #fff7d1;
     --nice-bg: #fffdf5;
     --nice-border: #eadfbf;
-    --nice-muted: #8a7d63;
+    --nice-muted: #7c7059;
     --nice-quote-bg: #fff7d1;
     --nice-quote-text: #4a3f28;
     --nice-quote-border: #e94b3c;
@@ -1089,7 +1090,7 @@
     --nice-link: #c43c2d;
     --nice-img-radius: 10px;
     background-color: #fffdf5;
-    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22300%22%20viewBox%3D%220%200%20300%20300%22%3E%20%3Cdefs%3E%20%3Cg%20id%3D%22f%22%3E%20%3Cpath%20d%3D%22M-28%2C-16%20C-38%2C-34%20-46%2C-52%20-44%2C-64%20C-42%2C-70%20-34%2C-66%20-28%2C-56%20C-20%2C-43%20-14%2C-30%20-10%2C-20%20Z%22%20fill%3D%22%23ffe066%22%20stroke%3D%22%23d9b23a%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3Cpath%20d%3D%22M-44%2C-64%20C-42%2C-70%20-34%2C-66%20-28%2C-56%20C-25%2C-50%20-22%2C-45%20-20%2C-40%20C-28%2C-42%20-38%2C-52%20-44%2C-64%20Z%22%20fill%3D%22%234a3d28%22%2F%3E%20%3Cpath%20d%3D%22M28%2C-16%20C38%2C-34%2046%2C-52%2044%2C-64%20C42%2C-70%2034%2C-66%2028%2C-56%20C20%2C-43%2014%2C-30%2010%2C-20%20Z%22%20fill%3D%22%23ffe066%22%20stroke%3D%22%23d9b23a%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3Cpath%20d%3D%22M44%2C-64%20C42%2C-70%2034%2C-66%2028%2C-56%20C25%2C-50%2022%2C-45%2020%2C-40%20C28%2C-42%2038%2C-52%2044%2C-64%20Z%22%20fill%3D%22%234a3d28%22%2F%3E%20%3Cellipse%20cx%3D%220%22%20cy%3D%220%22%20rx%3D%2235%22%20ry%3D%2229%22%20fill%3D%22%23ffe270%22%20stroke%3D%22%23d9b23a%22%20stroke-width%3D%222.2%22%2F%3E%20%3Ccircle%20cx%3D%22-14%22%20cy%3D%22-4%22%20r%3D%224.4%22%20fill%3D%22%234a3d28%22%2F%3E%20%3Ccircle%20cx%3D%22-15.4%22%20cy%3D%22-5.6%22%20r%3D%221.4%22%20fill%3D%22%23fffdf5%22%2F%3E%20%3Ccircle%20cx%3D%2214%22%20cy%3D%22-4%22%20r%3D%224.4%22%20fill%3D%22%234a3d28%22%2F%3E%20%3Ccircle%20cx%3D%2212.6%22%20cy%3D%22-5.6%22%20r%3D%221.4%22%20fill%3D%22%23fffdf5%22%2F%3E%20%3Ccircle%20cx%3D%22-22%22%20cy%3D%229%22%20r%3D%227.2%22%20fill%3D%22%23ff8f80%22%2F%3E%20%3Ccircle%20cx%3D%2222%22%20cy%3D%229%22%20r%3D%227.2%22%20fill%3D%22%23ff8f80%22%2F%3E%20%3Cellipse%20cx%3D%220%22%20cy%3D%224%22%20rx%3D%221.8%22%20ry%3D%221.3%22%20fill%3D%22%238a6a3a%22%2F%3E%20%3Cpath%20d%3D%22M0%2C5.5%20C-2%2C9%20-6%2C9.5%20-8%2C7%20M0%2C5.5%20C2%2C9%206%2C9.5%208%2C7%22%20fill%3D%22none%22%20stroke%3D%22%238a6a3a%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%2F%3E%20%3C%2Fg%3E%20%3Cg%20id%3D%22b%22%3E%20%3Cpath%20d%3D%22M4%2C-34%20L-18%2C-2%20L-4%2C-2%20L-14%2C34%20L20%2C-8%20L5%2C-8%20Z%22%20fill%3D%22%23ffe066%22%20stroke%3D%22%23d9b23a%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3C%2Fg%3E%20%3Cg%20id%3D%22s%22%3E%20%3Cpath%20d%3D%22M0%2C-10%20C1.5%2C-3%203%2C-1.5%2010%2C0%20C3%2C1.5%201.5%2C3%200%2C10%20C-1.5%2C3%20-3%2C1.5%20-10%2C0%20C-3%2C-1.5%20-1.5%2C-3%200%2C-10%20Z%22%20fill%3D%22%23f2c94c%22%2F%3E%20%3C%2Fg%3E%20%3C%2Fdefs%3E%20%3Cg%20opacity%3D%220.48%22%3E%20%3Cuse%20href%3D%22%23f%22%20transform%3D%22translate(76%2086)%20rotate(-12)%20scale(0.92)%22%2F%3E%20%3Cuse%20href%3D%22%23b%22%20transform%3D%22translate(212%2062)%20rotate(18)%20scale(0.72)%22%2F%3E%20%3Cuse%20href%3D%22%23f%22%20transform%3D%22translate(226%20224)%20rotate(12)%20scale(0.78)%22%2F%3E%20%3Cuse%20href%3D%22%23b%22%20transform%3D%22translate(62%20226)%20rotate(-16)%20scale(0.66)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(156%20152)%20scale(0.95)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(20%20164)%20scale(0.55)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(284%20156)%20scale(0.6)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(152%2018)%20scale(0.55)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(150%20286)%20scale(0.6)%22%2F%3E%20%3Ccircle%20cx%3D%22182%22%20cy%3D%22112%22%20r%3D%222.2%22%20fill%3D%22%23f2c94c%22%2F%3E%20%3Ccircle%20cx%3D%2240%22%20cy%3D%2242%22%20r%3D%222.4%22%20fill%3D%22%23f2c94c%22%2F%3E%20%3Ccircle%20cx%3D%22272%22%20cy%3D%22272%22%20r%3D%222.4%22%20fill%3D%22%23f2c94c%22%2F%3E%20%3Ccircle%20cx%3D%22110%22%20cy%3D%22264%22%20r%3D%222%22%20fill%3D%22%23f2c94c%22%2F%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22300%22%20viewBox%3D%220%200%20300%20300%22%3E%20%3Cdefs%3E%20%3Cg%20id%3D%22f%22%3E%20%3Cpath%20d%3D%22M-28%2C-16%20C-38%2C-34%20-46%2C-52%20-44%2C-64%20C-42%2C-70%20-34%2C-66%20-28%2C-56%20C-20%2C-43%20-14%2C-30%20-10%2C-20%20Z%22%20fill%3D%22%23ffe066%22%20stroke%3D%22%23d9b23a%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3Cpath%20d%3D%22M-44%2C-64%20C-42%2C-70%20-34%2C-66%20-28%2C-56%20C-25%2C-50%20-22%2C-45%20-20%2C-40%20C-28%2C-42%20-38%2C-52%20-44%2C-64%20Z%22%20fill%3D%22%234a3d28%22%2F%3E%20%3Cpath%20d%3D%22M28%2C-16%20C38%2C-34%2046%2C-52%2044%2C-64%20C42%2C-70%2034%2C-66%2028%2C-56%20C20%2C-43%2014%2C-30%2010%2C-20%20Z%22%20fill%3D%22%23ffe066%22%20stroke%3D%22%23d9b23a%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3Cpath%20d%3D%22M44%2C-64%20C42%2C-70%2034%2C-66%2028%2C-56%20C25%2C-50%2022%2C-45%2020%2C-40%20C28%2C-42%2038%2C-52%2044%2C-64%20Z%22%20fill%3D%22%234a3d28%22%2F%3E%20%3Cellipse%20cx%3D%220%22%20cy%3D%220%22%20rx%3D%2235%22%20ry%3D%2229%22%20fill%3D%22%23ffe270%22%20stroke%3D%22%23d9b23a%22%20stroke-width%3D%222.2%22%2F%3E%20%3Ccircle%20cx%3D%22-14%22%20cy%3D%22-4%22%20r%3D%224.4%22%20fill%3D%22%234a3d28%22%2F%3E%20%3Ccircle%20cx%3D%22-15.4%22%20cy%3D%22-5.6%22%20r%3D%221.4%22%20fill%3D%22%23fffdf5%22%2F%3E%20%3Ccircle%20cx%3D%2214%22%20cy%3D%22-4%22%20r%3D%224.4%22%20fill%3D%22%234a3d28%22%2F%3E%20%3Ccircle%20cx%3D%2212.6%22%20cy%3D%22-5.6%22%20r%3D%221.4%22%20fill%3D%22%23fffdf5%22%2F%3E%20%3Ccircle%20cx%3D%22-22%22%20cy%3D%229%22%20r%3D%227.2%22%20fill%3D%22%23ff8f80%22%2F%3E%20%3Ccircle%20cx%3D%2222%22%20cy%3D%229%22%20r%3D%227.2%22%20fill%3D%22%23ff8f80%22%2F%3E%20%3Cellipse%20cx%3D%220%22%20cy%3D%224%22%20rx%3D%221.8%22%20ry%3D%221.3%22%20fill%3D%22%238a6a3a%22%2F%3E%20%3Cpath%20d%3D%22M0%2C5.5%20C-2%2C9%20-6%2C9.5%20-8%2C7%20M0%2C5.5%20C2%2C9%206%2C9.5%208%2C7%22%20fill%3D%22none%22%20stroke%3D%22%238a6a3a%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%2F%3E%20%3C%2Fg%3E%20%3Cg%20id%3D%22b%22%3E%20%3Cpath%20d%3D%22M4%2C-34%20L-18%2C-2%20L-4%2C-2%20L-14%2C34%20L20%2C-8%20L5%2C-8%20Z%22%20fill%3D%22%23ffe066%22%20stroke%3D%22%23d9b23a%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3C%2Fg%3E%20%3Cg%20id%3D%22s%22%3E%20%3Cpath%20d%3D%22M0%2C-10%20C1.5%2C-3%203%2C-1.5%2010%2C0%20C3%2C1.5%201.5%2C3%200%2C10%20C-1.5%2C3%20-3%2C1.5%20-10%2C0%20C-3%2C-1.5%20-1.5%2C-3%200%2C-10%20Z%22%20fill%3D%22%23f2c94c%22%2F%3E%20%3C%2Fg%3E%20%3C%2Fdefs%3E%20%3Cg%20opacity%3D%220.19%22%3E%20%3Cuse%20href%3D%22%23f%22%20transform%3D%22translate(76%2086)%20rotate(-12)%20scale(0.92)%22%2F%3E%20%3Cuse%20href%3D%22%23b%22%20transform%3D%22translate(212%2062)%20rotate(18)%20scale(0.72)%22%2F%3E%20%3Cuse%20href%3D%22%23f%22%20transform%3D%22translate(226%20224)%20rotate(12)%20scale(0.78)%22%2F%3E%20%3Cuse%20href%3D%22%23b%22%20transform%3D%22translate(62%20226)%20rotate(-16)%20scale(0.66)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(156%20152)%20scale(0.95)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(20%20164)%20scale(0.55)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(284%20156)%20scale(0.6)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(152%2018)%20scale(0.55)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(150%20286)%20scale(0.6)%22%2F%3E%20%3Ccircle%20cx%3D%22182%22%20cy%3D%22112%22%20r%3D%222.2%22%20fill%3D%22%23f2c94c%22%2F%3E%20%3Ccircle%20cx%3D%2240%22%20cy%3D%2242%22%20r%3D%222.4%22%20fill%3D%22%23f2c94c%22%2F%3E%20%3Ccircle%20cx%3D%22272%22%20cy%3D%22272%22%20r%3D%222.4%22%20fill%3D%22%23f2c94c%22%2F%3E%20%3Ccircle%20cx%3D%22110%22%20cy%3D%22264%22%20r%3D%222%22%20fill%3D%22%23f2c94c%22%2F%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E");
     background-repeat: repeat;
     background-size: 300px 300px;
   }
@@ -1182,6 +1183,8 @@
      主题：橙心
      ========================================================= */
   .nice-content[data-theme="orange"] {
+    --nice-link: #b8554a;
+    --nice-muted: #6d7481;
     --nice-primary: #ef6f60;
     --nice-text: #3a3f4a;
     --nice-heading: #1f2329;
@@ -1191,8 +1194,8 @@
     --nice-quote-bg: #fff8f7;
     --nice-quote-border: #ef6f60;
     --nice-th-bg: #ef6f60;
-    --nice-th-color: #ffffff;
-    --nice-code-fg: #d95545;
+    --nice-th-color: #2b2b2b;
+    --nice-code-fg: #b8483b;
     --nice-code-bg: #fff1ee;
     --nice-tr-even: #fffbfa;
   }
@@ -1230,6 +1233,7 @@
      主题：姹紫
      ========================================================= */
   .nice-content[data-theme="purple"] {
+    --nice-muted: #6d7481;
     --nice-primary: #7c4dff;
     --nice-text: #403d55;
     --nice-heading: #2c2547;
@@ -1276,17 +1280,19 @@
      主题：嫩青
      ========================================================= */
   .nice-content[data-theme="tender-green"] {
+    --nice-link: #208174;
+    --nice-muted: #6d7481;
     --nice-primary: #2aa896;
     --nice-text: #3d4a48;
     --nice-heading: #1f3a36;
-    --nice-strong: #1f9d8b;
+    --nice-strong: #1a8273;
     --nice-soft: #f1faf8;
     --nice-border: #d6efea;
     --nice-quote-bg: #f4fbf9;
     --nice-quote-border: #47c1a8;
     --nice-th-bg: #e9f8f5;
-    --nice-th-color: #1f8f82;
-    --nice-code-fg: #1f9d8b;
+    --nice-th-color: #1b7b70;
+    --nice-code-fg: #187c6e;
     --nice-code-bg: #edf9f6;
     --nice-tr-even: #f9fdfc;
   }
@@ -1315,17 +1321,19 @@
      主题：绿意
      ========================================================= */
   .nice-content[data-theme="green"] {
+    --nice-link: #278358;
+    --nice-muted: #6d7481;
     --nice-primary: #35b378;
     --nice-text: #474d52;
     --nice-heading: #1f3a2d;
-    --nice-strong: #2ea86d;
+    --nice-strong: #248355;
     --nice-soft: #f2faf6;
     --nice-border: #d5ecdf;
     --nice-quote-bg: #f5fbf8;
     --nice-quote-border: #35b378;
     --nice-th-bg: #35b378;
-    --nice-th-color: #ffffff;
-    --nice-code-fg: #2ea86d;
+    --nice-th-color: #333333;
+    --nice-code-fg: #227e52;
     --nice-code-bg: #edf9f2;
     --nice-toc-bg: #f5fbf8;
   }
@@ -1354,17 +1362,19 @@
      主题：红绯
      ========================================================= */
   .nice-content[data-theme="red"] {
+    --nice-link: #ce4038;
+    --nice-muted: #6d7481;
     --nice-primary: #e8483f;
     --nice-text: #3f3f3f;
     --nice-heading: #262626;
-    --nice-strong: #f83929;
+    --nice-strong: #da3224;
     --nice-soft: #fff5f4;
     --nice-border: #f1d7d4;
     --nice-quote-bg: #f7f7f7;
     --nice-quote-border: #e8483f;
     --nice-th-bg: #dbd9d8;
     --nice-th-color: #353535;
-    --nice-code-fg: #f83929;
+    --nice-code-fg: #ce2f22;
     --nice-code-bg: #f3f3f3;
     --nice-toc-bg: #faf7f7;
   }
@@ -1397,6 +1407,8 @@
      主题：蓝莹
      ========================================================= */
   .nice-content[data-theme="blue"] {
+    --nice-link: #3371d6;
+    --nice-muted: #6d7481;
     --nice-primary: #3b82f6;
     --nice-text: #2f3a4f;
     --nice-heading: #172b4d;
@@ -1441,17 +1453,19 @@
      主题：兰青
      ========================================================= */
   .nice-content[data-theme="orchid"] {
+    --nice-link: #008276;
+    --nice-muted: #6d7481;
     --nice-primary: #009688;
     --nice-text: #333b3a;
     --nice-heading: #123f3a;
-    --nice-strong: #009688;
+    --nice-strong: #008276;
     --nice-soft: #f0f8f7;
     --nice-border: #d0e7e4;
     --nice-quote-bg: #f2f8f7;
     --nice-quote-border: #009688;
     --nice-th-bg: #009688;
-    --nice-th-color: #ffffff;
-    --nice-code-fg: #009688;
+    --nice-th-color: #1a1a1a;
+    --nice-code-fg: #007c71;
     --nice-code-bg: #edf7f6;
     --nice-toc-bg: #f2f8f7;
   }
@@ -1481,6 +1495,8 @@
      主题：山吹
      ========================================================= */
   .nice-content[data-theme="yamabuki"] {
+    --nice-link: #9c6921;
+    --nice-muted: #6d7481;
     --nice-primary: #d9922e;
     --nice-text: #4a4238;
     --nice-heading: #352b1f;
@@ -1491,7 +1507,7 @@
     --nice-quote-border: #f0b24a;
     --nice-th-bg: #fdf3e2;
     --nice-th-color: #5a4324;
-    --nice-code-fg: #9b6e23;
+    --nice-code-fg: #906621;
     --nice-code-bg: #fff4e0;
     --nice-toc-bg: #fffaf1;
   }
@@ -1519,6 +1535,7 @@
      主题：极简黑
      ========================================================= */
   .nice-content[data-theme="minimal-black"] {
+    --nice-muted: #6d7481;
     --nice-primary: #111111;
     --nice-text: #262626;
     --nice-heading: #000000;
@@ -1572,6 +1589,8 @@
      主题：前端之巅同款
      ========================================================= */
   .nice-content[data-theme="top-dev"] {
+    --nice-link: #b8554a;
+    --nice-muted: #6d7481;
     --nice-primary: #ef6f60;
     --nice-text: #3a3a3a;
     --nice-heading: #ef6f60;
@@ -1582,7 +1601,7 @@
     --nice-quote-border: #ef6f60;
     --nice-th-bg: #f5f5f5;
     --nice-th-color: #1a1a1a;
-    --nice-code-fg: #3c70c6;
+    --nice-code-fg: #396abc;
     --nice-code-bg: #eef2f8;
     --nice-radius: 0px;
     --nice-toc-bg: #faf8f8;
@@ -1618,17 +1637,19 @@
      主题：极客黑
      ========================================================= */
   .nice-content[data-theme="geek-black"] {
+    --nice-link: #b8564a;
+    --nice-muted: #6d7481;
     --nice-primary: #ef7060;
     --nice-text: #383c44;
     --nice-heading: #1f2329;
-    --nice-strong: #ef7060;
+    --nice-strong: #b8564a;
     --nice-soft: #f6f6f7;
     --nice-border: #e5e6ea;
     --nice-quote-bg: #f6f6f7;
     --nice-quote-border: #ef7060;
     --nice-th-bg: #2b2f36;
     --nice-th-color: #ffffff;
-    --nice-code-fg: #ef7060;
+    --nice-code-fg: #ac5145;
     --nice-code-bg: #f2f3f5;
     --nice-tr-even: #fafafb;
     --nice-toc-bg: #f7f7f8;
@@ -1662,6 +1683,8 @@
      主题：蔷薇紫
      ========================================================= */
   .nice-content[data-theme="rose-purple"] {
+    --nice-link: #8356e7;
+    --nice-muted: #6d7481;
     --nice-primary: #8b5cf6;
     --nice-text: #46424f;
     --nice-heading: #3b2a63;
@@ -1702,17 +1725,19 @@
      主题：萌绿
      ========================================================= */
   .nice-content[data-theme="sprout"] {
+    --nice-link: #18854b;
+    --nice-muted: #6d7481;
     --nice-primary: #1fa85f;
     --nice-text: #3f4a44;
     --nice-heading: #16884a;
-    --nice-strong: #1a9a56;
+    --nice-strong: #16844a;
     --nice-soft: #f1fbf5;
     --nice-border: #d3f0e0;
     --nice-quote-bg: #f4fcf7;
     --nice-quote-border: #34d17c;
     --nice-th-bg: #eafaf1;
-    --nice-th-color: #16884a;
-    --nice-code-fg: #1fa85f;
+    --nice-th-color: #147e45;
+    --nice-code-fg: #177e47;
     --nice-code-bg: #edf9f2;
     --nice-toc-bg: #f5fcf8;
   }
@@ -1744,17 +1769,19 @@
      主题：全栈蓝
      ========================================================= */
   .nice-content[data-theme="fullstack-blue"] {
+    --nice-link: #2a76c6;
+    --nice-muted: #6d7481;
     --nice-primary: #3594f7;
     --nice-text: #3a4556;
     --nice-heading: #153e6d;
-    --nice-strong: #3594f7;
+    --nice-strong: #2a76c6;
     --nice-soft: #f1f8ff;
     --nice-border: #d6e8fb;
     --nice-quote-bg: #eef7ff;
     --nice-quote-border: #3594f7;
     --nice-th-bg: #3594f7;
-    --nice-th-color: #ffffff;
-    --nice-code-fg: #3594f7;
+    --nice-th-color: #292929;
+    --nice-code-fg: #2870bc;
     --nice-code-bg: #eef6ff;
     --nice-td-border: #cfe4fa;
     --nice-tr-even: #f8fbff;
@@ -1787,6 +1814,7 @@
      主题：橙蓝风
      ========================================================= */
   .nice-content[data-theme="orange-blue"] {
+    --nice-muted: #6d7481;
     --nice-primary: #2c5cc5;
     --nice-text: #424b5d;
     --nice-heading: #1f2a44;
@@ -1797,7 +1825,7 @@
     --nice-quote-border: #eb6161;
     --nice-th-bg: #eef3fb;
     --nice-th-color: #1f2a44;
-    --nice-code-fg: #eb6161;
+    --nice-code-fg: #b54b4b;
     --nice-code-bg: #fff0ef;
     --nice-td-border: #e2e8f2;
     --nice-toc-bg: #f7f9fc;
@@ -1834,6 +1862,8 @@
      主题：明黄
      ========================================================= */
   .nice-content[data-theme="amber"] {
+    --nice-link: #9b6a00;
+    --nice-muted: #6d7481;
     --nice-primary: #c98a00;
     --nice-text: #2e2c28;
     --nice-heading: #16150f;
@@ -1844,7 +1874,7 @@
     --nice-quote-border: #ffc300;
     --nice-th-bg: #1f1f1f;
     --nice-th-color: #ffc300;
-    --nice-code-fg: #a86b00;
+    --nice-code-fg: #996100;
     --nice-code-bg: #fff3c9;
     --nice-td-border: #ece2c6;
     --nice-tr-even: #fffdf6;
@@ -1895,13 +1925,13 @@
     --nice-border: #3c305f;
     --nice-muted: #9d94bd;
     --nice-quote-bg: rgba(167, 139, 250, 0.12);
-    --nice-quote-text: #d3cbea;
+    --nice-quote-text: #e2dbfc;
     --nice-quote-border: #a78bfa;
     --nice-th-bg: #2b2149;
     --nice-th-color: #efe6ff;
     --nice-td-border: #3c305f;
     --nice-tr-even: rgba(255, 255, 255, 0.025);
-    --nice-code-fg: #ffd166;
+    --nice-code-fg: #ffda80;
     --nice-code-bg: rgba(167, 139, 250, 0.16);
     --nice-toc-bg: rgba(167, 139, 250, 0.08);
     --nice-link: #c4b5fd;
@@ -1936,17 +1966,19 @@
      主题：萌粉
      ========================================================= */
   .nice-content[data-theme="pink"] {
+    --nice-link: #d92776;
+    --nice-muted: #6d7481;
     --nice-primary: #db2777;
     --nice-text: #4a3f47;
     --nice-heading: #9d174d;
-    --nice-strong: #ec4899;
+    --nice-strong: #c93d82;
     --nice-soft: #fff5fa;
     --nice-border: #f9d6e8;
     --nice-quote-bg: #fff5fa;
     --nice-quote-border: #f472b6;
     --nice-th-bg: #fce7f3;
     --nice-th-color: #9d174d;
-    --nice-code-fg: #db2777;
+    --nice-code-fg: #ce2570;
     --nice-code-bg: #fdf2f8;
     --nice-td-border: #f8d7e7;
     --nice-tr-even: #fffafd;
@@ -2002,7 +2034,7 @@
     --nice-th-color: #ffffff;
     --nice-td-border: #2c2f3b;
     --nice-tr-even: rgba(255, 255, 255, 0.02);
-    --nice-code-fg: #f4569d;
+    --nice-code-fg: #ff91c3;
     --nice-code-bg: rgba(244, 86, 157, 0.12);
     --nice-toc-bg: #1d1f27;
     --nice-link: #f4569d;
@@ -2043,13 +2075,13 @@
     --nice-border: rgba(255, 255, 255, 0.14);
     --nice-muted: #91a9cc;
     --nice-quote-bg: rgba(90, 169, 255, 0.12);
-    --nice-quote-text: #d2e3fa;
+    --nice-quote-text: #e5f0ff;
     --nice-quote-border: #5aa9ff;
     --nice-th-bg: rgba(90, 169, 255, 0.24);
     --nice-th-color: #ffffff;
     --nice-td-border: rgba(255, 255, 255, 0.15);
     --nice-tr-even: rgba(255, 255, 255, 0.03);
-    --nice-code-fg: #8fd0ff;
+    --nice-code-fg: #b2e0ff;
     --nice-code-bg: rgba(90, 169, 255, 0.16);
     --nice-toc-bg: rgba(90, 169, 255, 0.1);
     --nice-link: #7cc0ff;
@@ -2084,16 +2116,18 @@
      主题：草原绿
      ========================================================= */
   .nice-content[data-theme="grassland"] {
+    --nice-link: #348403;
+    --nice-muted: #6d7481;
     --nice-primary: #399003;
     --nice-text: #3f4a39;
     --nice-heading: #235c02;
-    --nice-strong: #399003;
+    --nice-strong: #348403;
     --nice-soft: #f3f9ed;
     --nice-border: #d9e9cb;
     --nice-quote-bg: #f7fbf2;
     --nice-quote-border: #399003;
     --nice-th-bg: #399003;
-    --nice-th-color: #ffffff;
+    --nice-th-color: #0f0f0f;
     --nice-code-fg: #2f7c02;
     --nice-code-bg: #f0f8e8;
     --nice-td-border: #d7e8c8;
@@ -2132,17 +2166,19 @@
      主题：科技蓝
      ========================================================= */
   .nice-content[data-theme="tech-blue"] {
+    --nice-link: #0c77ca;
+    --nice-muted: #6d7481;
     --nice-primary: #0e8aeb;
     --nice-text: #2e3a4a;
     --nice-heading: #123e66;
-    --nice-strong: #0e88eb;
+    --nice-strong: #0c76cc;
     --nice-soft: #f2f9ff;
     --nice-border: #d6e8f8;
     --nice-quote-bg: #f2f8fe;
     --nice-quote-border: #0e8aeb;
     --nice-th-bg: #e8f4fd;
-    --nice-th-color: #0b6fc0;
-    --nice-code-fg: #0e8aeb;
+    --nice-th-color: #0b6ebe;
+    --nice-code-fg: #0b70be;
     --nice-code-bg: #edf6fe;
     --nice-td-border: #d6e7f6;
     --nice-tr-even: #f8fbff;
@@ -2171,17 +2207,19 @@
      主题：WeFormat
      ========================================================= */
   .nice-content[data-theme="weformat"] {
+    --nice-link: #de2e02;
+    --nice-muted: #6d7481;
     --nice-primary: #ff3502;
     --nice-text: #2b2b2b;
     --nice-heading: #141414;
-    --nice-strong: #ff3502;
+    --nice-strong: #de2e02;
     --nice-soft: #fff4f0;
     --nice-border: #f0ded8;
     --nice-quote-bg: #f6f6f6;
     --nice-quote-border: #ff3502;
     --nice-th-bg: #f6f2ea;
     --nice-th-color: #141414;
-    --nice-code-fg: #ff3502;
+    --nice-code-fg: #d12b02;
     --nice-code-bg: #f8f5ec;
     --nice-td-border: #e9e1d5;
     --nice-tr-even: #fcfaf6;
@@ -2216,6 +2254,8 @@
      主题：简
      ========================================================= */
   .nice-content[data-theme="simple"] {
+    --nice-link: #bb5614;
+    --nice-muted: #6d7481;
     --nice-primary: #e46918;
     --nice-text: #333333;
     --nice-heading: #111111;
@@ -2226,7 +2266,7 @@
     --nice-quote-border: #e46918;
     --nice-th-bg: #f5f5f5;
     --nice-th-color: #111111;
-    --nice-code-fg: #e46918;
+    --nice-code-fg: #ab4f12;
     --nice-code-bg: #efefef;
     --nice-td-border: #e4e4e4;
     --nice-radius: 4px;
@@ -2258,17 +2298,19 @@
      主题：重影
      ========================================================= */
   .nice-content[data-theme="double-shadow"] {
+    --nice-link: #c5437a;
+    --nice-muted: #6d7481;
     --nice-primary: #d94a86;
     --nice-text: #343a4b;
     --nice-heading: #1f2430;
-    --nice-strong: #ff4f79;
+    --nice-strong: #cc3f61;
     --nice-soft: #f6f8ff;
     --nice-border: #cfdcf5;
     --nice-quote-bg: #f8faff;
     --nice-quote-border: #9bbcf2;
     --nice-th-bg: #eef3ff;
     --nice-th-color: #1f2430;
-    --nice-code-fg: #d94a86;
+    --nice-code-fg: #b83f72;
     --nice-code-bg: #f7f0fa;
     --nice-td-border: #cfdcf5;
     --nice-tr-even: #fafbff;
@@ -2319,6 +2361,7 @@
      主题：丘比特忙
      ========================================================= */
   .nice-content[data-theme="cupid"] {
+    --nice-muted: #6d7481;
     --nice-primary: #6f6ab8;
     --nice-text: #3f3d56;
     --nice-heading: #2f2d46;
@@ -2329,7 +2372,7 @@
     --nice-quote-border: #b8cbe6;
     --nice-th-bg: #eef4ff;
     --nice-th-color: #3f3d56;
-    --nice-code-fg: #6f6ab8;
+    --nice-code-fg: #6864ad;
     --nice-code-bg: #f2f1fb;
     --nice-td-border: #b8cbe6;
     --nice-tr-even: #fafcff;
@@ -2378,6 +2421,7 @@
      主题：奇点
      ========================================================= */
   .nice-content[data-theme="singularity"] {
+    --nice-muted: #6d7481;
     --nice-primary: #3e4ca3;
     --nice-text: #44465e;
     --nice-heading: #2f3b8f;
@@ -2389,7 +2433,7 @@
     --nice-quote-border: #f5b82e;
     --nice-th-bg: #f0f0f0;
     --nice-th-color: #3e4ca3;
-    --nice-code-fg: #9b6e23;
+    --nice-code-fg: #936821;
     --nice-code-bg: #fff9e3;
     --nice-td-border: #e4e2e0;
     --nice-tr-even: #fcfbf8;
@@ -2441,6 +2485,8 @@
      主题：雁栖湖
      ========================================================= */
   .nice-content[data-theme="lakeside"] {
+    --nice-link: #227ba8;
+    --nice-muted: #6d7481;
     --nice-primary: #2584b5;
     --nice-text: #33465a;
     --nice-heading: #1d6f9b;
@@ -2450,7 +2496,7 @@
     --nice-quote-bg: #f6fbfe;
     --nice-quote-border: #2584b5;
     --nice-th-bg: #2584b5;
-    --nice-th-color: #ffffff;
+    --nice-th-color: #0d0d0d;
     --nice-code-fg: #1d6f9b;
     --nice-code-bg: #edf7fc;
     --nice-td-border: #cfe6f3;
@@ -2493,6 +2539,8 @@
      主题：柠檬黄
      ========================================================= */
   .nice-content[data-theme="lemon"] {
+    --nice-link: #9b6a08;
+    --nice-muted: #6d7481;
     --nice-primary: #c98a0a;
     --nice-text: #403a32;
     --nice-heading: #2b2418;
@@ -2503,7 +2551,7 @@
     --nice-quote-border: #f5b82e;
     --nice-th-bg: #fff5d6;
     --nice-th-color: #5a4618;
-    --nice-code-fg: #b37a00;
+    --nice-code-fg: #956500;
     --nice-code-bg: #fff5d6;
     --nice-td-border: #f0e2bd;
     --nice-tr-even: #fffdf8;
@@ -2545,7 +2593,7 @@
     --nice-soft: #f5ead4;
     --nice-bg: #fbf4e4;
     --nice-border: #dfcdae;
-    --nice-muted: #93806a;
+    --nice-muted: #7a6a58;
     --nice-quote-bg: rgba(255, 255, 255, 0.55);
     --nice-quote-text: #5b4a3a;
     --nice-quote-border: #c94f3d;
@@ -2601,4 +2649,18 @@
   .nice-content[data-theme="memo"] hr {
     background-color: #d8c4a4;
   }
+
+  /* 标题和表头内的加粗内容沿用所在色块的前景色。 */
+  .nice-content :is(h1,h2,h3,h4,h5,h6,th) :is(strong,a) { color: inherit; }
+  .nice-content :is(h1,h2,h3,h4) {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+  .nice-content a { word-break: normal; overflow-wrap: anywhere; }
+  .nice-content :is(figcaption,.md-img-caption) { line-height: 1.65; text-wrap: pretty; }
+  .nice-content :is(ul,ol) > li + li { margin-top: .32em; }
+  .nice-content :is(h2,h3) + :is(h3,h4) { margin-top: .95em; }
+  .nice-content :is(h1,h2,h3,h4) { break-after: avoid; }
+  .nice-content :is(.md-figure,.md-img-block) { break-inside: avoid; }
 }

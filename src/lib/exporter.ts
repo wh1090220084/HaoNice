@@ -433,9 +433,9 @@ const normalizeImagesForExport = (root: Element, doc: Document): void => {
 };
 
 const WECHAT_PIKACHU_BG =
-  "radial-gradient(circle at 12px 12px, rgba(255, 205, 40, 0.30) 0, rgba(255, 205, 40, 0.30) 2.5px, transparent 2.8px), linear-gradient(135deg, rgba(255, 217, 59, 0.12) 25%, transparent 25%, transparent 50%, rgba(255, 217, 59, 0.12) 50%, rgba(255, 217, 59, 0.12) 75%, transparent 75%)";
+  "radial-gradient(circle at 12px 12px, rgba(255, 205, 40, 0.17) 0, rgba(255, 205, 40, 0.17) 2.5px, transparent 2.8px), linear-gradient(135deg, rgba(255, 217, 59, 0.055) 25%, transparent 25%, transparent 50%, rgba(255, 217, 59, 0.055) 50%, rgba(255, 217, 59, 0.055) 75%, transparent 75%)";
 const WECHAT_SAINT_BG =
-  "radial-gradient(circle at 10px 12px, rgba(255, 215, 106, 0.45) 0, rgba(255, 215, 106, 0.45) 1.6px, transparent 2px), radial-gradient(circle at 34px 30px, rgba(160, 200, 255, 0.32) 0, rgba(160, 200, 255, 0.32) 1.3px, transparent 1.7px), linear-gradient(135deg, rgba(242, 193, 78, 0.07) 25%, transparent 25%, transparent 50%, rgba(242, 193, 78, 0.07) 50%, rgba(242, 193, 78, 0.07) 75%, transparent 75%)";
+  "radial-gradient(circle at 10px 12px, rgba(255, 215, 106, 0.22) 0, rgba(255, 215, 106, 0.22) 1.6px, transparent 2px), radial-gradient(circle at 34px 30px, rgba(160, 200, 255, 0.18) 0, rgba(160, 200, 255, 0.18) 1.3px, transparent 1.7px), linear-gradient(135deg, rgba(242, 193, 78, 0.035) 25%, transparent 25%, transparent 50%, rgba(242, 193, 78, 0.035) 50%, rgba(242, 193, 78, 0.035) 75%, transparent 75%)";
 const WECHAT_WHALE_BG =
   "radial-gradient(circle at 12px 14px, rgba(111, 168, 232, 0.28) 0, rgba(111, 168, 232, 0.28) 2.4px, transparent 2.8px), radial-gradient(circle at 36px 34px, rgba(201, 168, 106, 0.26) 0, rgba(201, 168, 106, 0.26) 1.6px, transparent 2px), linear-gradient(135deg, rgba(143, 193, 255, 0.14) 25%, transparent 25%, transparent 50%, rgba(143, 193, 255, 0.14) 50%, rgba(143, 193, 255, 0.14) 75%, transparent 75%)";
 

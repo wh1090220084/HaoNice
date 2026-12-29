@@ -7,7 +7,7 @@
     <path d="M0,-7 C1,-2.5 2.5,-1 7,0 C2.5,1 1,2.5 0,7 C-1,2.5 -2.5,1 -7,0 C-2.5,-1 -1,-2.5 0,-7 Z" fill="#cfe0ff"/>
   </g>
 </defs>
-<g opacity="0.44">
+<g opacity="0.23">
   <path d="M34,76 L74,56 L112,88 L98,130 L52,142 Z" fill="none" stroke="#7fb2ff" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.58"/>
   <path d="M198,114 C216,88 242,70 278,64 C254,78 234,94 218,116 C240,104 262,102 282,108 C256,114 232,126 212,144 C228,138 244,138 260,144 C234,152 214,166 200,182" fill="none" stroke="#ffd66b" stroke-width="1.5" stroke-linecap="round" opacity="0.62"/>
   <path d="M198,114 C184,98 166,90 146,90" fill="none" stroke="#ffd66b" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>

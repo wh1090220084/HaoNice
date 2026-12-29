@@ -1,5 +1,5 @@
 import React, {useEffect, useMemo, useState} from "react";
-import {Check, ChevronLeft, ChevronRight, Eye, Heart, Search, Sparkles, X} from "lucide-react";
+import {ChevronLeft, ChevronRight, Eye, Heart, Search, Sparkles, X} from "lucide-react";
 import {Modal} from "./Modal";
 import {THEMES, type Theme, type ThemeMood} from "../lib/themes";
 
@@ -161,14 +161,13 @@ export const ThemeModal: React.FC<ThemeModalProps> = ({
                 aria-label={`使用主题 ${theme.name}`}
               >
                 <div className="theme-card-preview">
-                  <img src={theme.cover} alt={`${theme.name}主题预览`} loading="lazy" draggable={false} />
+                  <div className="nice-content theme-sample" data-theme={theme.id} aria-hidden="true">
+                    <h2>{theme.name}</h2>
+                    <p>浩Nice · <strong>Markdown</strong> / 01</p>
+                    <blockquote>Less noise, more focus.</blockquote>
+                  </div>
                   <span className="theme-mood-tag">{MOOD_LABEL[theme.mood]}</span>
                   {theme.isNew && <span className="theme-new-tag">NEW</span>}
-                  {active && (
-                    <span className="theme-active-tag">
-                      <Check size={12} strokeWidth={3} /> 使用中
-                    </span>
-                  )}
                   <button
                     type="button"
                     className={`theme-fav-btn ${fav ? "is-fav" : ""}`}

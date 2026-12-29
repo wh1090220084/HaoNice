@@ -1,6 +1,6 @@
 /**
  * HaoNice 浩Nice 桌面版端到端测试
- * 默认测试开发目录（electron .）；设置 MN_EXE=release/HaoNice-1.4.2-win32-x64/HaoNice.exe 可测试打包后的真实 exe。
+ * 默认测试开发目录（electron .）；设置 MN_EXE=release/HaoNice-1.4.5-win32-x64/HaoNice.exe 可测试打包后的真实 exe。
  */
 import {_electron as electron} from "playwright-core";
 import fs from "node:fs";
@@ -149,6 +149,8 @@ await page.waitForTimeout(350);
 const themeNames = (await page.locator(".theme-card-name").allInnerTexts()).map((t) => t.trim());
 const themePages = await page.locator(".page-num").count();
 check("主题库包含鲸娘、星矢与皮卡丘（33 套 / 3 页）", themeNames[0] === "鲸娘" && themeNames[1] === "星矢" && themeNames[2] === "皮卡丘" && themePages === 3, `first=${themeNames[0]}, second=${themeNames[1]}, third=${themeNames[2]}, pages=${themePages}`);
+await page.locator(".theme-grid").screenshot({path: path.join(ROOT, "test-output", "theme-gallery.png")});
+check("主题卡片使用实时排版", await page.locator(".theme-card .theme-sample[data-theme] h2").count() === 12);
 // 鲸娘主题
 await page.locator(".theme-card", {hasText: "鲸娘"}).click();
 await page.waitForTimeout(600);
@@ -157,7 +159,8 @@ const whalePreview = await page.locator(".preview-paper .nice-content").evaluate
   const cs = getComputedStyle(el);
   return {bg: cs.backgroundColor, image: cs.backgroundImage, size: cs.backgroundSize, h1: getComputedStyle(el.querySelector("h1")).color};
 });
-check("鲸娘：冰白蓝底 + 鲸鱼平铺 SVG 图案 + 深蓝金边标题", whalePreview.bg === "rgb(248, 251, 255)" && whalePreview.image.includes("data:image/svg+xml") && whalePreview.size === "300px 300px" && whalePreview.h1 === "rgb(255, 255, 255)", `${whalePreview.bg} / ${whalePreview.size}`);
+check("鲸娘：冰白蓝底 + 自适应人物水印 + 深蓝金边标题", whalePreview.bg === "rgb(248, 251, 255)" && whalePreview.image.includes("data:image/webp") && whalePreview.size.includes("84%") && whalePreview.h1 === "rgb(255, 255, 255)", `${whalePreview.bg} / ${whalePreview.size}`);
+await page.locator(".preview-paper").screenshot({path: path.join(ROOT, "test-output", "whale-preview.png")});
 await app.evaluate(({clipboard}) => clipboard.clear());
 await page.locator(".copy-btn").click();
 await page.waitForTimeout(800);
