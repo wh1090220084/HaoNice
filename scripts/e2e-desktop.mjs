@@ -1,6 +1,6 @@
 /**
  * HaoNice 浩Nice 桌面版端到端测试
- * 默认测试开发目录（electron .）；设置 MN_EXE=release/HaoNice-1.3.0-win32-x64/HaoNice.exe 可测试打包后的真实 exe。
+ * 默认测试开发目录（electron .）；设置 MN_EXE=release/HaoNice-1.3.1-win32-x64/HaoNice.exe 可测试打包后的真实 exe。
  */
 import {_electron as electron} from "playwright-core";
 import fs from "node:fs";
@@ -143,7 +143,7 @@ await page.waitForSelector(".theme-modal");
 await page.waitForTimeout(350);
 const themeNames = (await page.locator(".theme-card-name").allInnerTexts()).map((t) => t.trim());
 const themePages = await page.locator(".page-num").count();
-check("主题库包含圣斗士星矢与皮卡丘（32 套 / 3 页）", themeNames[0] === "圣斗士星矢" && themeNames[1] === "皮卡丘" && themePages === 3, `first=${themeNames[0]}, second=${themeNames[1]}, pages=${themePages}`);
+check("主题库包含星矢与皮卡丘（32 套 / 3 页）", themeNames[0] === "星矢" && themeNames[1] === "皮卡丘" && themePages === 3, `first=${themeNames[0]}, second=${themeNames[1]}, pages=${themePages}`);
 await page.locator(".theme-card", {hasText: "皮卡丘"}).click();
 await page.waitForTimeout(500);
 check("应用皮卡丘主题", (await page.locator(".preview-paper .nice-content").getAttribute("data-theme")) === "pikachu");
@@ -170,14 +170,14 @@ check("皮卡丘主题复制改用公众号兼容的 CSS 渐变背景", pikaClip
 await page.locator(".theme-chip").click();
 await page.waitForSelector(".theme-modal");
 await page.waitForTimeout(300);
-await page.locator(".theme-card", {hasText: "圣斗士星矢"}).click();
+await page.locator(".theme-card", {hasText: "星矢"}).click();
 await page.waitForTimeout(600);
-check("应用圣斗士星矢主题", (await page.locator(".preview-paper .nice-content").getAttribute("data-theme")) === "saint-seiya");
+check("应用星矢主题", (await page.locator(".preview-paper .nice-content").getAttribute("data-theme")) === "saint-seiya");
 const seiyaPreview = await page.locator(".preview-paper .nice-content").evaluate((el) => {
   const cs = getComputedStyle(el);
   return {bg: cs.backgroundColor, image: cs.backgroundImage, size: cs.backgroundSize, h1: getComputedStyle(el.querySelector("h1")).color};
 });
-check("圣斗士星矢：深蓝银河底 + 星空 SVG 图案 + 金色标题", seiyaPreview.bg === "rgb(11, 18, 48)" && seiyaPreview.image.includes("data:image/svg+xml") && seiyaPreview.size === "300px 300px" && seiyaPreview.h1 === "rgb(26, 20, 48)", `${seiyaPreview.bg} / ${seiyaPreview.size}`);
+check("星矢：深蓝银河底 + 星空 SVG 图案 + 金色标题", seiyaPreview.bg === "rgb(11, 18, 48)" && seiyaPreview.image.includes("data:image/svg+xml") && seiyaPreview.size === "300px 300px" && seiyaPreview.h1 === "rgb(26, 20, 48)", `${seiyaPreview.bg} / ${seiyaPreview.size}`);
 await app.evaluate(({clipboard}) => clipboard.clear());
 await page.locator(".copy-btn").click();
 await page.waitForTimeout(800);
@@ -188,7 +188,7 @@ const seiyaClipHtml = await page.evaluate(async () => {
   }
   return "";
 });
-check("圣斗士星矢：复制保留金色标题并改用公众号兼容渐变背景", seiyaClipHtml.includes("rgb(255, 215, 106)") && seiyaClipHtml.includes("radial-gradient") && seiyaClipHtml.includes("linear-gradient") && !seiyaClipHtml.includes("data:image/svg+xml") && seiyaClipHtml.includes("44px 44px"), `html=${seiyaClipHtml.length}`);
+check("星矢：复制保留金色标题并改用公众号兼容渐变背景", seiyaClipHtml.includes("rgb(255, 215, 106)") && seiyaClipHtml.includes("radial-gradient") && seiyaClipHtml.includes("linear-gradient") && !seiyaClipHtml.includes("data:image/svg+xml") && seiyaClipHtml.includes("44px 44px"), `html=${seiyaClipHtml.length}`);
 await page.locator(".theme-chip").click();
 await page.waitForSelector(".theme-modal");
 await page.locator(".page-num", {hasText: /^3$/}).click();

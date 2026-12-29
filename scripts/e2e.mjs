@@ -118,7 +118,7 @@ for (let pageNo = 1; pageNo <= 3; pageNo++) {
     appliedThemes.push(`${name}:${themeId}`);
   }
 }
-check("32 套主题全部可应用（含圣斗士星矢、皮卡丘）", appliedThemes.length === 32 && appliedThemes[0] === "圣斗士星矢:saint-seiya" && appliedThemes[1] === "皮卡丘:pikachu", `count=${appliedThemes.length}`);
+check("32 套主题全部可应用（含星矢、皮卡丘）", appliedThemes.length === 32 && appliedThemes[0] === "星矢:saint-seiya" && appliedThemes[1] === "皮卡丘:pikachu", `count=${appliedThemes.length}`);
 fs.writeFileSync(path.join(OUT, "themes-applied.json"), JSON.stringify(appliedThemes, null, 2));
 
 // 切回橙心，方便后续截图与复制验证
