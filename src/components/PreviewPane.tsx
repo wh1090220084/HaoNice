@@ -1,10 +1,9 @@
 import React, {useEffect, useRef} from "react";
 import type {CSSProperties} from "react";
 import type {EditorView} from "@codemirror/view";
-import {ChevronDown, Maximize2, Monitor, Palette, PenLine, Smartphone, Sparkles} from "lucide-react";
+import {Maximize2, Monitor, Palette, PenLine, Smartphone, Sparkles} from "lucide-react";
 import type {AppActions} from "../lib/actions";
 import type {Doc, Settings} from "../lib/types";
-import type {Theme} from "../lib/themes";
 import {copyPlainText} from "../lib/utils";
 
 interface PreviewPaneProps {
@@ -12,7 +11,6 @@ interface PreviewPaneProps {
   settings: Settings;
   actions: AppActions;
   renderedHtml: string;
-  theme: Theme;
   editorRef: React.MutableRefObject<EditorView | null>;
 }
 
@@ -21,7 +19,6 @@ export const PreviewPane: React.FC<PreviewPaneProps> = ({
   settings,
   actions,
   renderedHtml,
-  theme,
   editorRef,
 }) => {
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -121,16 +118,6 @@ export const PreviewPane: React.FC<PreviewPaneProps> = ({
           <span className="preview-sub">公众号效果</span>
         </div>
         <div className="preview-actions">
-          <button
-            type="button"
-            className="preview-theme-chip"
-            onClick={actions.openTheme}
-            title="切换主题"
-          >
-            <span className="theme-dot" style={{backgroundColor: theme.accent}} />
-            <span>{theme.name}</span>
-            <ChevronDown size={12} />
-          </button>
           <div className="device-toggle" role="group" aria-label="预览宽度">
             <button
               type="button"

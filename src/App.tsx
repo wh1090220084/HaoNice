@@ -5,7 +5,6 @@ import {TopBar} from "./components/TopBar";
 import {Sidebar} from "./components/Sidebar";
 import {EditorPane, insertImageFile} from "./components/EditorPane";
 import {PreviewPane} from "./components/PreviewPane";
-import {RightRail} from "./components/RightRail";
 import {ThemeModal} from "./components/ThemeModal";
 import {StyleModal} from "./components/StyleModal";
 import {SettingsModal} from "./components/SettingsModal";
@@ -1251,7 +1250,6 @@ export default function App() {
               settings={settings}
               actions={actions}
               renderedHtml={renderedHtml}
-              theme={activeTheme}
               editorRef={editorRef}
             />
           )}
@@ -1263,9 +1261,6 @@ export default function App() {
           )}
         </div>
 
-        {!focusMode && (
-          <RightRail settings={settings} copying={copying} actions={actions} />
-        )}
       </div>
 
       {/* 隐藏的文件选择器 */}

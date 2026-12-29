@@ -13,12 +13,12 @@
 任选一种方式启动：
 
 1. **双击项目根目录的 `启动 浩Nice.bat`**（中文用户推荐）或 **`Start HaoNice.bat`**（English users）；
-2. 或者直接双击 **`release\HaoNice-1.4.1-win32-x64\HaoNice.exe`**。
+2. 或者直接双击 **`release\HaoNice-1.4.2-win32-x64\HaoNice.exe`**。
 
-> **从 GitHub 下载**：前往 [Releases](https://github.com/wh1090220084/HaoNice/releases/latest) 下载 `HaoNice-1.4.1-win32-x64.zip`，解压后双击其中的 `HaoNice.exe` 即可使用（无需安装 Node.js）。
+> **从 GitHub 下载**：前往 [Releases](https://github.com/wh1090220084/HaoNice/releases/latest) 下载 `HaoNice-1.4.2-win32-x64.zip`，解压后双击其中的 `HaoNice.exe` 即可使用（无需安装 Node.js）。
 
 > - 如果之前版本还开着，请先关闭旧的 MarkNice / HaoNice 窗口，再运行启动脚本；脚本检测到旧进程时会提示先关闭。
-> - `release\HaoNice-1.4.1-win32-x64\` 是完整的绿色版程序目录，可以整体复制到任意位置使用；**不要只单独复制 `HaoNice.exe` 一个文件**，它需要同目录下的资源文件。
+> - `release\HaoNice-1.4.2-win32-x64\` 是完整的绿色版程序目录，可以整体复制到任意位置使用；**不要只单独复制 `HaoNice.exe` 一个文件**，它需要同目录下的资源文件。
 > - 想放到桌面：右键 `HaoNice.exe` → 发送到 → 桌面快捷方式，或右键 `启动 浩Nice.bat` → 发送到 → 桌面快捷方式。
 > - 本程序未购买商业代码签名证书，首次运行如果 Windows SmartScreen 提示“未知发布者”，点击「更多信息 → 仍要运行」即可。
 > - 首次启动约需几秒；再次打开会直接聚焦已运行的窗口（单实例）。
@@ -142,7 +142,7 @@ npm install                 # 安装依赖（Electron 下载较慢时可设置 E
 npm run dev                 # 仅启动前端开发服务器（调试界面用）
 npm run desktop             # 用 Electron 开发模式打开桌面窗口
 npm run build               # 构建前端到 dist/
-npm run desktop:build       # 构建并重新打包 release/HaoNice-1.4.1-win32-x64/HaoNice.exe
+npm run desktop:build       # 构建并重新打包 release/HaoNice-1.4.2-win32-x64/HaoNice.exe
 ```
 
 > 国内网络安装 Electron 时可使用镜像：
@@ -153,7 +153,7 @@ npm run desktop:build       # 构建并重新打包 release/HaoNice-1.4.1-win32-
 
 ```text
 mdnice/
-├─ release/HaoNice-1.4.1-win32-x64/  可直接运行的浩Nice桌面版（HaoNice.exe 及运行库，约 365 MB）
+├─ release/HaoNice-1.4.2-win32-x64/  可直接运行的浩Nice桌面版（HaoNice.exe 及运行库，约 365 MB）
 ├─ electron/
 │  ├─ main.cjs                       Electron 主进程：app:// 协议、窗口、原生另存为、PDF 生成、数据目录兼容
 │  └─ preload.cjs                    安全桥接：桌面标识与 PDF/外链 IPC
@@ -197,12 +197,12 @@ npm run test:desktop
 
 # 测试打包后的真实 HaoNice.exe（63 项）
 # PowerShell:
-$env:MN_EXE="release/HaoNice-1.4.1-win32-x64/HaoNice.exe"; node scripts/e2e-desktop.mjs
+$env:MN_EXE="release/HaoNice-1.4.2-win32-x64/HaoNice.exe"; node scripts/e2e-desktop.mjs
 # Git Bash:
-MN_EXE="release/HaoNice-1.4.1-win32-x64/HaoNice.exe" node scripts/e2e-desktop.mjs
+MN_EXE="release/HaoNice-1.4.2-win32-x64/HaoNice.exe" node scripts/e2e-desktop.mjs
 ```
 
-桌面端测试覆盖：独立窗口启动、`app://` 本地协议加载（无 HTTP 服务）、系统剪贴板富文本复制、新建/粘贴/实时预览、主题库 33 套 / 3 页、鲸娘、星矢与皮卡丘主题应用、预览 SVG 图案与复制渐变背景降级、深色主题切换、HTML/Markdown/PNG/PDF/JSON 导出（PDF 校验 `%PDF-` 文件头与大小）、历史版本、重启后数据持久化、关于页桌面标识、公众号复制兼容性（列表 section 化、公式文本化、图片位置与尺寸保留、皮卡丘背景兼容、任务清单符号等），以及**中英双语切换与用户正文不被翻译**。**打包后的 v1.4.1 `HaoNice.exe` 63/63 全部通过，主进程与渲染进程均无错误；渲染层浏览器回归测试 50/50 + 41/41 通过。**
+桌面端测试覆盖：独立窗口启动、`app://` 本地协议加载（无 HTTP 服务）、系统剪贴板富文本复制、新建/粘贴/实时预览、主题库 33 套 / 3 页、鲸娘、星矢与皮卡丘主题应用、预览 SVG 图案与复制渐变背景降级、深色主题切换、HTML/Markdown/PNG/PDF/JSON 导出（PDF 校验 `%PDF-` 文件头与大小）、历史版本、重启后数据持久化、关于页桌面标识、公众号复制兼容性（列表 section 化、公式文本化、图片位置与尺寸保留、皮卡丘背景兼容、任务清单符号等），以及**中英双语切换与用户正文不被翻译**。**打包后的 v1.4.2 `HaoNice.exe` 63/63 全部通过，主进程与渲染进程均无错误；渲染层浏览器回归测试 50/50 + 41/41 通过。**
 
 ## 说明与致谢
 

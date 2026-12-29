@@ -78,9 +78,14 @@ check("刷新后文档保留", (await page.locator(".doc-item").count()) === 3, 
 check("刷新后当前文章保留", (await page.locator(".doc-title-input").inputValue()) === "自动化测试文章", await page.locator(".doc-title-input").inputValue());
 check("刷新后内容保留", (await page.locator(".preview-paper .nice-content h1").first().textContent()).includes("自动化测试文章"));
 
+const openTheme = async () => {
+  await page.locator(".menu-trigger", {hasText: "主题"}).first().click();
+  await page.locator(".menu-dropdown .menu-item", {hasText: "打开主题库"}).first().click();
+  await page.waitForSelector(".theme-modal");
+};
+
 /* ---------- 主题库 ---------- */
-await page.locator(".theme-chip").click();
-await page.waitForSelector(".theme-modal");
+await openTheme();
 await wait(300);
 check("主题库 33 套（每页 12 套）", (await page.locator(".theme-card").count()) === 12 && (await page.locator(".page-num").count()) === 3, `第一页卡片数=${await page.locator(".theme-card").count()}`);
 await shot("03-theme-modal.png");
@@ -97,8 +102,7 @@ await shot("04-obsidian.png");
 const appliedThemes = [];
 const openThemePage = async (pageNo) => {
   if ((await page.locator(".theme-modal").count()) === 0) {
-    await page.locator(".theme-chip").click();
-    await page.waitForSelector(".theme-modal");
+    await openTheme();
   }
   if (pageNo > 1) {
     await page.locator(".page-num", {hasText: new RegExp(`^${pageNo}$`)}).click();
@@ -122,8 +126,7 @@ check("33 套主题全部可应用（含鲸娘、星矢、皮卡丘）", applied
 fs.writeFileSync(path.join(OUT, "themes-applied.json"), JSON.stringify(appliedThemes, null, 2));
 
 // 切回橙心，方便后续截图与复制验证
-await page.locator(".theme-chip").click();
-await page.waitForSelector(".theme-modal");
+await openTheme();
 await page.locator(".theme-card", {hasText: "橙心"}).click();
 await wait(500);
 check("切回橙心主题", (await page.locator(".preview-paper .nice-content").getAttribute("data-theme")) === "orange");
@@ -162,7 +165,7 @@ await clipPage.screenshot({path: path.join(SHOTS, "06-clipboard-render.png"), fu
 await clipPage.close();
 
 /* ---------- 样式与自定义 CSS ---------- */
-await menuClick("样式", "排版微调");
+await menuClick("样式", "排版与自定义 CSS");
 await page.waitForSelector(".style-modal");
 await wait(300);
 await shot("07-style-modal.png");

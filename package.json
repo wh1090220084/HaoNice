@@ -1,7 +1,7 @@
 {
   "name": "haonice-local",
   "private": true,
-  "version": "1.4.1",
+  "version": "1.4.2",
   "type": "module",
   "description": "HaoNice 浩Nice - 本地优先的 Markdown 公众号排版桌面软件",
   "scripts": {

@@ -39,6 +39,11 @@ const menuClick = async (menu, itemText) => {
   await page.locator(".menu-trigger", {hasText: menu}).first().click();
   await page.locator(".menu-dropdown .menu-item", {hasText: itemText}).first().click();
 };
+const openTheme = async () => {
+  await page.locator(".menu-trigger", {hasText: "主题"}).first().click();
+  await page.locator(".menu-dropdown .menu-item", {hasText: "打开主题库"}).first().click();
+  await page.waitForSelector(".theme-modal");
+};
 const pasteMarkdown = async (text) => {
   await page.evaluate((t) => navigator.clipboard.writeText(t), text);
   await page.locator(".cm-content").click();
@@ -94,7 +99,7 @@ check("Python 代码高亮", (await page.locator(".preview-paper .hljs-keyword")
 await shot("31-advanced-syntax.png");
 
 // 显示图片说明
-await menuClick("样式", "排版微调");
+await menuClick("样式", "排版与自定义 CSS");
 await page.waitForSelector(".style-modal");
 await page.locator(".style-switch-row", {hasText: "显示图片说明"}).locator(".switch").click();
 await wait(350);
@@ -110,8 +115,7 @@ check("代码块复制按钮生效", codeClip.includes("def hello(name: str)") &
 check("代码复制按钮文案反馈", (await page.locator(".preview-paper .code-copy").innerText()).includes("已复制"));
 
 /* ================= 3. 主题收藏与搜索 ================= */
-await page.locator(".theme-chip").click();
-await page.waitForSelector(".theme-modal");
+await openTheme();
 await wait(250);
 const favBefore = parseInt((await page.locator(".theme-tab").nth(1).locator(".theme-tab-count").innerText()).trim(), 10);
 const favTargetName = (await page.locator(".theme-card-name").first().innerText()).trim();

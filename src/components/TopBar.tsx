@@ -6,13 +6,11 @@ import {
   BookOpen,
   Check,
   CheckCircle2,
-  ChevronDown,
   CircleAlert,
   Code,
   Columns2,
   Copy,
   Download,
-  Eraser,
   Eye,
   FileCode2,
   FileDown,
@@ -171,24 +169,13 @@ export const TopBar: React.FC<TopBarProps> = ({
       {
         id: "theme",
         label: "主题",
-        items: [
-          {label: "打开主题库…", icon: Palette, hint: theme.name, onClick: actions.openTheme},
-          {divider: true},
-          {label: "样式与自定义 CSS…", icon: SlidersHorizontal, onClick: actions.openStyle},
-          {
-            label: "重置当前主题自定义样式",
-            icon: Eraser,
-            disabled: !activeDoc?.customCss?.trim(),
-            onClick: actions.resetThemeStyle,
-          },
-        ],
+        items: [{label: "打开主题库…", icon: Palette, hint: theme.name, onClick: actions.openTheme}],
       },
       {
         id: "style",
         label: "样式",
         items: [
-          {label: "排版微调…", icon: SlidersHorizontal, hint: `${settings.fontSize}px`, onClick: actions.openStyle},
-          {label: "自定义 CSS…", icon: Code, onClick: actions.openStyle},
+          {label: "排版与自定义 CSS…", icon: SlidersHorizontal, hint: `${settings.fontSize}px`, onClick: actions.openStyle},
           {divider: true},
           {
             label: "重置自定义 CSS",
@@ -269,17 +256,6 @@ export const TopBar: React.FC<TopBarProps> = ({
             checked: settings.appearance === "dark",
             onClick: () => actions.updateSettings({appearance: "dark"}),
           },
-          ...(actions.isDesktop
-            ? []
-            : ([
-                {divider: true},
-                {
-                  label: "安装到桌面",
-                  icon: Download,
-                  hint: actions.canInstall ? "可用" : "浏览器菜单",
-                  onClick: actions.installApp,
-                },
-              ] as Entry[])),
         ],
       },
       {
@@ -390,16 +366,6 @@ export const TopBar: React.FC<TopBarProps> = ({
         <div className={`save-chip save-${saveStatus}`} title="所有文章仅保存在本机">
           {statusView}
         </div>
-        <button
-          type="button"
-          className="theme-chip"
-          onClick={actions.openTheme}
-          title={`当前主题：${theme.name}，点击切换`}
-        >
-          <span className="theme-dot" style={{backgroundColor: theme.accent}} />
-          <span className="theme-chip-name">{theme.name}</span>
-          <ChevronDown size={13} />
-        </button>
         <button
           type="button"
           className={`primary-btn copy-btn ${copying ? "is-loading" : ""}`}
