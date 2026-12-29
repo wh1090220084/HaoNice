@@ -1,6 +1,6 @@
 /**
  * HaoNice 浩Nice 桌面版端到端测试
- * 默认测试开发目录（electron .）；设置 MN_EXE=release/HaoNice-1.3.1-win32-x64/HaoNice.exe 可测试打包后的真实 exe。
+ * 默认测试开发目录（electron .）；设置 MN_EXE=release/HaoNice-1.4.0-win32-x64/HaoNice.exe 可测试打包后的真实 exe。
  */
 import {_electron as electron} from "playwright-core";
 import fs from "node:fs";
@@ -143,7 +143,30 @@ await page.waitForSelector(".theme-modal");
 await page.waitForTimeout(350);
 const themeNames = (await page.locator(".theme-card-name").allInnerTexts()).map((t) => t.trim());
 const themePages = await page.locator(".page-num").count();
-check("主题库包含星矢与皮卡丘（32 套 / 3 页）", themeNames[0] === "星矢" && themeNames[1] === "皮卡丘" && themePages === 3, `first=${themeNames[0]}, second=${themeNames[1]}, pages=${themePages}`);
+check("主题库包含鲸娘、星矢与皮卡丘（33 套 / 3 页）", themeNames[0] === "鲸娘" && themeNames[1] === "星矢" && themeNames[2] === "皮卡丘" && themePages === 3, `first=${themeNames[0]}, second=${themeNames[1]}, third=${themeNames[2]}, pages=${themePages}`);
+// 鲸娘主题
+await page.locator(".theme-card", {hasText: "鲸娘"}).click();
+await page.waitForTimeout(600);
+check("应用鲸娘主题", (await page.locator(".preview-paper .nice-content").getAttribute("data-theme")) === "whale-girl");
+const whalePreview = await page.locator(".preview-paper .nice-content").evaluate((el) => {
+  const cs = getComputedStyle(el);
+  return {bg: cs.backgroundColor, image: cs.backgroundImage, size: cs.backgroundSize, h1: getComputedStyle(el.querySelector("h1")).color};
+});
+check("鲸娘：冰白蓝底 + 鲸鱼平铺 SVG 图案 + 深蓝金边标题", whalePreview.bg === "rgb(248, 251, 255)" && whalePreview.image.includes("data:image/svg+xml") && whalePreview.size === "300px 300px" && whalePreview.h1 === "rgb(255, 255, 255)", `${whalePreview.bg} / ${whalePreview.size}`);
+await app.evaluate(({clipboard}) => clipboard.clear());
+await page.locator(".copy-btn").click();
+await page.waitForTimeout(800);
+const whaleClipHtml = await page.evaluate(async () => {
+  const items = await navigator.clipboard.read();
+  for (const item of items) {
+    if (item.types.includes("text/html")) return await (await item.getType("text/html")).text();
+  }
+  return "";
+});
+check("鲸娘：复制保留蓝白排版并改用公众号兼容渐变背景", whaleClipHtml.includes("rgb(63, 111, 201)") && whaleClipHtml.includes("radial-gradient") && whaleClipHtml.includes("linear-gradient") && !whaleClipHtml.includes("data:image/svg+xml") && whaleClipHtml.includes("46px 46px"), `html=${whaleClipHtml.length}`);
+await page.locator(".theme-chip").click();
+await page.waitForSelector(".theme-modal");
+await page.waitForTimeout(300);
 await page.locator(".theme-card", {hasText: "皮卡丘"}).click();
 await page.waitForTimeout(500);
 check("应用皮卡丘主题", (await page.locator(".preview-paper .nice-content").getAttribute("data-theme")) === "pikachu");

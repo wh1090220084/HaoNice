@@ -82,7 +82,7 @@ check("刷新后内容保留", (await page.locator(".preview-paper .nice-content
 await page.locator(".theme-chip").click();
 await page.waitForSelector(".theme-modal");
 await wait(300);
-check("主题库 32 套（每页 12 套）", (await page.locator(".theme-card").count()) === 12 && (await page.locator(".page-num").count()) === 3, `第一页卡片数=${await page.locator(".theme-card").count()}`);
+check("主题库 33 套（每页 12 套）", (await page.locator(".theme-card").count()) === 12 && (await page.locator(".page-num").count()) === 3, `第一页卡片数=${await page.locator(".theme-card").count()}`);
 await shot("03-theme-modal.png");
 await page.locator(".page-num", {hasText: /^3$/}).click();
 await wait(250);
@@ -118,7 +118,7 @@ for (let pageNo = 1; pageNo <= 3; pageNo++) {
     appliedThemes.push(`${name}:${themeId}`);
   }
 }
-check("32 套主题全部可应用（含星矢、皮卡丘）", appliedThemes.length === 32 && appliedThemes[0] === "星矢:saint-seiya" && appliedThemes[1] === "皮卡丘:pikachu", `count=${appliedThemes.length}`);
+check("33 套主题全部可应用（含鲸娘、星矢、皮卡丘）", appliedThemes.length === 33 && appliedThemes[0] === "鲸娘:whale-girl" && appliedThemes[1] === "星矢:saint-seiya" && appliedThemes[2] === "皮卡丘:pikachu", `count=${appliedThemes.length}`);
 fs.writeFileSync(path.join(OUT, "themes-applied.json"), JSON.stringify(appliedThemes, null, 2));
 
 // 切回橙心，方便后续截图与复制验证
