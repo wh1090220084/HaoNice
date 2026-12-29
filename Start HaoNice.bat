@@ -1,8 +1,8 @@
 @echo off
 cd /d "%~dp0"
 set "ELECTRON_RUN_AS_NODE="
-set "NEW_EXE=release\HaoNice-1.2.1-win32-x64\HaoNice.exe"
-set "OLD_EXE=release\HaoNice-1.2.0-win32-x64\HaoNice.exe"
+set "NEW_EXE=release\HaoNice-1.3.0-win32-x64\HaoNice.exe"
+set "OLD_EXE=release\HaoNice-1.2.1-win32-x64\HaoNice.exe"
 if not exist "%NEW_EXE%" goto fallback
 set "RUNNING="
 tasklist /FI "IMAGENAME eq HaoNice.exe" 2>NUL | find /I "HaoNice.exe" >NUL
@@ -13,7 +13,7 @@ if defined RUNNING (
   echo.
   echo HaoNice is already running.
   echo Please close the open HaoNice / MarkNice window first ^(click X^),
-  echo then press any key to launch HaoNice v1.2.1.
+  echo then press any key to launch HaoNice v1.3.0.
   echo.
   pause >nul
 )

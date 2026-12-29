@@ -434,6 +434,8 @@ const normalizeImagesForExport = (root: Element, doc: Document): void => {
 
 const WECHAT_PIKACHU_BG =
   "radial-gradient(circle at 12px 12px, rgba(255, 205, 40, 0.30) 0, rgba(255, 205, 40, 0.30) 2.5px, transparent 2.8px), linear-gradient(135deg, rgba(255, 217, 59, 0.12) 25%, transparent 25%, transparent 50%, rgba(255, 217, 59, 0.12) 50%, rgba(255, 217, 59, 0.12) 75%, transparent 75%)";
+const WECHAT_SAINT_BG =
+  "radial-gradient(circle at 10px 12px, rgba(255, 215, 106, 0.45) 0, rgba(255, 215, 106, 0.45) 1.6px, transparent 2px), radial-gradient(circle at 34px 30px, rgba(160, 200, 255, 0.32) 0, rgba(160, 200, 255, 0.32) 1.3px, transparent 1.7px), linear-gradient(135deg, rgba(242, 193, 78, 0.07) 25%, transparent 25%, transparent 50%, rgba(242, 193, 78, 0.07) 50%, rgba(242, 193, 78, 0.07) 75%, transparent 75%)";
 
 /* ---------- LaTeX -> 可读纯文本 ---------- */
 const TEX_SYMBOLS: Record<string, string> = {
@@ -741,6 +743,10 @@ export const buildInlineExport = async (input: InlineExportInput): Promise<Inlin
         root.style.backgroundImage = WECHAT_PIKACHU_BG;
         root.style.backgroundSize = "48px 48px, 28px 28px";
       }
+      root.style.backgroundRepeat = "repeat";
+    } else if (input.wechatSafe && input.themeId === "saint-seiya") {
+      root.style.backgroundImage = WECHAT_SAINT_BG;
+      root.style.backgroundSize = "44px 44px, 64px 64px, 32px 32px";
       root.style.backgroundRepeat = "repeat";
     }
     // KaTeX 的 MathML 部分仅用于无障碍，保留会造成重复文本

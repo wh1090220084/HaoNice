@@ -15,10 +15,21 @@ export interface Theme {
 }
 
 /**
- * 主题顺序：参考站点主题 + 1 套本地定制的「皮卡丘」，每页 12 套，共 31 套。
+ * 主题顺序：2 套本地定制主题（圣斗士星矢、皮卡丘）+ 参考站点主题，每页 12 套，共 32 套。
  * 封面图保存在 public/themes 下，离线可用。
  */
 export const THEMES: Theme[] = [
+  {
+    id: "saint-seiya",
+    name: "圣斗士星矢",
+    author: "浩Nice 定制",
+    description: "燃烧吧，小宇宙！鎏金圣衣、星芒与银河渐变，热血与史诗感并存",
+    cover: "./themes/saint-seiya.png",
+    mood: "dark",
+    accent: "#f2c14e",
+    isNew: true,
+    defaultCodeTheme: "dracula",
+  },
   {
     id: "pikachu",
     name: "皮卡丘",
