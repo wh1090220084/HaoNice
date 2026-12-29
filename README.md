@@ -8,13 +8,21 @@
 
 ![浩Nice 桌面版](docs/screenshots/desktop.png)
 
-## v2.0.0 本地版 · 插件与更新
+## Windows 安装版（推荐）
+
+下载 [HaoNice-2.0.1-win32-x64-Setup.exe](https://github.com/wh1090220084/HaoNice/releases/download/v2.0.1/HaoNice-2.0.1-win32-x64-Setup.exe)，先退出正在运行的浩Nice，打开安装向导并保留「创建桌面快捷方式」勾选。安装程序会为当前用户安装到 `%LOCALAPPDATA%\Programs\HaoNice`，添加开始菜单入口。安装完成后，从桌面双击「浩Nice」即可启动。
+
+可在 Windows「设置 → 应用 → 已安装的应用」中卸载「浩Nice (HaoNice)」。卸载保留文章、设置及历史版本。原绿色版目录独立保留。首次从绿色版切换时，建议先在设置中导出 JSON 备份。
+
+如希望继续使用免安装版，请选择 ZIP 绿色版，完整解压后运行 HaoNice.exe。
+
+## v2.0.0 · 插件与更新
 
 在「设置 → 插件与更新」管理本地写作扩展。选择「下载示例」保存实验笔记插件，导入 JSON，展开命令查看内容并确认安装。在编辑器按 **Ctrl + Shift + P** 或点击「… → 写作命令」，搜索后按回车执行。内置日期、多行引用、清理行尾空格。命令替换选区，可用 Ctrl + Z 撤销。行尾空格可能是 Markdown 硬换行，请按需处理。
 
 ### 插件格式
 
-\`\`\`json
+```json
 {
   "api": 1,
   "id": "notes.review",
@@ -24,7 +32,7 @@
     {"title": "标注待核实", "template": "**待核实（{{date}}）** {{selection}}"}
   ]
 }
-\`\`\`
+```
 
 仅支持声明式 Markdown 命令。每份文件最多 64 KiB，最多 12 条命令，每条模板最多 4096 字符，允许一个选区占位符。最多安装 32 个外部插件，更新同 ID 插件前需卸载旧版。预览模板中的远程图片会发起网络请求。插件随设置保存在本机并包含在 JSON 备份中。
 
@@ -32,8 +40,8 @@
 
 - 默认不自动联网检查。开启后启动时检查一次，间隔至少 24 小时，也可手动检查。查询固定仓库的 GitHub 最新正式版，不发送正文或文件。
 - 下载前弹窗确认。程序核对版本、文件名、大小、GitHub 提供的 SHA-256 摘要和目录结构，再使用 Windows 系统 tar.exe 解压至用户数据目录下的 updates。校验失败时不切换。此校验依赖 GitHub 发布源，不是独立的发布者代码签名。
-- 从原入口再次启动时试用新版本。新版本加载文档库后才记为可用。若试运行失败，关闭异常窗口后从原入口再次启动，恢复此前可用版本。必要时运行原版 \`HaoNice.exe --skip-update\` 跳过版本跳转。旧程序与用户数据目录分开保留，更新前建议导出 JSON 备份。
-- 发布新版本时使用正式标签 \`vX.Y.Z\`，上传 \`HaoNice-X.Y.Z-win32-x64.zip\`，根目录须是同名文件夹。缺少摘要、包超过 512 MiB 或不符合命名要求时停止更新。运行 \`npm run test:updates\` 可在 Windows 本地验证更新逻辑。
+- 从原入口再次启动时试用新版本。新版本加载文档库后才记为可用。若试运行失败，关闭异常窗口后从原入口再次启动，恢复此前可用版本。必要时运行原版 `HaoNice.exe --skip-update` 跳过版本跳转。旧程序与用户数据目录分开保留，更新前建议导出 JSON 备份。
+- 发布新版本时使用正式标签 `vX.Y.Z`，上传 `HaoNice-X.Y.Z-win32-x64.zip`，根目录须是同名文件夹。缺少摘要、包超过 512 MiB 或不符合命名要求时停止更新。运行 `npm run test:updates` 可在 Windows 本地验证更新逻辑。
 
 ## 科研写作与多文档工作台
 
@@ -58,19 +66,19 @@
 - **公众号复制检查**默认关闭。开启后点击「复制到公众号」，可在确认前检查窄屏表格、图片和加载错误。模拟预览无法重现公众号后台的全部过滤规则。
 - **高清公式**将公式转为白底 3 倍 PNG，并自动打开检查窗口。关闭该选项可恢复可读文本。公众号可能过滤内嵌图片，可逐张下载、自行托管，再将 HTTPS 地址填入对应编号。替换仅作用于本次剪贴板，不修改原文。软件不会自动上传图片，预览会请求填写的远程地址。
 
-离线打包可将环境变量 \`MN_ELECTRON_ZIP_DIR\` 指向存有匹配版本 Electron ZIP 的目录。
+离线打包可将环境变量 `MN_ELECTRON_ZIP_DIR` 指向存有匹配版本 Electron ZIP 的目录。
 
 ## 立即使用
 
 任选一种方式启动：
 
 1. **双击项目根目录的 `启动 浩Nice.bat`**（中文用户推荐）或 **`Start HaoNice.bat`**（English users）；
-2. 或者直接双击 **`release\HaoNice-2.0.0-win32-x64\HaoNice.exe`**。
+2. 或者直接双击 **`release\HaoNice-2.0.1-win32-x64\HaoNice.exe`**。
 
-> **从 GitHub 下载**：前往 [Releases](https://github.com/wh1090220084/HaoNice/releases/latest) 下载自解压版 `HaoNice-2.0.0-win32-x64-SFX.exe` 或绿色版 `HaoNice-2.0.0-win32-x64.zip`，解压后双击其中的 `HaoNice.exe` 即可使用（无需安装 Node.js）。
+> **从 GitHub 下载**：前往 [Releases](https://github.com/wh1090220084/HaoNice/releases/latest) 下载绿色版 `HaoNice-2.0.1-win32-x64.zip`，解压后双击其中的 `HaoNice.exe` 即可使用（无需安装 Node.js）。
 
 > - 如果之前版本还开着，请先关闭旧的 MarkNice / HaoNice 窗口，再运行启动脚本；脚本检测到旧进程时会提示先关闭。
-> - `release\HaoNice-2.0.0-win32-x64\` 是完整的绿色版程序目录，可以整体复制到任意位置使用；**不要只单独复制 `HaoNice.exe` 一个文件**，它需要同目录下的资源文件。
+> - `release\HaoNice-2.0.1-win32-x64` 是完整的绿色版程序目录，可以整体复制到任意位置使用；**不要只单独复制 `HaoNice.exe` 一个文件**，它需要同目录下的资源文件。
 > - 想放到桌面：右键 `HaoNice.exe` → 发送到 → 桌面快捷方式，或右键 `启动 浩Nice.bat` → 发送到 → 桌面快捷方式。
 > - 本程序未购买商业代码签名证书，首次运行如果 Windows SmartScreen 提示“未知发布者”，点击「更多信息 → 仍要运行」即可。
 > - 首次启动约需几秒；再次打开会直接聚焦已运行的窗口（单实例）。
@@ -112,9 +120,11 @@
 
 ![鲸娘主题](docs/screenshots/whale-girl.png)
 
-本地定制的深海蓝白主题，灵感来自参考图中的鲸娘形象：深海军蓝女仆裙、冰白围裙、金色刺绣与鲸尾元素。背景铺有原创绘制的鲸鱼、气泡、海浪、金色蝴蝶结与星芒平铺图案；一级标题为深蓝金边铭牌（外圈冰蓝花边），二级标题为冰蓝横幅配金色底线，三级标题以海浪蓝点缀，引用与代码块均带冰蓝描边与柔和投影。纯 CSS + 原创 SVG，不使用官方角色图片。它位于主题库第一张卡片（带 `NEW` 标记）。
+鲸娘主题使用半透明人物水印，在正文后方居中并纵向重复。编辑预览和长图使用内置文件，离线也能显示。
 
-> 公众号同样会过滤 data URI 背景图：预览与导出 HTML/PDF/PNG 保留完整鲸鱼平铺图案；复制到公众号时自动改用公众号兼容的冰蓝气泡点阵 + 斜纹渐变背景，并保留全部蓝白金色排版。
+从 v2.0.1 起，「复制到公众号」保留可编辑正文，并使用与本地一致的[公开水印](https://cdn.jsdelivr.net/gh/wh1090220084/HaoNice@v2.0.0/src/styles/whale-girl.webp)。查看粘贴结果时，编辑器可能请求该图片。若公众号拦截外部图片，可以将[本地水印](src/styles/whale-girl.webp)上传到素材库，在「设置 → 通用设置 → 鲸娘水印地址」填入 HTTPS 图片直链后重新复制。
+
+若公众号清除了整个背景样式，请用「文件 → 复制带背景长图」。文字和背景会合成一张 PNG，粘贴后文字无法单独编辑。超长文章可分段处理。
 
 ### 星矢主题（圣斗士星矢）
 
@@ -194,7 +204,8 @@ npm install                 # 安装依赖（Electron 下载较慢时可设置 E
 npm run dev                 # 仅启动前端开发服务器（调试界面用）
 npm run desktop             # 用 Electron 开发模式打开桌面窗口
 npm run build               # 构建前端到 dist/
-npm run desktop:build       # 构建并重新打包 release/HaoNice-2.0.0-win32-x64/HaoNice.exe
+npm run desktop:build       # 构建并重新打包 release/HaoNice-2.0.1-win32-x64/HaoNice.exe
+npm run package:setup       # 桌面打包后执行。环境变量 MAKENSIS 指向 NSIS 3 的 makensis.exe
 ```
 
 > 国内网络安装 Electron 时可使用镜像：
@@ -205,7 +216,7 @@ npm run desktop:build       # 构建并重新打包 release/HaoNice-2.0.0-win32-
 
 ```text
 mdnice/
-├─ release/HaoNice-2.0.0-win32-x64/  可直接运行的浩Nice桌面版（HaoNice.exe 及运行库，约 365 MB）
+├─ release/HaoNice-2.0.1-win32-x64/  可直接运行的浩Nice桌面版（HaoNice.exe 及运行库，约 414 MiB）
 ├─ electron/
 │  ├─ main.cjs                       Electron 主进程：app:// 协议、窗口、原生另存为、PDF 生成、数据目录兼容
 │  └─ preload.cjs                    安全桥接：桌面标识与 PDF/外链 IPC
@@ -249,12 +260,12 @@ npm run test:desktop
 
 # 测试打包后的真实 HaoNice.exe（63 项）
 # PowerShell:
-$env:MN_EXE="release/HaoNice-2.0.0-win32-x64/HaoNice.exe"; node scripts/e2e-desktop.mjs
+$env:MN_EXE="release/HaoNice-2.0.1-win32-x64/HaoNice.exe"; node scripts/e2e-desktop.mjs
 # Git Bash:
-MN_EXE="release/HaoNice-2.0.0-win32-x64/HaoNice.exe" node scripts/e2e-desktop.mjs
+MN_EXE="release/HaoNice-2.0.1-win32-x64/HaoNice.exe" node scripts/e2e-desktop.mjs
 ```
 
-桌面端测试覆盖：独立窗口启动、`app://` 本地协议加载（无 HTTP 服务）、系统剪贴板富文本复制、新建/粘贴/实时预览、主题库 33 套 / 3 页、鲸娘、星矢与皮卡丘主题应用、预览 SVG 图案与复制渐变背景降级、深色主题切换、HTML/Markdown/PNG/PDF/JSON 导出（PDF 校验 `%PDF-` 文件头与大小）、历史版本、重启后数据持久化、关于页桌面标识、公众号复制兼容性（列表 section 化、公式文本化、图片位置与尺寸保留、皮卡丘背景兼容、任务清单符号等），以及**中英双语切换与用户正文不被翻译**。**打包后的 v2.0.0 桌面测试 100/100 通过**，包括一级文章主题拖放、重启恢复、插件管理、更新选项与拒绝降级。更新包校验和试运行回退另用本地模拟发布包测试。
+桌面端测试覆盖：独立窗口启动、`app://` 本地协议加载（无 HTTP 服务）、系统剪贴板富文本复制、新建/粘贴/实时预览、主题库 33 套 / 3 页、鲸娘、星矢与皮卡丘主题应用、预览 SVG 图案与复制渐变背景降级、深色主题切换、HTML/Markdown/PNG/PDF/JSON 导出（PDF 校验 `%PDF-` 文件头与大小）、历史版本、重启后数据持久化、关于页桌面标识、公众号复制兼容性（列表 section 化、公式文本化、图片位置与尺寸保留、皮卡丘背景兼容、任务清单符号等），以及**中英双语切换与用户正文不被翻译**。**打包后的 v2.0.1 桌面测试 102/102 通过**，包括一级文章主题拖放、重启恢复、插件管理、更新选项与拒绝降级。更新包校验和试运行回退另用本地模拟发布包测试。
 
 ## 说明与致谢
 

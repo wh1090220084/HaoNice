@@ -436,8 +436,7 @@ const WECHAT_PIKACHU_BG =
   "radial-gradient(circle at 12px 12px, rgba(255, 205, 40, 0.17) 0, rgba(255, 205, 40, 0.17) 2.5px, transparent 2.8px), linear-gradient(135deg, rgba(255, 217, 59, 0.055) 25%, transparent 25%, transparent 50%, rgba(255, 217, 59, 0.055) 50%, rgba(255, 217, 59, 0.055) 75%, transparent 75%)";
 const WECHAT_SAINT_BG =
   "radial-gradient(circle at 10px 12px, rgba(255, 215, 106, 0.22) 0, rgba(255, 215, 106, 0.22) 1.6px, transparent 2px), radial-gradient(circle at 34px 30px, rgba(160, 200, 255, 0.18) 0, rgba(160, 200, 255, 0.18) 1.3px, transparent 1.7px), linear-gradient(135deg, rgba(242, 193, 78, 0.035) 25%, transparent 25%, transparent 50%, rgba(242, 193, 78, 0.035) 50%, rgba(242, 193, 78, 0.035) 75%, transparent 75%)";
-const WECHAT_WHALE_BG =
-  "radial-gradient(circle at 12px 14px, rgba(111, 168, 232, 0.28) 0, rgba(111, 168, 232, 0.28) 2.4px, transparent 2.8px), radial-gradient(circle at 36px 34px, rgba(201, 168, 106, 0.26) 0, rgba(201, 168, 106, 0.26) 1.6px, transparent 2px), linear-gradient(135deg, rgba(143, 193, 255, 0.14) 25%, transparent 25%, transparent 50%, rgba(143, 193, 255, 0.14) 50%, rgba(143, 193, 255, 0.14) 75%, transparent 75%)";
+const WHALE_WATERMARK = "https://cdn.jsdelivr.net/gh/wh1090220084/HaoNice@v2.0.0/src/styles/whale-girl.webp";
 
 /* ---------- LaTeX -> 可读纯文本 ---------- */
 const TEX_SYMBOLS: Record<string, string> = {
@@ -686,6 +685,7 @@ export interface InlineExportInput {
   mathImages?: boolean;
   /** 皮卡丘背景图的公网地址（可选，公众号复制时使用） */
   pikachuBgUrl?: string;
+  whaleBgUrl?: string;
 }
 
 export interface InlineExportResult {
@@ -790,11 +790,11 @@ export const buildInlineExport = async (input: InlineExportInput): Promise<Inlin
       root.style.backgroundImage = WECHAT_SAINT_BG;
       root.style.backgroundSize = "44px 44px, 64px 64px, 32px 32px";
       root.style.backgroundRepeat = "repeat";
-    } else if (input.wechatSafe && input.themeId === "whale-girl") {
-      root.style.backgroundImage = WECHAT_WHALE_BG;
-      root.style.backgroundSize = "46px 46px, 68px 68px, 30px 30px";
-      root.style.backgroundRepeat = "repeat";
     }
+    // 在样式内联后替换内嵌水印。自定义背景和独立导出保持原样。
+    const whale = input.wechatSafe && input.themeId === "whale-girl" &&
+      !input.customCss?.includes("/* HN studio ") &&
+      doc.defaultView!.getComputedStyle(root).backgroundImage.includes("data:image/webp");
     // 微信过滤内嵌背景，保留设计器设置的纯色底。
     if (input.wechatSafe && input.customCss?.includes("/* HN studio ") &&
         /url\(["']?data:image/i.test(doc.defaultView!.getComputedStyle(root).backgroundImage)) {
@@ -837,7 +837,21 @@ export const buildInlineExport = async (input: InlineExportInput): Promise<Inlin
       .replace(/[ \t]+\n/g, "\n")
       .replace(/\n{3,}/g, "\n\n")
       .trim();
-    const html = root.outerHTML;
+    let html = root.outerHTML;
+    if (whale) {
+      const remote = typeof input.whaleBgUrl === "string" ? input.whaleBgUrl.trim() : "";
+      const url = /^https:\/\/[^\s"'\\<>]+$/i.test(remote) && URL.canParse(remote)
+        ? new URL(remote).href : WHALE_WATERMARK;
+      const section = doc.createElement("section");
+      section.style.cssText = root.style.cssText;
+      section.style.backgroundImage = 'url("' + url + '")';
+      section.style.backgroundSize = "300px auto";
+      section.style.backgroundRepeat = "repeat-y";
+      section.style.backgroundPosition = "center top";
+      section.style.display = "block";
+      section.append(...Array.from(root.childNodes));
+      html = section.outerHTML;
+    }
     const hasLocalImages = Array.from(root.querySelectorAll("img")).some(img =>
       !/^https?:\/\//i.test(img.getAttribute("src") || ""));
     return {html, plainText, hasLocalImages};
@@ -970,7 +984,8 @@ export const printHtml = (inlineHtml: string, title: string): void => {
 export const exportElementAsPng = async (
   element: HTMLElement,
   filename: string,
-  backgroundColor: string
+  backgroundColor: string,
+  clipboard = false
 ): Promise<void> => {
   const {toPng} = await import("html-to-image");
   if (document.fonts && document.fonts.ready) {
@@ -988,7 +1003,10 @@ export const exportElementAsPng = async (
   });
   const res = await fetch(dataUrl);
   const blob = await res.blob();
-  downloadBlob(blob, filename);
+  if (clipboard) {
+    if (blob.type !== "image/png" || !blob.size) throw Error("Invalid PNG");
+    await navigator.clipboard.write([new ClipboardItem({"image/png": blob})]);
+  } else downloadBlob(blob, filename);
 };
 
 /* =========================================================

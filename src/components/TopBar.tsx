@@ -133,6 +133,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           {label: "导出 HTML", icon: FileCode2, hint: ".html", onClick: actions.exportHtml},
           {label: "导出 PDF", icon: Printer, hint: "打印", onClick: actions.exportPdf},
           {label: "导出长图", icon: FileImage, hint: ".png", onClick: actions.exportPng},
+          {label: "复制带背景长图", icon: FileImage, onClick: actions.copyPng},
           {divider: true},
           {label: "导出全部备份", icon: Archive, hint: ".json", onClick: actions.exportBackup},
           {label: "导入备份", icon: FolderDown, onClick: actions.importBackup},

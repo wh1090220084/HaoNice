@@ -1,7 +1,7 @@
 {
   "name": "haonice-local",
   "private": true,
-  "version": "2.0.0",
+  "version": "2.0.1",
   "type": "module",
   "description": "HaoNice 浩Nice - 本地优先的 Markdown 公众号排版桌面软件",
   "scripts": {
@@ -9,6 +9,7 @@
     "build": "tsc --noEmit && vite build",
     "desktop": "node scripts/start-desktop.mjs",
     "desktop:build": "npm run build && node scripts/package-desktop.mjs",
+    "package:setup": "node scripts/build-setup.mjs",
     "package:desktop": "node scripts/package-desktop.mjs",
     "preview:web": "vite preview --host 127.0.0.1 --port 4173",
     "start": "node scripts/start-desktop.mjs",

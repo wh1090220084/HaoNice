@@ -256,6 +256,15 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   </div>
                   <div className="settings-row settings-row-stack">
                     <div>
+                      <div className="settings-row-title">{settings.language==="en"?"Whale Girl watermark URL (optional)":"鲸娘水印地址（可选）"}</div>
+                      <div className="settings-row-desc">{settings.language==="en"?"Defaults to the hosted watermark. If WeChat removes it, use a WeChat image URL or File → Copy image with background.":"默认使用公开的鲸娘水印。若公众号过滤外链，可填写微信素材图片地址，或选择「文件 → 复制带背景长图」。"}</div>
+                    </div>
+                    <input className="text-input settings-url-input whale-url" type="url"
+                      value={settings.whaleBgUrl || ""} placeholder="https://mmbiz.qpic.cn/…"
+                      onChange={e=>onUpdateSettings({whaleBgUrl:e.target.value})}/>
+                  </div>
+                  <div className="settings-row settings-row-stack">
+                    <div>
                       <div className="settings-row-title">皮卡丘背景图公网地址（可选）</div>
                       <div className="settings-row-desc">
                         复制到公众号时使用；留空则自动改用公众号兼容的浅黄渐变图案。可填入上传到图床的 pikachu-bg.svg 地址。
@@ -405,7 +414,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 <BrandMark size={52} />
                 <div>
                   <div className="about-name">浩Nice 本地版</div>
-                  <div className="about-version">Version 2.0.0 · 离线可用的公众号排版工作台</div>
+                  <div className="about-version">Version 2.0.1 · 离线可用的公众号排版工作台</div>
                 </div>
               </div>
               <p className="about-desc">

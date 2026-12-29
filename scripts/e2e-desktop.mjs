@@ -1,6 +1,6 @@
 /**
  * HaoNice 浩Nice 桌面版端到端测试
- * 默认测试开发目录（electron .）；设置 MN_EXE=release/HaoNice-2.0.0-win32-x64/HaoNice.exe 可测试打包后的真实 exe。
+ * 默认测试开发目录（electron .）；设置 MN_EXE=release/HaoNice-2.0.1-win32-x64/HaoNice.exe 可测试打包后的真实 exe。
  */
 import {_electron as electron} from "playwright-core";
 import fs from "node:fs";
@@ -188,7 +188,27 @@ const whaleClipHtml = await page.evaluate(async () => {
   }
   return "";
 });
-check("鲸娘：复制保留蓝白排版并改用公众号兼容渐变背景", whaleClipHtml.includes("rgb(63, 111, 201)") && whaleClipHtml.includes("radial-gradient") && whaleClipHtml.includes("linear-gradient") && !whaleClipHtml.includes("data:image/svg+xml") && whaleClipHtml.includes("46px 46px"), `html=${whaleClipHtml.length}`);
+check("鲸娘：复制保留人物水印与蓝白排版", whaleClipHtml.includes("rgb(63, 111, 201)") && whaleClipHtml.includes("cdn.jsdelivr.net/gh/wh1090220084/HaoNice@v2.0.0/src/styles/whale-girl.webp") && whaleClipHtml.includes("repeat-y") && !whaleClipHtml.includes("data:image/webp"), "html="+whaleClipHtml.length);
+await menuClick(page,"文件","复制带背景长图");
+const whalePng = await waitFor(()=>page.evaluate(async()=>{
+  for(const item of await navigator.clipboard.read())if(item.types.includes("image/png")){
+    const blob=await item.getType("image/png");
+    return Array.from(new Uint8Array(await blob.arrayBuffer()));
+  }
+  return null;
+}),20000);
+check("鲸娘：剪贴板 PNG 可用",!!whalePng && whalePng.length>5000);
+if(whalePng)fs.writeFileSync(path.join(ROOT,"test-output","whale-clipboard.png"),Buffer.from(whalePng));
+await menuClick(page,"设置","打开设置");
+await page.locator(".whale-url").fill("https://mmbiz.qpic.cn/example/640?wx_fmt=png");
+await page.locator(".settings-modal .modal-close").click();
+await page.locator(".copy-btn").click();
+await page.waitForTimeout(850);
+check("鲸娘：可使用微信素材水印",await page.evaluate(async()=>{
+  for(const item of await navigator.clipboard.read())if(item.types.includes("text/html"))
+    return (await (await item.getType("text/html")).text()).includes("mmbiz.qpic.cn/example/640");
+  return false;
+}));
 await openTheme(page);
 await page.waitForTimeout(300);
 await page.locator(".theme-card", {hasText: "皮卡丘"}).click();

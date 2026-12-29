@@ -662,6 +662,7 @@ export default function App() {
       lineHeight: st.lineHeight,
       wechatSafe,
       mathImages: st.mathImages,
+      whaleBgUrl: st.whaleBgUrl,
       pikachuBgUrl: st.pikachuBgUrl || "",
     });
   }, []);
@@ -754,7 +755,7 @@ export default function App() {
     }
   }, [buildInlineFor, notify]);
 
-  const handleExportPng = useCallback(async () => {
+  const handleExportPng = useCallback(async (clipboard = false) => {
     const doc = docsRef.current.find((d) => d.id === activeIdRef.current);
     if (!doc) return;
     if (!doc.content.trim()) {
@@ -787,9 +788,9 @@ export default function App() {
       await exportElementAsPng(
         node,
         `${safeFileName(doc.title || "未命名文章")}.png`,
-        bg && bg !== "rgba(0, 0, 0, 0)" ? bg : "#ffffff"
+        bg && bg !== "rgba(0, 0, 0, 0)" ? bg : "#ffffff", clipboard
       );
-      notify("已导出长图 PNG", "success");
+      notify(clipboard ? "已复制带背景长图，可直接粘贴。图片中的文字不可编辑。" : "已导出长图 PNG", "success");
     } catch (err) {
       console.error("[浩Nice] 导出长图失败", err);
       notify("生成长图失败，可能是文章过长或图片跨域，建议改用「导出 PDF」", "error");
@@ -1149,6 +1150,7 @@ export default function App() {
     exportHtml: () => void handleExportHtml(),
     exportPdf: () => void handleExportPdf(),
     exportPng: () => void handleExportPng(),
+    copyPng: () => void handleExportPng(true),
     exportBackup: handleExportBackup,
     importBackup: () => backupInputRef.current?.click(),
     runFormat,

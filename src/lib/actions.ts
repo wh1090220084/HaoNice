@@ -17,6 +17,7 @@ export interface AppActions {
   exportHtml: () => void;
   exportPdf: () => void;
   exportPng: () => void;
+  copyPng: () => void;
   exportBackup: () => void;
   importBackup: () => void;
   runFormat: (cmd: FormatCommand) => void;

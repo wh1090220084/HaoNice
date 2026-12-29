@@ -50,6 +50,7 @@ export interface Settings {
   sidebarOpen: boolean;
   favoriteThemes: string[];
   pikachuBgUrl?: string;
+  whaleBgUrl?: string;
   reviewCopy?: boolean;
   mathImages?: boolean;
 }
