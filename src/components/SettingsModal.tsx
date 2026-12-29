@@ -402,7 +402,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 <BrandMark size={52} />
                 <div>
                   <div className="about-name">浩Nice 本地版</div>
-                  <div className="about-version">Version 1.4.0 · 离线可用的公众号排版工作台</div>
+                  <div className="about-version">Version 1.4.1 · 离线可用的公众号排版工作台</div>
                 </div>
               </div>
               <p className="about-desc">

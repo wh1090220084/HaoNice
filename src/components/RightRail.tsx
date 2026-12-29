@@ -4,7 +4,6 @@ import {
   Copy,
   FileCode2,
   History,
-  Maximize2,
   Moon,
   Palette,
   Save,
@@ -69,15 +68,6 @@ export const RightRail: React.FC<RightRailProps> = ({settings, copying, actions}
           aria-label="历史版本"
         >
           <History size={18} />
-        </button>
-        <button
-          type="button"
-          className="rail-btn"
-          data-tip="全屏预览"
-          onClick={actions.toggleFullPreview}
-          aria-label="全屏预览"
-        >
-          <Maximize2 size={18} />
         </button>
       </div>
       <div className="rail-group rail-bottom">

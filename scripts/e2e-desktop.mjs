@@ -1,6 +1,6 @@
 /**
  * HaoNice 浩Nice 桌面版端到端测试
- * 默认测试开发目录（electron .）；设置 MN_EXE=release/HaoNice-1.4.0-win32-x64/HaoNice.exe 可测试打包后的真实 exe。
+ * 默认测试开发目录（electron .）；设置 MN_EXE=release/HaoNice-1.4.1-win32-x64/HaoNice.exe 可测试打包后的真实 exe。
  */
 import {_electron as electron} from "playwright-core";
 import fs from "node:fs";
@@ -102,6 +102,7 @@ check("默认窗口尺寸合理", bounds.width >= 1200 && bounds.height >= 800, 
 await page.screenshot({path: path.join(ROOT, "test-output", "desktop-home.png")});
 await page.screenshot({path: path.join(ROOT, "test-output", "desktop-test.png")});
 
+check("全屏预览入口不重复（仅预览区右上角保留）", (await page.locator(".preview-full-btn").count()) === 1 && (await page.locator('.right-rail [aria-label="全屏预览"]').count()) === 0);
 /* ================= 复制到公众号（Electron 剪贴板） ================= */
 await app.evaluate(({clipboard}) => clipboard.clear());
 await page.locator(".copy-btn").click();
