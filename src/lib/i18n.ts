@@ -266,7 +266,7 @@ const EN: Record<string, string> = {
   "删除所有文章、历史版本与设置，并恢复到初始示例状态": "Delete all articles, history versions and settings, and restore the initial samples",
   "清空数据": "Clear Data",
   "当前正以桌面版运行": "Running as the Desktop App",
-  "Version 1.3.0 · 离线可用的公众号排版工作台": "Version 1.3.0 · Offline WeChat layout workspace",
+  "Version 1.3.1 · 离线可用的公众号排版工作台": "Version 1.3.1 · Offline WeChat layout workspace",
   "参照 mdnice 的编辑体验重新实现的本地优先版本：保留 Markdown 写作、主题切换、一键复制到公众号等核心能力， 去掉登录与云端依赖，所有文章只保存在你的电脑里。": "A local-first desktop app inspired by mdnice: Markdown writing, theme switching and one-click copy to WeChat — with no sign-in or cloud dependency, and all articles stored on your computer.",
   "无需登录": "No Sign-in",
   "本地存储": "Local Storage",
@@ -324,7 +324,7 @@ const EN: Record<string, string> = {
   "在编辑器中缩进": "Indent in the editor",
   "查找栏中跳到下一个匹配项": "Jump to the next match in the find bar",
   "查找栏中跳到上一个匹配项": "Jump to the previous match in the find bar",
-  "Version 1.3.0 · 让 Markdown 排版变 Nice": "Version 1.3.0 · Make Markdown layout Nice",
+  "Version 1.3.1 · 让 Markdown 排版变 Nice": "Version 1.3.1 · Make Markdown layout Nice",
   "这是一个参照 mdnice 编辑体验实现的本地优先版本。保留 Markdown 实时预览、32 套公众号主题、样式微调、 一键复制到公众号、导出与历史版本等核心能力，同时去掉登录与云端依赖，打开即用、断网可用。": "A local-first desktop app inspired by mdnice, with live Markdown preview, 31 WeChat themes, style tuning, one-click copy to WeChat, export and history — no sign-in or cloud dependency, ready offline.",
   "数据留在本机": "Data Stays Local",
   "MD / HTML / PDF / 长图": "MD / HTML / PDF / Image",
@@ -387,8 +387,9 @@ const EN: Record<string, string> = {
   "已关闭": "disabled",
 
   // ---------- 主题名称与描述 ----------
+  "星矢": "Seiya",
   "圣斗士星矢": "Saint Seiya",
-  "燃烧吧，小宇宙！鎏金圣衣、星芒与银河渐变，热血与史诗感并存": "Burn your cosmo! Golden armor, starlight and galaxy gradients with an epic, heroic feel.",
+  "圣斗士星矢 · 燃烧吧，小宇宙！天马座星图、流星拳轨迹与鎏金圣衣，热血与史诗感并存": "Saint Seiya · Burn your cosmo! Pegasus constellation, meteor-fist trails and golden armor with an epic, heroic feel.",
   "皮卡丘": "Pikachu",
   "电力满格！明黄闪电、红脸颊点缀与漫画描边，元气满满": "Full of electric energy! Bright yellow lightning, rosy cheeks and comic outlines.",
   "重影": "Double Shadow",
