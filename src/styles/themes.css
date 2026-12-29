@@ -1,0 +1,2382 @@
+/* =========================================================
+   浩Nice 主题样式（位于 CSS Layer 中，方便自定义 CSS 覆盖）
+   - 所有主题样式最终由 exporter 转换为内联样式，用于公众号复制
+   - 避免依赖 ::before / ::after 表达关键内容，保证复制后视觉一致
+   ========================================================= */
+@layer mn-theme {
+  /* ---------- 内容基础排版 ---------- */
+  .nice-content {
+    --nice-primary: #ef6f60;
+    --nice-text: #353a45;
+    --nice-heading: #1f2329;
+    --nice-muted: #7c8493;
+    --nice-bg: #ffffff;
+    --nice-soft: #fff5f3;
+    --nice-border: #f0dfdc;
+    --nice-strong: var(--nice-primary);
+    --nice-link: var(--nice-primary);
+    --nice-quote-bg: #fff8f7;
+    --nice-quote-text: #4b5160;
+    --nice-quote-border: var(--nice-primary);
+    --nice-th-bg: #fff1ee;
+    --nice-th-color: #2b3038;
+    --nice-td-border: var(--nice-border);
+    --nice-tr-even: transparent;
+    --nice-code-fg: #d95545;
+    --nice-code-bg: #fff2ef;
+    --nice-code-border: transparent;
+    --nice-img-radius: 6px;
+    --nice-toc-bg: var(--nice-soft);
+    --nice-radius: 8px;
+    --nice-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+      "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    --nice-mono: "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    --nice-font-size: 16px;
+    --nice-line-height: 1.8;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 30px 22px 38px;
+    background-color: var(--nice-bg);
+    color: var(--nice-text);
+    font-family: var(--nice-font);
+    font-size: var(--nice-font-size);
+    line-height: var(--nice-line-height);
+    letter-spacing: 0.015em;
+    text-align: left;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .nice-content *,
+  .nice-content *::before,
+  .nice-content *::after {
+    box-sizing: border-box;
+  }
+
+  .nice-content > :first-child {
+    margin-top: 0 !important;
+  }
+
+  .nice-content > :last-child {
+    margin-bottom: 0 !important;
+  }
+
+  .nice-content h1,
+  .nice-content h2,
+  .nice-content h3,
+  .nice-content h4,
+  .nice-content h5,
+  .nice-content h6 {
+    color: var(--nice-heading);
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+    scroll-margin-top: 20px;
+  }
+
+  .nice-content h1 {
+    margin: 1.5em 0 0.85em;
+    padding-bottom: 0.35em;
+    font-size: 1.58em;
+    line-height: 1.35;
+    border-bottom: 2px solid var(--nice-border);
+  }
+
+  .nice-content h2 {
+    margin: 1.85em 0 0.8em;
+    font-size: 1.3em;
+  }
+
+  .nice-content h3 {
+    margin: 1.55em 0 0.65em;
+    font-size: 1.13em;
+  }
+
+  .nice-content h4 {
+    margin: 1.35em 0 0.55em;
+    font-size: 1.03em;
+  }
+
+  .nice-content h5,
+  .nice-content h6 {
+    margin: 1.2em 0 0.5em;
+    font-size: 0.96em;
+    color: var(--nice-muted);
+  }
+
+  .nice-content p {
+    margin: 0 0 1.05em;
+    padding: 0;
+  }
+
+  .nice-content strong {
+    color: var(--nice-strong);
+    font-weight: 700;
+  }
+
+  .nice-content em {
+    font-style: italic;
+  }
+
+  .nice-content del {
+    color: var(--nice-muted);
+    text-decoration: line-through;
+  }
+
+  .nice-content a {
+    color: var(--nice-link);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    word-break: break-all;
+  }
+
+  .nice-content ul,
+  .nice-content ol {
+    margin: 0.75em 0 1.1em;
+    padding-left: 1.55em;
+  }
+
+  .nice-content ul {
+    list-style-type: disc;
+  }
+
+  .nice-content ol {
+    list-style-type: decimal;
+  }
+
+  .nice-content li {
+    margin: 0.36em 0;
+    padding-left: 0.15em;
+  }
+
+  .nice-content li > p {
+    margin: 0.3em 0;
+  }
+
+  .nice-content li > ul,
+  .nice-content li > ol {
+    margin: 0.3em 0 0.4em;
+  }
+
+  .nice-content li::marker {
+    color: var(--nice-primary);
+    font-weight: 600;
+  }
+
+  .nice-content blockquote {
+    margin: 1.25em 0;
+    padding: 14px 16px;
+    background-color: var(--nice-quote-bg);
+    color: var(--nice-quote-text);
+    border-left: 4px solid var(--nice-quote-border);
+    border-radius: 0 var(--nice-radius) var(--nice-radius) 0;
+  }
+
+  .nice-content blockquote > :first-child {
+    margin-top: 0;
+  }
+
+  .nice-content blockquote > :last-child {
+    margin-bottom: 0;
+  }
+
+  .nice-content blockquote p {
+    margin: 0.35em 0;
+  }
+
+  .nice-content blockquote blockquote {
+    margin: 0.7em 0;
+    padding: 8px 12px;
+    background-color: rgba(127, 127, 127, 0.06);
+    border-left-width: 3px;
+  }
+
+  .nice-content :not(pre) > code {
+    margin: 0 2px;
+    padding: 2px 6px;
+    color: var(--nice-code-fg);
+    background-color: var(--nice-code-bg);
+    border: 1px solid var(--nice-code-border);
+    border-radius: 5px;
+    font-family: var(--nice-mono);
+    font-size: 0.86em;
+    font-weight: 500;
+    word-break: break-all;
+  }
+
+  .nice-content hr {
+    height: 1px;
+    margin: 2.1em 0;
+    border: 0;
+    background-color: var(--nice-border);
+  }
+
+  .nice-content img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    border-radius: var(--nice-img-radius);
+  }
+
+  .nice-content .md-figure {
+    margin: 1.35em 0;
+    padding: 0;
+    text-align: center;
+  }
+
+  .nice-content .md-figure img {
+    margin-bottom: 0;
+  }
+
+  .nice-content .md-figure figcaption {
+    margin-top: 8px;
+    color: var(--nice-muted);
+    font-size: 0.8em;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  /* ---------- 公众号兼容图片块（导出时生成） ---------- */
+  .nice-content .md-img-block {
+    display: block;
+    margin: 1.35em 0;
+    padding: 0;
+    text-align: center;
+  }
+  .nice-content .md-img-block img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    border-radius: var(--nice-img-radius);
+  }
+  .nice-content .md-img-caption {
+    display: block;
+    margin-top: 8px;
+    color: var(--nice-muted);
+    font-size: 0.8em;
+    line-height: 1.5;
+    text-align: center;
+  }
+  .nice-content .md-img-inline {
+    display: inline-block;
+    max-width: 100%;
+    margin: 0 2px;
+    vertical-align: middle;
+  }
+  .nice-content .md-img-inline img {
+    display: inline-block;
+    max-width: 100%;
+    height: auto;
+    margin: 0;
+    vertical-align: middle;
+    border-radius: var(--nice-img-radius);
+  }
+
+  /* ---------- 表格 ---------- */
+  .nice-content .table-wrap {
+    margin: 1.25em 0;
+    overflow-x: auto;
+    border-radius: 6px;
+  }
+
+  .nice-content table {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    font-size: 0.92em;
+    line-height: 1.65;
+  }
+
+  .nice-content th {
+    padding: 9px 12px;
+    color: var(--nice-th-color);
+    background-color: var(--nice-th-bg);
+    border: 1px solid var(--nice-td-border);
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  .nice-content td {
+    padding: 9px 12px;
+    border: 1px solid var(--nice-td-border);
+    vertical-align: top;
+  }
+
+  .nice-content tr:nth-child(even) td {
+    background-color: var(--nice-tr-even);
+  }
+
+  /* ---------- 任务清单 ---------- */
+  .nice-content .contains-task-list {
+    padding-left: 0.2em;
+    list-style: none;
+  }
+
+  .nice-content .task-list-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0.45em 0;
+    padding-left: 0;
+    list-style: none;
+  }
+
+  .nice-content .task-list-item > input[type="checkbox"] {
+    flex: 0 0 auto;
+    width: 15px;
+    height: 15px;
+    margin: 0.38em 0 0;
+    accent-color: var(--nice-primary);
+  }
+
+  .nice-content .task-list-item > p {
+    margin: 0;
+  }
+
+  /* ---------- 公众号兼容列表 / 公式文本（导出时生成） ---------- */
+  .nice-content .md-li {
+    display: block;
+    margin: 0.34em 0;
+    padding-left: 1.55em;
+    color: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+    text-align: left;
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+  .nice-content .md-li-marker {
+    display: inline-block;
+    width: 1.55em;
+    margin-left: -1.55em;
+    color: var(--nice-primary);
+    font-weight: 700;
+    font-style: normal;
+    text-align: left;
+    white-space: nowrap;
+  }
+  .nice-content .md-li-task .md-li-marker {
+    font-weight: 400;
+  }
+  .nice-content .md-li-cont {
+    padding-left: 1.55em;
+  }
+  .nice-content .md-li-toc {
+    padding-left: 0;
+  }
+  .nice-content .md-math-inline {
+    font-family: "Cambria Math", "Times New Roman", "STIX Two Math", "Songti SC", "SimSun", serif;
+    font-size: 1.02em;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+  .nice-content .md-math-block {
+    display: block;
+    margin: 1em 0;
+    padding: 8px 10px;
+    color: inherit;
+    font-family: "Cambria Math", "Times New Roman", "STIX Two Math", "Songti SC", "SimSun", serif;
+    font-size: 1.05em;
+    line-height: 1.9;
+    letter-spacing: 0.02em;
+    text-align: center;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+
+  /* ---------- 目录 ---------- */
+  .nice-content .md-toc {
+    margin: 1.4em 0;
+    padding: 14px 16px;
+    background-color: var(--nice-toc-bg);
+    border: 1px dashed var(--nice-border);
+    border-radius: var(--nice-radius);
+    font-size: 0.92em;
+    line-height: 1.7;
+  }
+
+  .nice-content .md-toc-title {
+    margin-bottom: 6px;
+    color: var(--nice-primary);
+    font-size: 0.92em;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  .nice-content .md-toc ul {
+    margin: 0;
+    padding-left: 0;
+    list-style: none;
+  }
+
+  .nice-content .md-toc li {
+    margin: 3px 0;
+    padding-left: 0;
+    list-style: none;
+  }
+
+  .nice-content .md-toc li::marker {
+    content: "";
+  }
+
+  .nice-content .md-toc li.toc-l3 {
+    padding-left: 1.15em;
+    font-size: 0.94em;
+  }
+
+  .nice-content .md-toc li.toc-l4 {
+    padding-left: 2.3em;
+    font-size: 0.9em;
+  }
+
+  .nice-content .md-toc a {
+    color: var(--nice-text);
+    text-decoration: none;
+  }
+
+  /* ---------- 脚注 / 参考链接 / 注音 ---------- */
+  .nice-content .footnotes {
+    margin-top: 2.2em;
+    padding-top: 0.2em;
+    color: var(--nice-muted);
+    font-size: 0.86em;
+    line-height: 1.7;
+  }
+
+  .nice-content .footnotes hr {
+    margin: 1.4em 0 1em;
+  }
+
+  .nice-content .footnotes ol {
+    margin: 0.4em 0;
+    padding-left: 1.4em;
+  }
+
+  .nice-content .footnotes p {
+    margin: 0.2em 0;
+  }
+
+  .nice-content .ref-links {
+    margin-top: 1.9em;
+    padding-top: 0.9em;
+    color: var(--nice-muted);
+    border-top: 1px dashed var(--nice-border);
+    font-size: 0.86em;
+    line-height: 1.7;
+  }
+
+  .nice-content .ref-links-title {
+    margin: 0 0 0.5em;
+    color: var(--nice-text);
+    font-size: 1em;
+    font-weight: 700;
+  }
+
+  .nice-content .ref-links ol {
+    margin: 0;
+    padding-left: 1.4em;
+  }
+
+  .nice-content .ref-links li {
+    margin: 0.28em 0;
+    word-break: break-all;
+  }
+
+  .nice-content .ref-links a {
+    color: var(--nice-muted);
+    text-decoration: none;
+  }
+
+  .nice-content .md-link-ref {
+    color: inherit;
+  }
+
+  .nice-content .md-link-ref sup {
+    margin-left: 2px;
+    color: var(--nice-primary);
+    font-size: 0.72em;
+    font-weight: 700;
+    vertical-align: super;
+    line-height: 0;
+  }
+
+  .nice-content ruby {
+    ruby-position: over;
+  }
+
+  .nice-content rt {
+    color: var(--nice-muted);
+    font-size: 0.55em;
+    font-weight: 400;
+  }
+
+  .nice-content .katex-display {
+    margin: 1.15em 0;
+    padding: 4px 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .nice-content .katex {
+    font-size: 1.04em;
+  }
+
+  .nice-content .md-html-block {
+    margin: 1em 0;
+  }
+
+  /* ---------- 代码块外壳 ---------- */
+  .nice-content .code-block {
+    margin: 1.3em 0;
+    overflow: hidden;
+    background-color: var(--code-bg);
+    border: 1px solid var(--code-border, transparent);
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(20, 26, 44, 0.09);
+  }
+
+  .nice-content .code-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 34px;
+    padding: 7px 12px;
+    color: var(--code-head-fg);
+    background-color: var(--code-head-bg);
+    border-bottom: 1px solid var(--code-head-border);
+    font-family: var(--nice-mono);
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .nice-content .code-dots {
+    display: inline-flex;
+    gap: 6px;
+    margin-right: 4px;
+  }
+
+  .nice-content .code-dots i {
+    display: block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+  }
+
+  .nice-content .code-dots i:nth-child(1) {
+    background-color: #ff5f57;
+  }
+
+  .nice-content .code-dots i:nth-child(2) {
+    background-color: #febc2e;
+  }
+
+  .nice-content .code-dots i:nth-child(3) {
+    background-color: #28c840;
+  }
+
+  .nice-content .code-lang {
+    flex: 1 1 auto;
+    letter-spacing: 0.06em;
+    text-transform: lowercase;
+    opacity: 0.86;
+  }
+
+  .nice-content .code-copy {
+    flex: 0 0 auto;
+    padding: 3px 8px;
+    color: inherit;
+    background-color: rgba(127, 127, 127, 0.16);
+    border: 0;
+    border-radius: 5px;
+    font-family: var(--nice-mono);
+    font-size: 11px;
+    line-height: 1.4;
+    cursor: pointer;
+  }
+
+  .nice-content .code-block.plain .code-dots {
+    display: none;
+  }
+
+  .nice-content .code-block.plain .code-head {
+    justify-content: space-between;
+  }
+
+  .nice-content .code-block pre {
+    margin: 0;
+    padding: 15px 16px;
+    overflow-x: auto;
+    color: var(--code-fg);
+    background-color: transparent;
+    border: 0;
+    border-radius: 0;
+    font-family: var(--nice-mono);
+    font-size: 13px;
+    line-height: 1.68;
+    white-space: pre;
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+
+  .nice-content .code-block pre code {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: 400;
+    white-space: pre;
+    word-break: normal;
+  }
+
+  /* ---------- 代码配色 ---------- */
+  .nice-content[data-code-theme="atom-dark"] {
+    --code-bg: #282c34;
+    --code-fg: #abb2bf;
+    --code-head-bg: #21252b;
+    --code-head-fg: #9da5b4;
+    --code-head-border: #181a1f;
+    --code-border: transparent;
+    --code-comment: #5c6370;
+    --code-keyword: #c678dd;
+    --code-string: #98c379;
+    --code-number: #d19a66;
+    --code-title: #61afef;
+    --code-builtin: #e5c07b;
+    --code-attr: #d19a66;
+    --code-tag: #e06c75;
+    --code-fn: #61afef;
+    --code-deleted: #e06c75;
+    --code-added: #98c379;
+  }
+
+  .nice-content[data-code-theme="github-light"] {
+    --code-bg: #f6f8fa;
+    --code-fg: #24292f;
+    --code-head-bg: #eaeef2;
+    --code-head-fg: #57606a;
+    --code-head-border: #d0d7de;
+    --code-border: #d0d7de;
+    --code-comment: #6e7781;
+    --code-keyword: #cf222e;
+    --code-string: #0a3069;
+    --code-number: #0550ae;
+    --code-title: #8250df;
+    --code-builtin: #953800;
+    --code-attr: #0550ae;
+    --code-tag: #116329;
+    --code-fn: #8250df;
+    --code-deleted: #82071e;
+    --code-added: #116329;
+  }
+
+  .nice-content[data-code-theme="monokai"] {
+    --code-bg: #272822;
+    --code-fg: #f8f8f2;
+    --code-head-bg: #1e1f1c;
+    --code-head-fg: #a6a28c;
+    --code-head-border: #151612;
+    --code-border: transparent;
+    --code-comment: #75715e;
+    --code-keyword: #f92672;
+    --code-string: #e6db74;
+    --code-number: #ae81ff;
+    --code-title: #a6e22e;
+    --code-builtin: #66d9ef;
+    --code-attr: #fd971f;
+    --code-tag: #f92672;
+    --code-fn: #a6e22e;
+    --code-deleted: #f92672;
+    --code-added: #a6e22e;
+  }
+
+  .nice-content[data-code-theme="xcode"] {
+    --code-bg: #ffffff;
+    --code-fg: #1f1f24;
+    --code-head-bg: #f2f2f7;
+    --code-head-fg: #6e6e80;
+    --code-head-border: #e5e5ea;
+    --code-border: #e5e5ea;
+    --code-comment: #7a7a8c;
+    --code-keyword: #ad3da4;
+    --code-string: #c41a16;
+    --code-number: #1c00cf;
+    --code-title: #326d74;
+    --code-builtin: #804fb8;
+    --code-attr: #326d74;
+    --code-tag: #ad3da4;
+    --code-fn: #326d74;
+    --code-deleted: #c41a16;
+    --code-added: #2e7d32;
+  }
+
+  .nice-content[data-code-theme="vs2015"] {
+    --code-bg: #1e1e1e;
+    --code-fg: #d4d4d4;
+    --code-head-bg: #252526;
+    --code-head-fg: #9d9d9d;
+    --code-head-border: #333337;
+    --code-border: transparent;
+    --code-comment: #6a9955;
+    --code-keyword: #569cd6;
+    --code-string: #ce9178;
+    --code-number: #b5cea8;
+    --code-title: #dcdcaa;
+    --code-builtin: #4ec9b0;
+    --code-attr: #9cdcfe;
+    --code-tag: #569cd6;
+    --code-fn: #dcdcaa;
+    --code-deleted: #f14c4c;
+    --code-added: #6a9955;
+  }
+
+  .nice-content[data-code-theme="dracula"] {
+    --code-bg: #282a36;
+    --code-fg: #f8f8f2;
+    --code-head-bg: #21222c;
+    --code-head-fg: #9aa0c0;
+    --code-head-border: #191a21;
+    --code-border: transparent;
+    --code-comment: #6272a4;
+    --code-keyword: #ff79c6;
+    --code-string: #f1fa8c;
+    --code-number: #bd93f9;
+    --code-title: #50fa7b;
+    --code-builtin: #8be9fd;
+    --code-attr: #f1fa8c;
+    --code-tag: #ff79c6;
+    --code-fn: #50fa7b;
+    --code-deleted: #ff5555;
+    --code-added: #50fa7b;
+  }
+
+  .nice-content .hljs-comment,
+  .nice-content .hljs-quote {
+    color: var(--code-comment);
+    font-style: italic;
+  }
+
+  .nice-content .hljs-keyword,
+  .nice-content .hljs-selector-tag,
+  .nice-content .hljs-literal,
+  .nice-content .hljs-doctag,
+  .nice-content .hljs-name,
+  .nice-content .hljs-meta .hljs-keyword {
+    color: var(--code-keyword);
+  }
+
+  .nice-content .hljs-string,
+  .nice-content .hljs-regexp,
+  .nice-content .hljs-attribute,
+  .nice-content .hljs-template-tag,
+  .nice-content .hljs-template-variable {
+    color: var(--code-string);
+  }
+
+  .nice-content .hljs-number,
+  .nice-content .hljs-symbol,
+  .nice-content .hljs-bullet,
+  .nice-content .hljs-link,
+  .nice-content .hljs-selector-attr,
+  .nice-content .hljs-selector-pseudo {
+    color: var(--code-number);
+  }
+
+  .nice-content .hljs-title,
+  .nice-content .hljs-section,
+  .nice-content .hljs-title.class_,
+  .nice-content .hljs-title.function_ {
+    color: var(--code-title);
+  }
+
+  .nice-content .hljs-built_in,
+  .nice-content .hljs-builtin-name,
+  .nice-content .hljs-class .hljs-title {
+    color: var(--code-builtin);
+  }
+
+  .nice-content .hljs-attr,
+  .nice-content .hljs-property,
+  .nice-content .hljs-params,
+  .nice-content .hljs-variable,
+  .nice-content .hljs-meta {
+    color: var(--code-attr);
+  }
+
+  .nice-content .hljs-tag,
+  .nice-content .hljs-selector-id,
+  .nice-content .hljs-selector-class {
+    color: var(--code-tag);
+  }
+
+  .nice-content .hljs-type {
+    color: var(--code-keyword);
+  }
+
+  .nice-content .hljs-addition {
+    color: var(--code-added);
+    background-color: rgba(127, 200, 127, 0.12);
+  }
+
+  .nice-content .hljs-deletion {
+    color: var(--code-deleted);
+    background-color: rgba(230, 110, 110, 0.12);
+  }
+
+  .nice-content .hljs-emphasis {
+    font-style: italic;
+  }
+
+  .nice-content .hljs-strong {
+    font-weight: 700;
+  }
+
+  /* =========================================================
+     主题：皮卡丘（本地定制 · 电系明黄）
+     ========================================================= */
+  .nice-content[data-theme="pikachu"] {
+    --nice-primary: #e94b3c;
+    --nice-text: #3b3324;
+    --nice-heading: #241c0c;
+    --nice-strong: #d9482f;
+    --nice-soft: #fff7d1;
+    --nice-bg: #fffdf5;
+    --nice-border: #eadfbf;
+    --nice-muted: #8a7d63;
+    --nice-quote-bg: #fff7d1;
+    --nice-quote-text: #4a3f28;
+    --nice-quote-border: #e94b3c;
+    --nice-th-bg: #ffd93b;
+    --nice-th-color: #241c0c;
+    --nice-td-border: #e6d7a8;
+    --nice-tr-even: #fffbe8;
+    --nice-code-fg: #b02f24;
+    --nice-code-bg: #fff0b0;
+    --nice-toc-bg: #fff8dc;
+    --nice-link: #c43c2d;
+    --nice-img-radius: 10px;
+    background-color: #fffdf5;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22300%22%20viewBox%3D%220%200%20300%20300%22%3E%20%3Cdefs%3E%20%3Cg%20id%3D%22f%22%3E%20%3Cpath%20d%3D%22M-28%2C-16%20C-38%2C-34%20-46%2C-52%20-44%2C-64%20C-42%2C-70%20-34%2C-66%20-28%2C-56%20C-20%2C-43%20-14%2C-30%20-10%2C-20%20Z%22%20fill%3D%22%23ffe066%22%20stroke%3D%22%23d9b23a%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3Cpath%20d%3D%22M-44%2C-64%20C-42%2C-70%20-34%2C-66%20-28%2C-56%20C-25%2C-50%20-22%2C-45%20-20%2C-40%20C-28%2C-42%20-38%2C-52%20-44%2C-64%20Z%22%20fill%3D%22%234a3d28%22%2F%3E%20%3Cpath%20d%3D%22M28%2C-16%20C38%2C-34%2046%2C-52%2044%2C-64%20C42%2C-70%2034%2C-66%2028%2C-56%20C20%2C-43%2014%2C-30%2010%2C-20%20Z%22%20fill%3D%22%23ffe066%22%20stroke%3D%22%23d9b23a%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3Cpath%20d%3D%22M44%2C-64%20C42%2C-70%2034%2C-66%2028%2C-56%20C25%2C-50%2022%2C-45%2020%2C-40%20C28%2C-42%2038%2C-52%2044%2C-64%20Z%22%20fill%3D%22%234a3d28%22%2F%3E%20%3Cellipse%20cx%3D%220%22%20cy%3D%220%22%20rx%3D%2235%22%20ry%3D%2229%22%20fill%3D%22%23ffe270%22%20stroke%3D%22%23d9b23a%22%20stroke-width%3D%222.2%22%2F%3E%20%3Ccircle%20cx%3D%22-14%22%20cy%3D%22-4%22%20r%3D%224.4%22%20fill%3D%22%234a3d28%22%2F%3E%20%3Ccircle%20cx%3D%22-15.4%22%20cy%3D%22-5.6%22%20r%3D%221.4%22%20fill%3D%22%23fffdf5%22%2F%3E%20%3Ccircle%20cx%3D%2214%22%20cy%3D%22-4%22%20r%3D%224.4%22%20fill%3D%22%234a3d28%22%2F%3E%20%3Ccircle%20cx%3D%2212.6%22%20cy%3D%22-5.6%22%20r%3D%221.4%22%20fill%3D%22%23fffdf5%22%2F%3E%20%3Ccircle%20cx%3D%22-22%22%20cy%3D%229%22%20r%3D%227.2%22%20fill%3D%22%23ff8f80%22%2F%3E%20%3Ccircle%20cx%3D%2222%22%20cy%3D%229%22%20r%3D%227.2%22%20fill%3D%22%23ff8f80%22%2F%3E%20%3Cellipse%20cx%3D%220%22%20cy%3D%224%22%20rx%3D%221.8%22%20ry%3D%221.3%22%20fill%3D%22%238a6a3a%22%2F%3E%20%3Cpath%20d%3D%22M0%2C5.5%20C-2%2C9%20-6%2C9.5%20-8%2C7%20M0%2C5.5%20C2%2C9%206%2C9.5%208%2C7%22%20fill%3D%22none%22%20stroke%3D%22%238a6a3a%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%2F%3E%20%3C%2Fg%3E%20%3Cg%20id%3D%22b%22%3E%20%3Cpath%20d%3D%22M4%2C-34%20L-18%2C-2%20L-4%2C-2%20L-14%2C34%20L20%2C-8%20L5%2C-8%20Z%22%20fill%3D%22%23ffe066%22%20stroke%3D%22%23d9b23a%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3C%2Fg%3E%20%3Cg%20id%3D%22s%22%3E%20%3Cpath%20d%3D%22M0%2C-10%20C1.5%2C-3%203%2C-1.5%2010%2C0%20C3%2C1.5%201.5%2C3%200%2C10%20C-1.5%2C3%20-3%2C1.5%20-10%2C0%20C-3%2C-1.5%20-1.5%2C-3%200%2C-10%20Z%22%20fill%3D%22%23f2c94c%22%2F%3E%20%3C%2Fg%3E%20%3C%2Fdefs%3E%20%3Cg%20opacity%3D%220.48%22%3E%20%3Cuse%20href%3D%22%23f%22%20transform%3D%22translate(76%2086)%20rotate(-12)%20scale(0.92)%22%2F%3E%20%3Cuse%20href%3D%22%23b%22%20transform%3D%22translate(212%2062)%20rotate(18)%20scale(0.72)%22%2F%3E%20%3Cuse%20href%3D%22%23f%22%20transform%3D%22translate(226%20224)%20rotate(12)%20scale(0.78)%22%2F%3E%20%3Cuse%20href%3D%22%23b%22%20transform%3D%22translate(62%20226)%20rotate(-16)%20scale(0.66)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(156%20152)%20scale(0.95)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(20%20164)%20scale(0.55)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(284%20156)%20scale(0.6)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(152%2018)%20scale(0.55)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(150%20286)%20scale(0.6)%22%2F%3E%20%3Ccircle%20cx%3D%22182%22%20cy%3D%22112%22%20r%3D%222.2%22%20fill%3D%22%23f2c94c%22%2F%3E%20%3Ccircle%20cx%3D%2240%22%20cy%3D%2242%22%20r%3D%222.4%22%20fill%3D%22%23f2c94c%22%2F%3E%20%3Ccircle%20cx%3D%22272%22%20cy%3D%22272%22%20r%3D%222.4%22%20fill%3D%22%23f2c94c%22%2F%3E%20%3Ccircle%20cx%3D%22110%22%20cy%3D%22264%22%20r%3D%222%22%20fill%3D%22%23f2c94c%22%2F%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E");
+    background-repeat: repeat;
+    background-size: 300px 300px;
+  }
+  .nice-content[data-theme="pikachu"] h1 {
+    display: table;
+    max-width: 100%;
+    margin: 1.25em 0 0.95em;
+    padding: 6px 16px 7px;
+    color: #241c0c;
+    background: linear-gradient(180deg, #ffe15a 0%, #ffd12e 100%);
+    border: 2px solid #241c0c;
+    border-radius: 14px 14px 14px 4px;
+    box-shadow: 4px 4px 0 #241c0c;
+    font-size: 1.48em;
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: 0.02em;
+  }
+  .nice-content[data-theme="pikachu"] h2 {
+    display: table;
+    max-width: 100%;
+    margin: 1.8em 0 0.8em;
+    padding: 6px 16px 6px 14px;
+    color: #241c0c;
+    background: linear-gradient(90deg, #ffd93b 0%, #ffe66d 100%);
+    border-left: 6px solid #241c0c;
+    border-bottom: 3px solid #e94b3c;
+    border-radius: 8px 8px 8px 2px;
+    box-shadow: 3px 3px 0 rgba(36, 28, 12, 0.14);
+    font-size: 1.22em;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+  .nice-content[data-theme="pikachu"] h3 {
+    padding: 4px 10px;
+    color: #2b2416;
+    background: linear-gradient(90deg, #fff1a6 0%, rgba(255, 241, 166, 0) 92%);
+    border-left: 4px solid #e94b3c;
+    border-radius: 4px;
+    font-weight: 750;
+  }
+  .nice-content[data-theme="pikachu"] h4 {
+    color: #b02f24;
+  }
+  .nice-content[data-theme="pikachu"] blockquote {
+    padding: 14px 16px;
+    background-color: #fff7d1;
+    border: 1.5px solid #f0d36a;
+    border-left: 5px solid #e94b3c;
+    border-radius: 10px;
+    box-shadow: 3px 3px 0 #fff0a8;
+  }
+  .nice-content[data-theme="pikachu"] blockquote blockquote {
+    background-color: #fffbe6;
+    box-shadow: none;
+  }
+  .nice-content[data-theme="pikachu"] th {
+    border-color: #d9b21e;
+  }
+  .nice-content[data-theme="pikachu"] .md-toc {
+    background-color: #fff8dc;
+    border: 1.5px dashed #e2b81f;
+    border-radius: 10px;
+  }
+  .nice-content[data-theme="pikachu"] .md-toc-title {
+    color: #9a6500;
+  }
+  .nice-content[data-theme="pikachu"] .code-block {
+    border: 2px solid #241c0c;
+    border-radius: 10px;
+    box-shadow: 4px 4px 0 #f5c400;
+  }
+  .nice-content[data-theme="pikachu"] .md-figure img,
+  .nice-content[data-theme="pikachu"] .md-img-block img,
+  .nice-content[data-theme="pikachu"] .md-img-inline img {
+    border: 2px solid #241c0c;
+    border-radius: 10px;
+    box-shadow: 4px 4px 0 #ffd93b;
+  }
+  .nice-content[data-theme="pikachu"] hr {
+    height: 3px;
+    background: linear-gradient(90deg, #ffd93b 0%, #e94b3c 55%, rgba(233, 75, 60, 0) 100%);
+    border-radius: 999px;
+  }
+  .nice-content[data-theme="pikachu"] li::marker {
+    color: #d9482f;
+  }
+
+  /* =========================================================
+     主题：橙心
+     ========================================================= */
+  .nice-content[data-theme="orange"] {
+    --nice-primary: #ef6f60;
+    --nice-text: #3a3f4a;
+    --nice-heading: #1f2329;
+    --nice-strong: #16181d;
+    --nice-soft: #fff4f1;
+    --nice-border: #f3e0dc;
+    --nice-quote-bg: #fff8f7;
+    --nice-quote-border: #ef6f60;
+    --nice-th-bg: #ef6f60;
+    --nice-th-color: #ffffff;
+    --nice-code-fg: #d95545;
+    --nice-code-bg: #fff1ee;
+    --nice-tr-even: #fffbfa;
+  }
+  .nice-content[data-theme="orange"] h1 {
+    padding-left: 12px;
+    border-bottom: 0;
+    border-left: 5px solid #ef6f60;
+  }
+  .nice-content[data-theme="orange"] h2 {
+    display: table;
+    max-width: 100%;
+    padding: 4px 12px;
+    color: #ffffff;
+    background-color: #ef6f60;
+    border-radius: 4px 4px 4px 0;
+    font-size: 1.18em;
+    line-height: 1.55;
+  }
+  .nice-content[data-theme="orange"] h3 {
+    padding-left: 10px;
+    color: #2b3038;
+    border-left: 3px solid #ef6f60;
+  }
+  .nice-content[data-theme="orange"] h4 {
+    color: #ef6f60;
+  }
+  .nice-content[data-theme="orange"] blockquote {
+    border-radius: 0 6px 6px 0;
+  }
+  .nice-content[data-theme="orange"] hr {
+    background: linear-gradient(90deg, #ef6f60, #f6b2a8 45%, transparent);
+  }
+
+  /* =========================================================
+     主题：姹紫
+     ========================================================= */
+  .nice-content[data-theme="purple"] {
+    --nice-primary: #7c4dff;
+    --nice-text: #403d55;
+    --nice-heading: #2c2547;
+    --nice-strong: #201a35;
+    --nice-soft: #f8f5ff;
+    --nice-border: #e8e0fb;
+    --nice-quote-bg: #faf8ff;
+    --nice-quote-border: #8b6cf6;
+    --nice-th-bg: #f3efff;
+    --nice-th-color: #5b2be0;
+    --nice-code-fg: #6d3ff0;
+    --nice-code-bg: #f4f0ff;
+    --nice-toc-bg: #faf8ff;
+  }
+  .nice-content[data-theme="purple"] h1 {
+    color: #4b22c9;
+    border-bottom: 2px solid #e5dcff;
+  }
+  .nice-content[data-theme="purple"] h2 {
+    padding: 0.5em 0;
+    color: #6b3df0;
+    text-align: center;
+    border-top: 1px solid #e7ddff;
+    border-bottom: 1px solid #e7ddff;
+    letter-spacing: 0.06em;
+  }
+  .nice-content[data-theme="purple"] h3 {
+    padding-left: 12px;
+    color: #7c4dff;
+    border-left: 3px solid #7c4dff;
+  }
+  .nice-content[data-theme="purple"] h4 {
+    color: #6d3ff0;
+  }
+  .nice-content[data-theme="purple"] blockquote {
+    border-left-width: 3px;
+    border-radius: 6px;
+  }
+  .nice-content[data-theme="purple"] hr {
+    background-color: #e7ddff;
+  }
+
+  /* =========================================================
+     主题：嫩青
+     ========================================================= */
+  .nice-content[data-theme="tender-green"] {
+    --nice-primary: #2aa896;
+    --nice-text: #3d4a48;
+    --nice-heading: #1f3a36;
+    --nice-strong: #1f9d8b;
+    --nice-soft: #f1faf8;
+    --nice-border: #d6efea;
+    --nice-quote-bg: #f4fbf9;
+    --nice-quote-border: #47c1a8;
+    --nice-th-bg: #e9f8f5;
+    --nice-th-color: #1f8f82;
+    --nice-code-fg: #1f9d8b;
+    --nice-code-bg: #edf9f6;
+    --nice-tr-even: #f9fdfc;
+  }
+  .nice-content[data-theme="tender-green"] h1 {
+    color: #1f8f82;
+    border-bottom: 2px solid #bfe9e1;
+  }
+  .nice-content[data-theme="tender-green"] h2 {
+    padding: 6px 12px;
+    color: #1f8f82;
+    background-color: #f0faf8;
+    border-left: 4px solid #47c1a8;
+    border-radius: 0 6px 6px 0;
+  }
+  .nice-content[data-theme="tender-green"] h3 {
+    color: #2aa896;
+  }
+  .nice-content[data-theme="tender-green"] h4 {
+    color: #238f80;
+  }
+  .nice-content[data-theme="tender-green"] hr {
+    background: linear-gradient(90deg, #47c1a8, #c9eee7 55%, transparent);
+  }
+
+  /* =========================================================
+     主题：绿意
+     ========================================================= */
+  .nice-content[data-theme="green"] {
+    --nice-primary: #35b378;
+    --nice-text: #474d52;
+    --nice-heading: #1f3a2d;
+    --nice-strong: #2ea86d;
+    --nice-soft: #f2faf6;
+    --nice-border: #d5ecdf;
+    --nice-quote-bg: #f5fbf8;
+    --nice-quote-border: #35b378;
+    --nice-th-bg: #35b378;
+    --nice-th-color: #ffffff;
+    --nice-code-fg: #2ea86d;
+    --nice-code-bg: #edf9f2;
+    --nice-toc-bg: #f5fbf8;
+  }
+  .nice-content[data-theme="green"] h1 {
+    color: #1f8a58;
+    border-bottom: 2px solid #c9ebd9;
+  }
+  .nice-content[data-theme="green"] h2 {
+    padding-bottom: 6px;
+    color: #2ea86d;
+    border-bottom: 2px solid #bfe9d3;
+  }
+  .nice-content[data-theme="green"] h3 {
+    padding-left: 12px;
+    color: #35b378;
+    border-left: 4px solid #35b378;
+  }
+  .nice-content[data-theme="green"] h4 {
+    color: #238a5b;
+  }
+  .nice-content[data-theme="green"] hr {
+    background-color: #cfe9db;
+  }
+
+  /* =========================================================
+     主题：红绯
+     ========================================================= */
+  .nice-content[data-theme="red"] {
+    --nice-primary: #e8483f;
+    --nice-text: #3f3f3f;
+    --nice-heading: #262626;
+    --nice-strong: #f83929;
+    --nice-soft: #fff5f4;
+    --nice-border: #f1d7d4;
+    --nice-quote-bg: #f7f7f7;
+    --nice-quote-border: #e8483f;
+    --nice-th-bg: #dbd9d8;
+    --nice-th-color: #353535;
+    --nice-code-fg: #f83929;
+    --nice-code-bg: #f3f3f3;
+    --nice-toc-bg: #faf7f7;
+  }
+  .nice-content[data-theme="red"] h1 {
+    color: #e8483f;
+    text-align: center;
+    border-bottom: 0;
+    letter-spacing: 0.05em;
+  }
+  .nice-content[data-theme="red"] h2 {
+    padding: 4px 0 4px 14px;
+    color: #d93a30;
+    background: linear-gradient(90deg, #fff1f0, rgba(255, 241, 240, 0));
+    border-left: 5px solid #e8483f;
+  }
+  .nice-content[data-theme="red"] h3 {
+    color: #e8483f;
+  }
+  .nice-content[data-theme="red"] h4 {
+    color: #b92e27;
+  }
+  .nice-content[data-theme="red"] th {
+    border-color: #c9c7c6;
+  }
+  .nice-content[data-theme="red"] hr {
+    background: linear-gradient(90deg, #e8483f, #f3b4ae 40%, transparent);
+  }
+
+  /* =========================================================
+     主题：蓝莹
+     ========================================================= */
+  .nice-content[data-theme="blue"] {
+    --nice-primary: #3b82f6;
+    --nice-text: #2f3a4f;
+    --nice-heading: #172b4d;
+    --nice-strong: #2563eb;
+    --nice-soft: #f2f7ff;
+    --nice-border: #d9e6fb;
+    --nice-quote-bg: #f4f8ff;
+    --nice-quote-border: #3b82f6;
+    --nice-th-bg: #eff6ff;
+    --nice-th-color: #1d4ed8;
+    --nice-code-fg: #2563eb;
+    --nice-code-bg: #eef5ff;
+    --nice-toc-bg: #f4f8ff;
+  }
+  .nice-content[data-theme="blue"] h1 {
+    color: #1d4ed8;
+    border-bottom: 2px solid #dbeafe;
+  }
+  .nice-content[data-theme="blue"] h2 {
+    padding: 9px 14px;
+    color: #1d4ed8;
+    background: linear-gradient(90deg, #eaf3ff, #f8fbff);
+    border-left: 4px solid #3b82f6;
+    border-radius: 8px;
+  }
+  .nice-content[data-theme="blue"] h3 {
+    padding-left: 12px;
+    color: #2563eb;
+    border-left: 3px solid #93c5fd;
+  }
+  .nice-content[data-theme="blue"] h4 {
+    color: #3b82f6;
+  }
+  .nice-content[data-theme="blue"] blockquote {
+    border-radius: 8px;
+  }
+  .nice-content[data-theme="blue"] hr {
+    background: linear-gradient(90deg, #3b82f6, #bfdbfe 50%, transparent);
+  }
+
+  /* =========================================================
+     主题：兰青
+     ========================================================= */
+  .nice-content[data-theme="orchid"] {
+    --nice-primary: #009688;
+    --nice-text: #333b3a;
+    --nice-heading: #123f3a;
+    --nice-strong: #009688;
+    --nice-soft: #f0f8f7;
+    --nice-border: #d0e7e4;
+    --nice-quote-bg: #f2f8f7;
+    --nice-quote-border: #009688;
+    --nice-th-bg: #009688;
+    --nice-th-color: #ffffff;
+    --nice-code-fg: #009688;
+    --nice-code-bg: #edf7f6;
+    --nice-toc-bg: #f2f8f7;
+  }
+  .nice-content[data-theme="orchid"] h1 {
+    color: #00796b;
+    border-bottom: 2px solid #b8e0db;
+  }
+  .nice-content[data-theme="orchid"] h2 {
+    padding-bottom: 6px;
+    color: #00796b;
+    border-bottom: 2px solid #009688;
+  }
+  .nice-content[data-theme="orchid"] h3 {
+    color: #009688;
+  }
+  .nice-content[data-theme="orchid"] h4 {
+    color: #00796b;
+  }
+  .nice-content[data-theme="orchid"] th {
+    border-color: #009688;
+  }
+  .nice-content[data-theme="orchid"] hr {
+    background-color: #c6e4e0;
+  }
+
+  /* =========================================================
+     主题：山吹
+     ========================================================= */
+  .nice-content[data-theme="yamabuki"] {
+    --nice-primary: #d9922e;
+    --nice-text: #4a4238;
+    --nice-heading: #352b1f;
+    --nice-strong: #1f1b16;
+    --nice-soft: #fff8ec;
+    --nice-border: #f1e3cc;
+    --nice-quote-bg: #fff8ec;
+    --nice-quote-border: #f0b24a;
+    --nice-th-bg: #fdf3e2;
+    --nice-th-color: #5a4324;
+    --nice-code-fg: #9b6e23;
+    --nice-code-bg: #fff4e0;
+    --nice-toc-bg: #fffaf1;
+  }
+  .nice-content[data-theme="yamabuki"] h1 {
+    color: #3a2f22;
+    border-bottom: 2px solid #f2dfc0;
+  }
+  .nice-content[data-theme="yamabuki"] h2 {
+    padding: 5px 12px;
+    color: #3a2f22;
+    background-color: #fffaf0;
+    border-left: 5px solid #f0b24a;
+  }
+  .nice-content[data-theme="yamabuki"] h3 {
+    color: #c98624;
+  }
+  .nice-content[data-theme="yamabuki"] h4 {
+    color: #a76b18;
+  }
+  .nice-content[data-theme="yamabuki"] hr {
+    background: linear-gradient(90deg, #f0b24a, #f6e3c5 50%, transparent);
+  }
+
+  /* =========================================================
+     主题：极简黑
+     ========================================================= */
+  .nice-content[data-theme="minimal-black"] {
+    --nice-primary: #111111;
+    --nice-text: #262626;
+    --nice-heading: #000000;
+    --nice-strong: #000000;
+    --nice-soft: #f6f6f6;
+    --nice-border: #e6e6e6;
+    --nice-quote-bg: #fafafa;
+    --nice-quote-border: #111111;
+    --nice-th-bg: #f5f5f5;
+    --nice-th-color: #000000;
+    --nice-code-fg: #1e6bb8;
+    --nice-code-bg: #f2f2f2;
+    --nice-radius: 0px;
+    --nice-toc-bg: #fafafa;
+  }
+  .nice-content[data-theme="minimal-black"] h1 {
+    color: #000000;
+    text-align: center;
+    border-bottom: 0;
+    letter-spacing: 0.04em;
+  }
+  .nice-content[data-theme="minimal-black"] h2 {
+    display: table;
+    max-width: 100%;
+    margin-right: auto;
+    margin-left: auto;
+    padding: 7px 20px;
+    color: #ffffff;
+    background-color: #111111;
+    border-radius: 0;
+    font-size: 1.16em;
+    letter-spacing: 0.08em;
+    text-align: center;
+  }
+  .nice-content[data-theme="minimal-black"] h3 {
+    padding-left: 12px;
+    color: #000000;
+    border-left: 3px solid #111111;
+  }
+  .nice-content[data-theme="minimal-black"] h4 {
+    color: #000000;
+  }
+  .nice-content[data-theme="minimal-black"] blockquote {
+    border-radius: 0;
+  }
+  .nice-content[data-theme="minimal-black"] .md-toc {
+    border-style: solid;
+  }
+
+  /* =========================================================
+     主题：前端之巅同款
+     ========================================================= */
+  .nice-content[data-theme="top-dev"] {
+    --nice-primary: #ef6f60;
+    --nice-text: #3a3a3a;
+    --nice-heading: #ef6f60;
+    --nice-strong: #161616;
+    --nice-soft: #fff4f2;
+    --nice-border: #f0dedc;
+    --nice-quote-bg: #f4f4f4;
+    --nice-quote-border: #ef6f60;
+    --nice-th-bg: #f5f5f5;
+    --nice-th-color: #1a1a1a;
+    --nice-code-fg: #3c70c6;
+    --nice-code-bg: #eef2f8;
+    --nice-radius: 0px;
+    --nice-toc-bg: #faf8f8;
+  }
+  .nice-content[data-theme="top-dev"] h1 {
+    color: #ef6f60;
+    text-align: center;
+    border-bottom: 0;
+    letter-spacing: 0.03em;
+  }
+  .nice-content[data-theme="top-dev"] h2 {
+    padding-bottom: 6px;
+    color: #ef6f60;
+    border-bottom: 1px solid #f0dedc;
+    text-align: center;
+  }
+  .nice-content[data-theme="top-dev"] h3 {
+    padding-left: 12px;
+    color: #1f2329;
+    border-left: 4px solid #ef6f60;
+  }
+  .nice-content[data-theme="top-dev"] h4 {
+    color: #ef6f60;
+  }
+  .nice-content[data-theme="top-dev"] blockquote {
+    border-radius: 0;
+  }
+  .nice-content[data-theme="top-dev"] th {
+    border-color: #e2e2e2;
+  }
+
+  /* =========================================================
+     主题：极客黑
+     ========================================================= */
+  .nice-content[data-theme="geek-black"] {
+    --nice-primary: #ef7060;
+    --nice-text: #383c44;
+    --nice-heading: #1f2329;
+    --nice-strong: #ef7060;
+    --nice-soft: #f6f6f7;
+    --nice-border: #e5e6ea;
+    --nice-quote-bg: #f6f6f7;
+    --nice-quote-border: #ef7060;
+    --nice-th-bg: #2b2f36;
+    --nice-th-color: #ffffff;
+    --nice-code-fg: #ef7060;
+    --nice-code-bg: #f2f3f5;
+    --nice-tr-even: #fafafb;
+    --nice-toc-bg: #f7f7f8;
+  }
+  .nice-content[data-theme="geek-black"] h1 {
+    color: #1f2329;
+    border-bottom: 3px solid #2b2f36;
+  }
+  .nice-content[data-theme="geek-black"] h2 {
+    display: table;
+    max-width: 100%;
+    padding: 7px 16px;
+    color: #ffffff;
+    background-color: #2b2f36;
+    border-radius: 4px;
+    font-size: 1.2em;
+  }
+  .nice-content[data-theme="geek-black"] h3 {
+    padding-bottom: 5px;
+    color: #ef7060;
+    border-bottom: 1px solid #f0d6d2;
+  }
+  .nice-content[data-theme="geek-black"] h4 {
+    color: #2b2f36;
+  }
+  .nice-content[data-theme="geek-black"] th {
+    border-color: #2b2f36;
+  }
+
+  /* =========================================================
+     主题：蔷薇紫
+     ========================================================= */
+  .nice-content[data-theme="rose-purple"] {
+    --nice-primary: #8b5cf6;
+    --nice-text: #46424f;
+    --nice-heading: #3b2a63;
+    --nice-strong: #7c3aed;
+    --nice-soft: #f8f4ff;
+    --nice-border: #e8ddfa;
+    --nice-quote-bg: #f6eeff;
+    --nice-quote-border: #a78bfa;
+    --nice-th-bg: #f3eeff;
+    --nice-th-color: #6d28d9;
+    --nice-code-fg: #7c3aed;
+    --nice-code-bg: #f5f0ff;
+    --nice-toc-bg: #faf7ff;
+  }
+  .nice-content[data-theme="rose-purple"] h1 {
+    color: #5b21b6;
+    border-bottom: 2px solid #e7dbfb;
+  }
+  .nice-content[data-theme="rose-purple"] h2 {
+    padding: 6px 12px;
+    color: #7c3aed;
+    background-color: #f7f2ff;
+    border-radius: 8px;
+  }
+  .nice-content[data-theme="rose-purple"] h3 {
+    padding-left: 12px;
+    color: #8b5cf6;
+    border-left: 3px solid #c4b5fd;
+  }
+  .nice-content[data-theme="rose-purple"] h4 {
+    color: #7c3aed;
+  }
+  .nice-content[data-theme="rose-purple"] blockquote {
+    border-radius: 8px;
+  }
+
+  /* =========================================================
+     主题：萌绿
+     ========================================================= */
+  .nice-content[data-theme="sprout"] {
+    --nice-primary: #1fa85f;
+    --nice-text: #3f4a44;
+    --nice-heading: #16884a;
+    --nice-strong: #1a9a56;
+    --nice-soft: #f1fbf5;
+    --nice-border: #d3f0e0;
+    --nice-quote-bg: #f4fcf7;
+    --nice-quote-border: #34d17c;
+    --nice-th-bg: #eafaf1;
+    --nice-th-color: #16884a;
+    --nice-code-fg: #1fa85f;
+    --nice-code-bg: #edf9f2;
+    --nice-toc-bg: #f5fcf8;
+  }
+  .nice-content[data-theme="sprout"] h1 {
+    color: #16884a;
+    text-align: center;
+    border-bottom: 0;
+  }
+  .nice-content[data-theme="sprout"] h2 {
+    color: #1fa85f;
+    text-align: center;
+  }
+  .nice-content[data-theme="sprout"] h3 {
+    padding-left: 12px;
+    color: #1fa85f;
+    border-left: 3px solid #7be3a8;
+  }
+  .nice-content[data-theme="sprout"] h4 {
+    color: #16884a;
+  }
+  .nice-content[data-theme="sprout"] blockquote {
+    border-radius: 8px;
+  }
+  .nice-content[data-theme="sprout"] hr {
+    background: linear-gradient(90deg, #34d17c, #c5f0d8 55%, transparent);
+  }
+
+  /* =========================================================
+     主题：全栈蓝
+     ========================================================= */
+  .nice-content[data-theme="fullstack-blue"] {
+    --nice-primary: #3594f7;
+    --nice-text: #3a4556;
+    --nice-heading: #153e6d;
+    --nice-strong: #3594f7;
+    --nice-soft: #f1f8ff;
+    --nice-border: #d6e8fb;
+    --nice-quote-bg: #eef7ff;
+    --nice-quote-border: #3594f7;
+    --nice-th-bg: #3594f7;
+    --nice-th-color: #ffffff;
+    --nice-code-fg: #3594f7;
+    --nice-code-bg: #eef6ff;
+    --nice-td-border: #cfe4fa;
+    --nice-tr-even: #f8fbff;
+    --nice-toc-bg: #f3f9ff;
+  }
+  .nice-content[data-theme="fullstack-blue"] h1 {
+    color: #1a6fd1;
+    border-bottom: 2px solid #d6e8fb;
+  }
+  .nice-content[data-theme="fullstack-blue"] h2 {
+    padding: 8px 12px;
+    color: #1f78dd;
+    background: linear-gradient(90deg, #e9f3ff, #f9fcff);
+    border-left: 4px solid #3594f7;
+    border-radius: 6px;
+  }
+  .nice-content[data-theme="fullstack-blue"] h3 {
+    padding-bottom: 4px;
+    color: #3594f7;
+    border-bottom: 1px solid #d9eafd;
+  }
+  .nice-content[data-theme="fullstack-blue"] h4 {
+    color: #1f78dd;
+  }
+  .nice-content[data-theme="fullstack-blue"] th {
+    border-color: #3594f7;
+  }
+
+  /* =========================================================
+     主题：橙蓝风
+     ========================================================= */
+  .nice-content[data-theme="orange-blue"] {
+    --nice-primary: #2c5cc5;
+    --nice-text: #424b5d;
+    --nice-heading: #1f2a44;
+    --nice-strong: #424b5d;
+    --nice-soft: #f5f8fd;
+    --nice-border: #e4e9f2;
+    --nice-quote-bg: #ffffff;
+    --nice-quote-border: #eb6161;
+    --nice-th-bg: #eef3fb;
+    --nice-th-color: #1f2a44;
+    --nice-code-fg: #eb6161;
+    --nice-code-bg: #fff0ef;
+    --nice-td-border: #e2e8f2;
+    --nice-toc-bg: #f7f9fc;
+  }
+  .nice-content[data-theme="orange-blue"] h1 {
+    padding-bottom: 8px;
+    color: #1f2a44;
+    border-bottom: 3px solid #eb6161;
+  }
+  .nice-content[data-theme="orange-blue"] h2 {
+    padding: 5px 12px;
+    color: #1f2a44;
+    background-color: #f7f9fc;
+    border-left: 5px solid #eb6161;
+  }
+  .nice-content[data-theme="orange-blue"] h3 {
+    color: #eb6161;
+  }
+  .nice-content[data-theme="orange-blue"] h4 {
+    color: #2c5cc5;
+  }
+  .nice-content[data-theme="orange-blue"] blockquote {
+    padding: 16px 18px;
+    border: 1px solid #e8edf5;
+    border-left: 4px solid #eb6161;
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(31, 42, 68, 0.07);
+  }
+  .nice-content[data-theme="orange-blue"] li::marker {
+    color: #2c5cc5;
+  }
+
+  /* =========================================================
+     主题：明黄
+     ========================================================= */
+  .nice-content[data-theme="amber"] {
+    --nice-primary: #c98a00;
+    --nice-text: #2e2c28;
+    --nice-heading: #16150f;
+    --nice-strong: #000000;
+    --nice-soft: #fff8e1;
+    --nice-border: #efe2bd;
+    --nice-quote-bg: #fff8e1;
+    --nice-quote-border: #ffc300;
+    --nice-th-bg: #1f1f1f;
+    --nice-th-color: #ffc300;
+    --nice-code-fg: #a86b00;
+    --nice-code-bg: #fff3c9;
+    --nice-td-border: #ece2c6;
+    --nice-tr-even: #fffdf6;
+    --nice-toc-bg: #fff9e8;
+  }
+  .nice-content[data-theme="amber"] h1 {
+    display: table;
+    max-width: 100%;
+    padding: 8px 16px;
+    color: #111111;
+    background-color: #ffc300;
+    border-bottom: 0;
+    border-radius: 6px;
+  }
+  .nice-content[data-theme="amber"] h2 {
+    display: table;
+    max-width: 100%;
+    padding: 5px 12px;
+    color: #111111;
+    background-color: #ffc300;
+    border-radius: 4px;
+  }
+  .nice-content[data-theme="amber"] h3 {
+    padding-bottom: 4px;
+    color: #111111;
+    border-bottom: 2px solid #ffc300;
+  }
+  .nice-content[data-theme="amber"] h4 {
+    color: #a86b00;
+  }
+  .nice-content[data-theme="amber"] th {
+    border-color: #1f1f1f;
+  }
+  .nice-content[data-theme="amber"] hr {
+    background: #ffc300;
+  }
+
+  /* =========================================================
+     主题：凝夜紫（深色）
+     ========================================================= */
+  .nice-content[data-theme="night-purple"] {
+    --nice-primary: #a78bfa;
+    --nice-text: #d8d2ec;
+    --nice-heading: #ffffff;
+    --nice-strong: #ffd166;
+    --nice-soft: rgba(167, 139, 250, 0.1);
+    --nice-bg: #1b1430;
+    --nice-border: #3c305f;
+    --nice-muted: #9d94bd;
+    --nice-quote-bg: rgba(167, 139, 250, 0.12);
+    --nice-quote-text: #d3cbea;
+    --nice-quote-border: #a78bfa;
+    --nice-th-bg: #2b2149;
+    --nice-th-color: #efe6ff;
+    --nice-td-border: #3c305f;
+    --nice-tr-even: rgba(255, 255, 255, 0.025);
+    --nice-code-fg: #ffd166;
+    --nice-code-bg: rgba(167, 139, 250, 0.16);
+    --nice-toc-bg: rgba(167, 139, 250, 0.08);
+    --nice-link: #c4b5fd;
+  }
+  .nice-content[data-theme="night-purple"] h1 {
+    color: #ffffff;
+    border-bottom: 1px solid #443665;
+  }
+  .nice-content[data-theme="night-purple"] h2 {
+    padding-left: 12px;
+    color: #ffffff;
+    border-left: 4px solid #a78bfa;
+  }
+  .nice-content[data-theme="night-purple"] h3 {
+    color: #c4b5fd;
+  }
+  .nice-content[data-theme="night-purple"] h4 {
+    color: #e9dcff;
+  }
+  .nice-content[data-theme="night-purple"] blockquote {
+    border-left-color: #a78bfa;
+  }
+  .nice-content[data-theme="night-purple"] .code-block {
+    border-color: #443665;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  }
+  .nice-content[data-theme="night-purple"] hr {
+    background-color: #3c305f;
+  }
+
+  /* =========================================================
+     主题：萌粉
+     ========================================================= */
+  .nice-content[data-theme="pink"] {
+    --nice-primary: #db2777;
+    --nice-text: #4a3f47;
+    --nice-heading: #9d174d;
+    --nice-strong: #ec4899;
+    --nice-soft: #fff5fa;
+    --nice-border: #f9d6e8;
+    --nice-quote-bg: #fff5fa;
+    --nice-quote-border: #f472b6;
+    --nice-th-bg: #fce7f3;
+    --nice-th-color: #9d174d;
+    --nice-code-fg: #db2777;
+    --nice-code-bg: #fdf2f8;
+    --nice-td-border: #f8d7e7;
+    --nice-tr-even: #fffafd;
+    --nice-toc-bg: #fff5fa;
+  }
+  .nice-content[data-theme="pink"] h1 {
+    color: #db2777;
+    text-align: center;
+    border-bottom: 0;
+  }
+  .nice-content[data-theme="pink"] h2 {
+    display: table;
+    max-width: 100%;
+    margin-right: auto;
+    margin-left: auto;
+    padding: 5px 16px;
+    color: #ec4899;
+    background-color: #fff0f7;
+    border-radius: 10px;
+    text-align: center;
+  }
+  .nice-content[data-theme="pink"] h3 {
+    padding-bottom: 4px;
+    color: #db2777;
+    border-bottom: 2px dotted #f9a8d4;
+  }
+  .nice-content[data-theme="pink"] h4 {
+    color: #be185d;
+  }
+  .nice-content[data-theme="pink"] blockquote {
+    border-radius: 10px;
+  }
+  .nice-content[data-theme="pink"] hr {
+    background: linear-gradient(90deg, #f9a8d4, #fce7f3 50%, transparent);
+  }
+
+  /* =========================================================
+     主题：Obsidian（深色）
+     ========================================================= */
+  .nice-content[data-theme="obsidian"] {
+    --nice-primary: #f4569d;
+    --nice-text: #b9bdc9;
+    --nice-heading: #ffffff;
+    --nice-strong: #f4589d;
+    --nice-soft: #1d1f27;
+    --nice-bg: #16171d;
+    --nice-border: #2c2f3b;
+    --nice-muted: #858b9c;
+    --nice-quote-bg: #1d1f27;
+    --nice-quote-text: #c4c8d4;
+    --nice-quote-border: #f4569d;
+    --nice-th-bg: #22242e;
+    --nice-th-color: #ffffff;
+    --nice-td-border: #2c2f3b;
+    --nice-tr-even: rgba(255, 255, 255, 0.02);
+    --nice-code-fg: #f4569d;
+    --nice-code-bg: rgba(244, 86, 157, 0.12);
+    --nice-toc-bg: #1d1f27;
+    --nice-link: #f4569d;
+  }
+  .nice-content[data-theme="obsidian"] h1 {
+    color: #ffffff;
+    border-bottom: 1px solid #2c2f3b;
+  }
+  .nice-content[data-theme="obsidian"] h2 {
+    padding-left: 12px;
+    color: #ffffff;
+    border-left: 4px solid #f4569d;
+  }
+  .nice-content[data-theme="obsidian"] h3 {
+    color: #f4569d;
+  }
+  .nice-content[data-theme="obsidian"] h4 {
+    color: #ffffff;
+  }
+  .nice-content[data-theme="obsidian"] .code-block {
+    border-color: #2c2f3b;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  }
+  .nice-content[data-theme="obsidian"] hr {
+    background-color: #2c2f3b;
+  }
+
+  /* =========================================================
+     主题：灵动蓝（深色）
+     ========================================================= */
+  .nice-content[data-theme="vivid-blue"] {
+    --nice-primary: #5aa9ff;
+    --nice-text: #d7e3f7;
+    --nice-heading: #ffffff;
+    --nice-strong: #7cc0ff;
+    --nice-soft: rgba(90, 169, 255, 0.12);
+    --nice-bg: #10203f;
+    --nice-border: rgba(255, 255, 255, 0.14);
+    --nice-muted: #91a9cc;
+    --nice-quote-bg: rgba(90, 169, 255, 0.12);
+    --nice-quote-text: #d2e3fa;
+    --nice-quote-border: #5aa9ff;
+    --nice-th-bg: rgba(90, 169, 255, 0.24);
+    --nice-th-color: #ffffff;
+    --nice-td-border: rgba(255, 255, 255, 0.15);
+    --nice-tr-even: rgba(255, 255, 255, 0.03);
+    --nice-code-fg: #8fd0ff;
+    --nice-code-bg: rgba(90, 169, 255, 0.16);
+    --nice-toc-bg: rgba(90, 169, 255, 0.1);
+    --nice-link: #7cc0ff;
+    background-color: #10203f;
+    background-image: linear-gradient(160deg, #17325f 0%, #10203f 52%, #0b1730 100%);
+  }
+  .nice-content[data-theme="vivid-blue"] h1 {
+    color: #ffffff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  }
+  .nice-content[data-theme="vivid-blue"] h2 {
+    padding: 8px 12px;
+    color: #ffffff;
+    background: linear-gradient(90deg, rgba(90, 169, 255, 0.22), rgba(90, 169, 255, 0));
+    border-left: 4px solid #5aa9ff;
+  }
+  .nice-content[data-theme="vivid-blue"] h3 {
+    color: #9ed0ff;
+  }
+  .nice-content[data-theme="vivid-blue"] h4 {
+    color: #ffffff;
+  }
+  .nice-content[data-theme="vivid-blue"] blockquote {
+    border-radius: 8px;
+  }
+  .nice-content[data-theme="vivid-blue"] .code-block {
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+  }
+
+  /* =========================================================
+     主题：草原绿
+     ========================================================= */
+  .nice-content[data-theme="grassland"] {
+    --nice-primary: #399003;
+    --nice-text: #3f4a39;
+    --nice-heading: #235c02;
+    --nice-strong: #399003;
+    --nice-soft: #f3f9ed;
+    --nice-border: #d9e9cb;
+    --nice-quote-bg: #f7fbf2;
+    --nice-quote-border: #399003;
+    --nice-th-bg: #399003;
+    --nice-th-color: #ffffff;
+    --nice-code-fg: #2f7c02;
+    --nice-code-bg: #f0f8e8;
+    --nice-td-border: #d7e8c8;
+    --nice-tr-even: #fafcf7;
+    --nice-toc-bg: #f5faef;
+  }
+  .nice-content[data-theme="grassland"] h1 {
+    padding: 10px 14px;
+    color: #235c02;
+    background-color: #f2f9e9;
+    border-bottom: 0;
+    border-left: 5px solid #399003;
+    border-radius: 6px;
+  }
+  .nice-content[data-theme="grassland"] h2 {
+    display: table;
+    max-width: 100%;
+    padding: 6px 14px;
+    color: #ffffff;
+    background-color: #399003;
+    border-radius: 6px;
+  }
+  .nice-content[data-theme="grassland"] h3 {
+    padding-bottom: 4px;
+    color: #2d7202;
+    border-bottom: 1px dashed #b9dca0;
+  }
+  .nice-content[data-theme="grassland"] h4 {
+    color: #399003;
+  }
+  .nice-content[data-theme="grassland"] th {
+    border-color: #399003;
+  }
+
+  /* =========================================================
+     主题：科技蓝
+     ========================================================= */
+  .nice-content[data-theme="tech-blue"] {
+    --nice-primary: #0e8aeb;
+    --nice-text: #2e3a4a;
+    --nice-heading: #123e66;
+    --nice-strong: #0e88eb;
+    --nice-soft: #f2f9ff;
+    --nice-border: #d6e8f8;
+    --nice-quote-bg: #f2f8fe;
+    --nice-quote-border: #0e8aeb;
+    --nice-th-bg: #e8f4fd;
+    --nice-th-color: #0b6fc0;
+    --nice-code-fg: #0e8aeb;
+    --nice-code-bg: #edf6fe;
+    --nice-td-border: #d6e7f6;
+    --nice-tr-even: #f8fbff;
+    --nice-toc-bg: #f3f9fe;
+  }
+  .nice-content[data-theme="tech-blue"] h1 {
+    color: #0b6fc0;
+    border-bottom: 2px solid #cfe6f8;
+  }
+  .nice-content[data-theme="tech-blue"] h2 {
+    padding: 5px 12px;
+    color: #0e8aeb;
+    background-color: #f5faff;
+    border-left: 4px solid #0e8aeb;
+  }
+  .nice-content[data-theme="tech-blue"] h3 {
+    padding-left: 10px;
+    color: #0b6fc0;
+    border-left: 3px solid #7cc4f8;
+  }
+  .nice-content[data-theme="tech-blue"] h4 {
+    color: #0e8aeb;
+  }
+
+  /* =========================================================
+     主题：WeFormat
+     ========================================================= */
+  .nice-content[data-theme="weformat"] {
+    --nice-primary: #ff3502;
+    --nice-text: #2b2b2b;
+    --nice-heading: #141414;
+    --nice-strong: #ff3502;
+    --nice-soft: #fff4f0;
+    --nice-border: #f0ded8;
+    --nice-quote-bg: #f6f6f6;
+    --nice-quote-border: #ff3502;
+    --nice-th-bg: #f6f2ea;
+    --nice-th-color: #141414;
+    --nice-code-fg: #ff3502;
+    --nice-code-bg: #f8f5ec;
+    --nice-td-border: #e9e1d5;
+    --nice-tr-even: #fcfaf6;
+    --nice-toc-bg: #faf8f4;
+  }
+  .nice-content[data-theme="weformat"] h1 {
+    padding-bottom: 8px;
+    color: #111111;
+    border-bottom: 2px solid #ff3502;
+  }
+  .nice-content[data-theme="weformat"] h2 {
+    display: table;
+    max-width: 100%;
+    padding: 6px 12px;
+    color: #ffffff;
+    background-color: #ff3502;
+    border-radius: 4px;
+  }
+  .nice-content[data-theme="weformat"] h3 {
+    padding-bottom: 4px;
+    color: #ff3502;
+    border-bottom: 1px solid #ffd6c9;
+  }
+  .nice-content[data-theme="weformat"] h4 {
+    color: #141414;
+  }
+  .nice-content[data-theme="weformat"] hr {
+    background: linear-gradient(90deg, #ff3502, #ffd0c2 45%, transparent);
+  }
+
+  /* =========================================================
+     主题：简
+     ========================================================= */
+  .nice-content[data-theme="simple"] {
+    --nice-primary: #e46918;
+    --nice-text: #333333;
+    --nice-heading: #111111;
+    --nice-strong: #111111;
+    --nice-soft: #f7f7f7;
+    --nice-border: #e4e4e4;
+    --nice-quote-bg: #f7f7f7;
+    --nice-quote-border: #e46918;
+    --nice-th-bg: #f5f5f5;
+    --nice-th-color: #111111;
+    --nice-code-fg: #e46918;
+    --nice-code-bg: #efefef;
+    --nice-td-border: #e4e4e4;
+    --nice-radius: 4px;
+    --nice-toc-bg: #fafafa;
+  }
+  .nice-content[data-theme="simple"] h1 {
+    color: #111111;
+    border-bottom: 2px solid #111111;
+  }
+  .nice-content[data-theme="simple"] h2 {
+    padding-bottom: 6px;
+    color: #111111;
+    border-bottom: 2px solid #111111;
+  }
+  .nice-content[data-theme="simple"] h3 {
+    color: #e46918;
+  }
+  .nice-content[data-theme="simple"] h4 {
+    color: #111111;
+  }
+  .nice-content[data-theme="simple"] blockquote {
+    border-left-width: 3px;
+  }
+  .nice-content[data-theme="simple"] hr {
+    background-color: #dcdcdc;
+  }
+
+  /* =========================================================
+     主题：重影
+     ========================================================= */
+  .nice-content[data-theme="double-shadow"] {
+    --nice-primary: #d94a86;
+    --nice-text: #343a4b;
+    --nice-heading: #1f2430;
+    --nice-strong: #ff4f79;
+    --nice-soft: #f6f8ff;
+    --nice-border: #cfdcf5;
+    --nice-quote-bg: #f8faff;
+    --nice-quote-border: #9bbcf2;
+    --nice-th-bg: #eef3ff;
+    --nice-th-color: #1f2430;
+    --nice-code-fg: #d94a86;
+    --nice-code-bg: #f7f0fa;
+    --nice-td-border: #cfdcf5;
+    --nice-tr-even: #fafbff;
+    --nice-radius: 0px;
+    --nice-toc-bg: #f7f9ff;
+  }
+  .nice-content[data-theme="double-shadow"] h1 {
+    color: #1f2430;
+    border-bottom: 0;
+    letter-spacing: 0.03em;
+  }
+  .nice-content[data-theme="double-shadow"] h2 {
+    display: table;
+    max-width: 100%;
+    margin-right: auto;
+    margin-left: auto;
+    padding: 8px 22px;
+    color: #1f2430;
+    background: linear-gradient(120deg, #cfe3ff 0%, #f5d6ea 100%);
+    border: 1.5px solid #1f2430;
+    box-shadow: 6px 6px 0 rgba(31, 36, 48, 0.13), -6px -6px 0 -1px #ffffff, -6px -6px 0 0 #1f2430;
+    border-radius: 0;
+    font-size: 1.22em;
+    letter-spacing: 0.06em;
+    text-align: center;
+  }
+  .nice-content[data-theme="double-shadow"] h3 {
+    padding-left: 12px;
+    color: #1f2430;
+    border-left: 3px solid #9bbcf2;
+    text-shadow: 2px 2px 0 #d9e6fb, -2px -2px 0 #f6d9ec;
+  }
+  .nice-content[data-theme="double-shadow"] h4 {
+    color: #3d4a66;
+  }
+  .nice-content[data-theme="double-shadow"] blockquote {
+    padding: 14px 16px;
+    border: 1px solid #c9d8f5;
+    border-left: 1px solid #c9d8f5;
+    box-shadow: 4px 4px 0 #eef3fd;
+    border-radius: 0;
+  }
+  .nice-content[data-theme="double-shadow"] hr {
+    background: linear-gradient(90deg, #9bbcf2, #f2c7e0 55%, transparent);
+  }
+
+  /* =========================================================
+     主题：丘比特忙
+     ========================================================= */
+  .nice-content[data-theme="cupid"] {
+    --nice-primary: #6f6ab8;
+    --nice-text: #3f3d56;
+    --nice-heading: #2f2d46;
+    --nice-strong: #6f6ab8;
+    --nice-soft: #f7f9ff;
+    --nice-border: #b8cbe6;
+    --nice-quote-bg: #fbfcff;
+    --nice-quote-border: #b8cbe6;
+    --nice-th-bg: #eef4ff;
+    --nice-th-color: #3f3d56;
+    --nice-code-fg: #6f6ab8;
+    --nice-code-bg: #f2f1fb;
+    --nice-td-border: #b8cbe6;
+    --nice-tr-even: #fafcff;
+    --nice-radius: 0px;
+    --nice-toc-bg: #fafbff;
+  }
+  .nice-content[data-theme="cupid"] h1 {
+    color: #2f2d46;
+    text-align: center;
+    border-bottom: 0;
+    letter-spacing: 0.05em;
+  }
+  .nice-content[data-theme="cupid"] h2 {
+    display: table;
+    max-width: 100%;
+    margin-right: auto;
+    margin-left: auto;
+    padding: 8px 24px;
+    color: #2f2d46;
+    background: linear-gradient(135deg, #e8f3ff, #f3e6fb);
+    border: 1.5px solid #2f2d46;
+    box-shadow: -5px -5px 0 -1px #ffffff, -5px -5px 0 0 #2f2d46, 5px 5px 0 -1px #ffffff, 5px 5px 0 0 #9fb6dc;
+    border-radius: 0;
+    text-align: center;
+  }
+  .nice-content[data-theme="cupid"] h3 {
+    padding-bottom: 8px;
+    color: #3b3958;
+    text-align: center;
+    border-bottom: 2px solid #a9c3e6;
+  }
+  .nice-content[data-theme="cupid"] h4 {
+    color: #6f6ab8;
+  }
+  .nice-content[data-theme="cupid"] blockquote {
+    padding: 16px 18px;
+    border: 1px solid #b8cbe6;
+    box-shadow: 5px 5px 0 -1px #ffffff, 5px 5px 0 0 #b8cbe6;
+    border-radius: 0;
+  }
+  .nice-content[data-theme="cupid"] hr {
+    background-color: #b8cbe6;
+  }
+
+  /* =========================================================
+     主题：奇点
+     ========================================================= */
+  .nice-content[data-theme="singularity"] {
+    --nice-primary: #3e4ca3;
+    --nice-text: #44465e;
+    --nice-heading: #2f3b8f;
+    --nice-strong: #3e4ca3;
+    --nice-soft: #fff9e3;
+    --nice-border: #e8dfc2;
+    --nice-quote-bg: #fff9e3;
+    --nice-quote-text: #554e55;
+    --nice-quote-border: #f5b82e;
+    --nice-th-bg: #f0f0f0;
+    --nice-th-color: #3e4ca3;
+    --nice-code-fg: #9b6e23;
+    --nice-code-bg: #fff9e3;
+    --nice-td-border: #e4e2e0;
+    --nice-tr-even: #fcfbf8;
+    --nice-toc-bg: #fffbf0;
+  }
+  .nice-content[data-theme="singularity"] h1,
+  .nice-content[data-theme="singularity"] h2,
+  .nice-content[data-theme="singularity"] h3,
+  .nice-content[data-theme="singularity"] h4 {
+    font-family: Georgia, "Noto Serif SC", "Songti SC", SimSun, serif;
+  }
+  .nice-content[data-theme="singularity"] h1 {
+    color: #2f3b8f;
+    text-align: center;
+    border-bottom: 0;
+    letter-spacing: 0.04em;
+  }
+  .nice-content[data-theme="singularity"] h2 {
+    display: table;
+    max-width: 100%;
+    margin-right: auto;
+    margin-left: auto;
+    padding: 0 14px 6px;
+    color: #2f3b8f;
+    border-bottom: 2px solid #f5b82e;
+    letter-spacing: 0.05em;
+    text-align: center;
+  }
+  .nice-content[data-theme="singularity"] h3 {
+    padding-left: 14px;
+    color: #3e4ca3;
+    border-left: 4px solid #f5b82e;
+  }
+  .nice-content[data-theme="singularity"] h4 {
+    color: #3e4ca3;
+  }
+  .nice-content[data-theme="singularity"] blockquote {
+    padding: 18px;
+    border: 1px solid #f1e2b5;
+    border-left: 4px solid #f5b82e;
+    border-radius: 6px;
+    box-shadow: 0 8px 22px rgba(62, 76, 163, 0.08);
+  }
+  .nice-content[data-theme="singularity"] li::marker {
+    color: #f5b82e;
+  }
+
+  /* =========================================================
+     主题：雁栖湖
+     ========================================================= */
+  .nice-content[data-theme="lakeside"] {
+    --nice-primary: #2584b5;
+    --nice-text: #33465a;
+    --nice-heading: #1d6f9b;
+    --nice-strong: #1f7aa8;
+    --nice-soft: #f1f8fc;
+    --nice-border: #cfe6f3;
+    --nice-quote-bg: #f6fbfe;
+    --nice-quote-border: #2584b5;
+    --nice-th-bg: #2584b5;
+    --nice-th-color: #ffffff;
+    --nice-code-fg: #1d6f9b;
+    --nice-code-bg: #edf7fc;
+    --nice-td-border: #cfe6f3;
+    --nice-tr-even: #f9fcfe;
+    --nice-toc-bg: #f3f9fd;
+  }
+  .nice-content[data-theme="lakeside"] h1 {
+    padding: 11px 16px;
+    color: #ffffff;
+    background-color: #2584b5;
+    border-bottom: 0;
+    border-left: 8px solid #9bd4ee;
+    border-radius: 0;
+  }
+  .nice-content[data-theme="lakeside"] h2 {
+    padding: 4px 12px;
+    color: #1d6f9b;
+    background-color: #f1f8fc;
+    border-left: 5px solid #2584b5;
+    border-radius: 0 6px 6px 0;
+  }
+  .nice-content[data-theme="lakeside"] h3 {
+    padding-bottom: 4px;
+    color: #2584b5;
+    border-bottom: 1px solid #cfe6f3;
+  }
+  .nice-content[data-theme="lakeside"] h4 {
+    color: #1d6f9b;
+  }
+  .nice-content[data-theme="lakeside"] th {
+    border-color: #2584b5;
+  }
+  .nice-content[data-theme="lakeside"] blockquote {
+    border: 1px solid #cfe6f3;
+    border-left: 4px solid #2584b5;
+    border-radius: 0 8px 8px 0;
+  }
+
+  /* =========================================================
+     主题：柠檬黄
+     ========================================================= */
+  .nice-content[data-theme="lemon"] {
+    --nice-primary: #c98a0a;
+    --nice-text: #403a32;
+    --nice-heading: #2b2418;
+    --nice-strong: #1f1b16;
+    --nice-soft: #fff9f0;
+    --nice-border: #f1e2be;
+    --nice-quote-bg: #fff9f0;
+    --nice-quote-border: #f5b82e;
+    --nice-th-bg: #fff5d6;
+    --nice-th-color: #5a4618;
+    --nice-code-fg: #b37a00;
+    --nice-code-bg: #fff5d6;
+    --nice-td-border: #f0e2bd;
+    --nice-tr-even: #fffdf8;
+    --nice-toc-bg: #fffaf1;
+  }
+  .nice-content[data-theme="lemon"] h1 {
+    padding-bottom: 8px;
+    color: #2b2418;
+    border-bottom: 3px solid #ffd45c;
+  }
+  .nice-content[data-theme="lemon"] h2 {
+    display: table;
+    max-width: 100%;
+    margin-right: auto;
+    margin-left: auto;
+    padding: 6px 16px;
+    color: #2b2418;
+    background-color: #fff5d6;
+    border-radius: 8px;
+    text-align: center;
+  }
+  .nice-content[data-theme="lemon"] h3 {
+    padding-left: 12px;
+    color: #c98a0a;
+    border-left: 4px solid #f5b82e;
+  }
+  .nice-content[data-theme="lemon"] h4 {
+    color: #8a6212;
+  }
+
+  /* =========================================================
+     主题：便签纸
+     ========================================================= */
+  .nice-content[data-theme="memo"] {
+    --nice-primary: #b4432f;
+    --nice-text: #4a3c2f;
+    --nice-heading: #3f3024;
+    --nice-strong: #b4432f;
+    --nice-soft: #f5ead4;
+    --nice-bg: #fbf4e4;
+    --nice-border: #dfcdae;
+    --nice-muted: #93806a;
+    --nice-quote-bg: rgba(255, 255, 255, 0.55);
+    --nice-quote-text: #5b4a3a;
+    --nice-quote-border: #c94f3d;
+    --nice-th-bg: #f0e2c8;
+    --nice-th-color: #4a3c2f;
+    --nice-code-fg: #b4432f;
+    --nice-code-bg: rgba(201, 79, 61, 0.09);
+    --nice-td-border: #d8c4a4;
+    --nice-tr-even: rgba(255, 255, 255, 0.28);
+    --nice-toc-bg: rgba(255, 255, 255, 0.4);
+    --nice-font: "Kaiti SC", "STKaiti", KaiTi, "FangSong", "Songti SC", serif;
+    background-color: #fbf4e4;
+    background-image: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 33px,
+      rgba(190, 160, 120, 0.09) 33px,
+      rgba(190, 160, 120, 0.09) 34px
+    );
+  }
+  .nice-content[data-theme="memo"] h1,
+  .nice-content[data-theme="memo"] h2,
+  .nice-content[data-theme="memo"] h3,
+  .nice-content[data-theme="memo"] h4 {
+    font-family: "Kaiti SC", "STKaiti", KaiTi, "FangSong", "Songti SC", serif;
+    letter-spacing: 0.04em;
+  }
+  .nice-content[data-theme="memo"] h1 {
+    color: #3f3024;
+    text-align: center;
+    border-bottom: 0;
+  }
+  .nice-content[data-theme="memo"] h2 {
+    padding-bottom: 6px;
+    color: #3f3024;
+    border-bottom: 1px dashed #d8c4a4;
+  }
+  .nice-content[data-theme="memo"] h3 {
+    color: #b4432f;
+  }
+  .nice-content[data-theme="memo"] h4 {
+    color: #3f3024;
+  }
+  .nice-content[data-theme="memo"] blockquote {
+    padding: 14px 16px;
+    border: 1px dashed #d8c4a4;
+    border-left: 4px solid #c94f3d;
+    border-radius: 4px;
+  }
+  .nice-content[data-theme="memo"] .code-block {
+    box-shadow: 0 5px 16px rgba(90, 62, 30, 0.14);
+  }
+  .nice-content[data-theme="memo"] hr {
+    background-color: #d8c4a4;
+  }
+}

@@ -1,0 +1,21 @@
+# dependencies & build outputs
+node_modules/
+dist/
+.vite/
+release/
+
+# local workspace / tooling
+.workbuddy-ai/
+.playwright-cli/
+.playwright/
+screenshots/
+test-output/
+*.log
+*.miora
+desktop-*.png
+wechat-*.png
+_*.bat
+
+# OS
+.DS_Store
+Thumbs.db

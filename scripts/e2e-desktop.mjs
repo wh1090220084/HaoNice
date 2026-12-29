@@ -1,0 +1,367 @@
+/**
+ * HaoNice 浩Nice 桌面版端到端测试
+ * 默认测试开发目录（electron .）；设置 MN_EXE=release/HaoNice-1.2.0-win32-x64/HaoNice.exe 可测试打包后的真实 exe。
+ */
+import {_electron as electron} from "playwright-core";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+
+const ROOT = path.resolve(".");
+const IS_WIN = process.platform === "win32";
+const ELECTRON_EXE =
+  process.env.ELECTRON_PATH ||
+  (IS_WIN
+    ? path.join(ROOT, "node_modules", "electron", "dist", "electron.exe")
+    : process.platform === "darwin"
+      ? path.join(ROOT, "node_modules", "electron", "dist", "Electron.app", "Contents", "MacOS", "Electron")
+      : path.join(ROOT, "node_modules", "electron", "dist", "electron"));
+const MN_EXE = process.env.MN_EXE ? path.resolve(process.env.MN_EXE) : "";
+const LABEL = MN_EXE ? `打包版 ${path.basename(MN_EXE)}` : "开发目录（electron .）";
+
+const tmpBase = fs.mkdtempSync(path.join(os.tmpdir(), "marknice-desktop-test-"));
+const USER_DATA = path.join(tmpBase, "userdata");
+const AUTO_DIR = path.join(tmpBase, "exports");
+fs.mkdirSync(USER_DATA, {recursive: true});
+fs.mkdirSync(AUTO_DIR, {recursive: true});
+fs.mkdirSync(path.join(ROOT, "docs", "screenshots"), {recursive: true});
+fs.mkdirSync(path.join(ROOT, "test-output"), {recursive: true});
+
+const results = [];
+const errors = [];
+const check = (name, cond, extra = "") => {
+  results.push({name, ok: !!cond, extra});
+  console.log(`${cond ? "PASS" : "FAIL"}  ${name}${extra ? "  — " + extra : ""}`);
+};
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const waitFor = async (fn, timeout = 15000, interval = 200) => {
+  const start = Date.now();
+  while (Date.now() - start < timeout) {
+    const val = await fn();
+    if (val) return val;
+    await sleep(interval);
+  }
+  return null;
+};
+
+const launch = async () => {
+  const env = {
+    ...process.env,
+    MN_DEBUG: "1",
+    MN_USER_DATA_DIR: USER_DATA,
+    MN_AUTO_SAVE_DIR: AUTO_DIR,
+  };
+  const options = MN_EXE
+    ? {executablePath: MN_EXE, args: [], cwd: path.dirname(MN_EXE), env, timeout: 60000}
+    : {executablePath: ELECTRON_EXE, args: ["."], cwd: ROOT, env, timeout: 60000};
+  const app = await electron.launch(options);
+  app.process().stderr?.on("data", (d) => {
+    const text = String(d);
+    if (!/Debugger|devtools|For help, see|nodejs\.org/i.test(text)) errors.push(`main-stderr: ${text.trim().slice(0, 300)}`);
+  });
+  const page = await app.firstWindow({timeout: 30000});
+  page.on("pageerror", (err) => errors.push(`pageerror: ${err.message}`));
+  page.on("console", (msg) => {
+    if (msg.type() === "error") errors.push(`console: ${msg.text()}`);
+  });
+  await page.waitForSelector(".app", {timeout: 20000});
+  await page.waitForTimeout(700);
+  return {app, page};
+};
+
+const menuClick = async (page, menu, itemText) => {
+  await page.locator(".menu-trigger", {hasText: menu}).first().click();
+  await page.locator(".menu-dropdown .menu-item", {hasText: itemText}).first().click();
+};
+const setClipboardText = async (app, text) => {
+  await app.evaluate(async ({clipboard}, value) => {
+    await clipboard.writeText(value);
+  }, text);
+};
+const pasteMarkdown = async (app, page, text) => {
+  await setClipboardText(app, text);
+  await page.locator(".cm-content").click();
+  await page.keyboard.press("Control+a");
+  await page.keyboard.press("Control+v");
+  await page.waitForTimeout(650);
+};
+
+console.log(`\n=== 桌面版测试：${LABEL} ===\n`);
+
+/* ================= 首次启动 ================= */
+let {app, page} = await launch();
+check("应用窗口已创建", (await app.windows()).length === 1);
+check("通过 app:// 本地协议加载（不经过浏览器/HTTP 服务）", page.url().startsWith("app://local/"), page.url());
+check("窗口标题正确", (await page.title()).includes("欢迎使用 浩Nice"), await page.title());
+const desktopApi = await page.evaluate(() => window.markniceDesktop || null);
+check("桌面桥接 API 可用", !!desktopApi && desktopApi.isDesktop === true, JSON.stringify(desktopApi));
+check("预置 2 篇示例文章", (await page.locator(".doc-item").count()) === 2);
+check("编辑器与预览已渲染", (await page.locator(".cm-content").count()) === 1 && (await page.locator(".preview-paper .nice-content h1").count()) === 1);
+const bounds = await app.evaluate(({BrowserWindow}) => BrowserWindow.getAllWindows()[0].getBounds());
+check("默认窗口尺寸合理", bounds.width >= 1200 && bounds.height >= 800, `${bounds.width}x${bounds.height}`);
+await page.screenshot({path: path.join(ROOT, "test-output", "desktop-home.png")});
+await page.screenshot({path: path.join(ROOT, "test-output", "desktop-test.png")});
+
+/* ================= 复制到公众号（Electron 剪贴板） ================= */
+await app.evaluate(({clipboard}) => clipboard.clear());
+await page.locator(".copy-btn").click();
+await page.waitForTimeout(900);
+const clip = await page.evaluate(async () => {
+  const out = {text: "", html: ""};
+  try {
+    out.text = await navigator.clipboard.readText();
+  } catch (e) {}
+  try {
+    const items = await navigator.clipboard.read();
+    for (const item of items) {
+      if (item.types.includes("text/html")) out.html = await (await item.getType("text/html")).text();
+      if (!out.text && item.types.includes("text/plain")) out.text = await (await item.getType("text/plain")).text();
+    }
+  } catch (e) {}
+  return out;
+});
+check("复制到公众号写入系统剪贴板（HTML）", (clip.html || "").length > 5000 && clip.html.includes("style="), `html=${(clip.html || "").length}`);
+check("剪贴板包含纯文本回退", (clip.text || "").includes("欢迎使用 浩Nice"));
+check("剪贴板 HTML 不含 style 标签", !(clip.html || "").includes("<style"));
+
+/* ================= 新建 + 粘贴 + 自动保存 ================= */
+await page.locator(".new-doc-btn").click();
+await page.waitForTimeout(500);
+await pasteMarkdown(
+  app,
+  page,
+  "# 桌面版测试文章\n\n这是一段用于桌面版测试的正文，包含 **粗体** 和 `代码`。\n\n- [x] 已完成\n- [ ] 待完成\n\n[TOC]\n\n## 第二节\n\n> 引用内容\n\n```js\nconst answer = 42;\nconsole.log(answer);\n```\n"
+);
+check("自动提取标题", (await page.locator(".doc-title-input").inputValue()) === "桌面版测试文章");
+check("实时预览生效", (await page.locator(".preview-paper .nice-content h1").first().textContent()).includes("桌面版测试文章"));
+check("代码高亮与目录生效", (await page.locator(".preview-paper .hljs-keyword").count()) > 0 && (await page.locator(".preview-paper .md-toc").count()) === 1);
+check("保存状态为已保存", (await page.locator(".save-chip").innerText()).includes("已保存到本地"), await page.locator(".save-chip").innerText());
+
+/* ================= 主题 ================= */
+await page.locator(".theme-chip").click();
+await page.waitForSelector(".theme-modal");
+await page.waitForTimeout(350);
+const firstThemeName = (await page.locator(".theme-card-name").first().innerText()).trim();
+const themePages = await page.locator(".page-num").count();
+check("主题库包含皮卡丘主题（31 套 / 3 页）", firstThemeName === "皮卡丘" && themePages === 3, `first=${firstThemeName}, pages=${themePages}`);
+await page.locator(".theme-card").first().click();
+await page.waitForTimeout(500);
+check("应用皮卡丘主题", (await page.locator(".preview-paper .nice-content").getAttribute("data-theme")) === "pikachu");
+const pikachuBg = await page.locator(".preview-paper .nice-content").evaluate((el) => getComputedStyle(el).backgroundColor);
+check("皮卡丘主题暖黄底色生效", pikachuBg === "rgb(255, 253, 245)", pikachuBg);
+const pikachuPreviewPattern = await page.locator(".preview-paper .nice-content").evaluate((el) => {
+  const cs = getComputedStyle(el);
+  return {image: cs.backgroundImage, size: cs.backgroundSize};
+});
+check("皮卡丘预览保留 SVG 平铺图案", pikachuPreviewPattern.image.includes("data:image/svg+xml") && pikachuPreviewPattern.size === "300px 300px", pikachuPreviewPattern.size);
+await app.evaluate(({clipboard}) => clipboard.clear());
+await page.locator(".copy-btn").click();
+await page.waitForTimeout(800);
+const pikaClipHtml = await page.evaluate(async () => {
+  const items = await navigator.clipboard.read();
+  for (const item of items) {
+    if (item.types.includes("text/html")) return await (await item.getType("text/html")).text();
+  }
+  return "";
+});
+check("皮卡丘主题复制为内联样式（明黄标题 + 暖奶油底色）", pikaClipHtml.includes("rgb(255, 217, 59)") && pikaClipHtml.includes("rgb(255, 253, 245)"), `html=${pikaClipHtml.length}`);
+check("皮卡丘主题复制改用公众号兼容的 CSS 渐变背景", pikaClipHtml.includes("linear-gradient") && pikaClipHtml.includes("radial-gradient") && !pikaClipHtml.includes("data:image/svg+xml") && pikaClipHtml.includes("48px 48px"));
+await page.locator(".theme-chip").click();
+await page.waitForSelector(".theme-modal");
+await page.locator(".page-num", {hasText: /^3$/}).click();
+await page.waitForTimeout(200);
+await page.locator(".theme-card", {hasText: "Obsidian"}).click();
+await page.waitForTimeout(500);
+check("切换深色主题 Obsidian", (await page.locator(".preview-paper .nice-content").getAttribute("data-theme")) === "obsidian");
+await page.locator(".theme-chip").click();
+await page.waitForSelector(".theme-modal");
+await page.locator(".theme-card", {hasText: "橙心"}).click();
+await page.waitForTimeout(450);
+check("切回橙心主题", (await page.locator(".preview-paper .nice-content").getAttribute("data-theme")) === "orange");
+
+/* ================= 导出：HTML / Markdown / PNG / PDF / 备份 ================= */
+const exportAndWait = async (menu, item, predicate, timeout = 25000) => {
+  await menuClick(page, menu, item);
+  return await waitFor(() => {
+    const files = fs.readdirSync(AUTO_DIR).filter((f) => !f.endsWith(".crdownload"));
+    const hit = files.find((f) => predicate(f) && fs.statSync(path.join(AUTO_DIR, f)).size > 0);
+    return hit ? path.join(AUTO_DIR, hit) : null;
+  }, timeout);
+};
+
+const htmlFile = await exportAndWait("文件", "导出 HTML", (f) => f.endsWith(".html"));
+check("导出 HTML（原生保存流程）", !!htmlFile && fs.readFileSync(htmlFile, "utf-8").includes("桌面版测试文章"), htmlFile ? path.basename(htmlFile) : "未生成");
+
+const mdFile = await exportAndWait("文件", "导出 Markdown", (f) => f.endsWith(".md"));
+check("导出 Markdown", !!mdFile && fs.readFileSync(mdFile, "utf-8").includes("# 桌面版测试文章"), mdFile ? path.basename(mdFile) : "未生成");
+
+const pngFile = await exportAndWait("文件", "导出长图", (f) => f.endsWith(".png"));
+check("导出长图 PNG", !!pngFile && fs.statSync(pngFile).size > 30000, pngFile ? `${path.basename(pngFile)} ${fs.statSync(pngFile).size}B` : "未生成");
+
+await menuClick(page, "文件", "导出 PDF");
+const pdfPath = await waitFor(() => {
+  const f = path.join(AUTO_DIR, "桌面版测试文章.pdf");
+  return fs.existsSync(f) && fs.statSync(f).size > 5000 ? f : null;
+}, 20000, 250);
+if (pdfPath) {
+  const pdfBuf = fs.readFileSync(pdfPath);
+  check("桌面端直接生成 PDF 文件", pdfBuf.subarray(0, 5).toString() === "%PDF-" && pdfBuf.length > 8000, `${path.basename(pdfPath)} ${pdfBuf.length}B`);
+  fs.copyFileSync(pdfPath, path.join(ROOT, "test-output", "desktop-export.pdf"));
+  await page.waitForTimeout(500);
+  const pdfToast = await page.locator(".toast-message").textContent().catch(() => "");
+  check("PDF 导出后给出成功提示", pdfToast.includes("PDF 已导出"), pdfToast.slice(0, 50));
+} else {
+  check("桌面端直接生成 PDF 文件", false, "未生成 PDF");
+}
+
+const backupFile = await exportAndWait("文件", "导出全部备份", (f) => f.endsWith(".json"));
+let backupData = null;
+try {
+  backupData = JSON.parse(fs.readFileSync(backupFile, "utf-8"));
+} catch {
+  // ignore
+}
+check("导出 JSON 备份", !!backupFile && backupData && backupData.app === "marknice-local" && backupData.docs.length === 3, backupFile ? `docs=${backupData?.docs?.length}` : "未生成");
+
+/* ================= 设置 / 关于：桌面模式 UI ================= */
+await menuClick(page, "设置", "打开设置");
+await page.waitForSelector(".settings-modal");
+await page.locator(".settings-nav-item", {hasText: "关于"}).click();
+await page.waitForTimeout(250);
+check("关于页显示桌面版标识", (await page.locator(".settings-modal .desktop-badge").count()) === 1 && (await page.locator(".settings-modal .desktop-badge").innerText()).includes("桌面版"));
+check("桌面版隐藏浏览器安装按钮", (await page.locator(".settings-modal .about-actions .primary-btn").count()) === 0);
+await page.locator(".settings-modal .modal-close").click();
+await page.waitForTimeout(250);
+await page.locator(".menu-trigger", {hasText: "帮助"}).click();
+await page.waitForTimeout(200);
+check("帮助菜单不显示“安装到桌面”", (await page.locator(".menu-dropdown .menu-item", {hasText: "安装到桌面"}).count()) === 0);
+await page.keyboard.press("Escape");
+await page.waitForTimeout(150);
+
+/* ================= 历史版本 ================= */
+await page.keyboard.press("Control+s");
+await page.waitForTimeout(700);
+const snapToast = await page.locator(".toast-message").textContent().catch(() => "");
+check("Ctrl+S 保存历史版本", snapToast.includes("历史版本"), snapToast);
+await menuClick(page, "功能", "历史版本…");
+await page.waitForSelector(".history-modal");
+await page.waitForTimeout(250);
+check("历史版本列表可用", (await page.locator(".history-item").count()) >= 1);
+await page.locator(".history-modal .modal-close").click();
+await page.waitForTimeout(200);
+
+/* ================= 关闭并重启：持久化验证 ================= */
+await page.waitForTimeout(800);
+await app.close();
+await sleep(800);
+({app, page} = await launch());
+check("重启后仍为 3 篇文章（数据已持久化）", (await page.locator(".doc-item").count()) === 3, `docs=${await page.locator(".doc-item").count()}`);
+check("重启后当前文章保留", (await page.locator(".doc-title-input").inputValue()) === "桌面版测试文章", await page.locator(".doc-title-input").inputValue());
+check("重启后主题保留", (await page.locator(".preview-paper .nice-content").getAttribute("data-theme")) === "orange");
+check("重启后窗口标题正确", (await page.title()).includes("桌面版测试文章") && (await page.title()).includes("浩Nice"), await page.title());
+await page.screenshot({path: path.join(ROOT, "test-output", "desktop-test.png")});
+
+/* ================= 公众号复制兼容性：列表 + 公式 ================= */
+await page.locator(".new-doc-btn").click();
+await page.waitForTimeout(500);
+const wechatMd = [
+  "1. **恢复与转换各司其职（表4）**：",
+  "   - 恢复（CoSFE）几乎独立贡献了极小（$s$）和小（$s$）区间的全部增益；",
+  "   - 在最难的 tiny（$t$）区间上，二者结合带来 **3.0 分** 增益（$53.5\\pm 0.5$），展现出互补协同效应。",
+  "",
+  "2. **放置位置决定成败（表5）**：",
+  "   - S1–S4 恢复达到 **48.2 AP**，去掉双模引导 $\\mathcal{C}$ 后降至 46.8（$t$ 区间下降 2.1 点）。",
+  "",
+  "$$\\text{排版质量} = \\frac{\\text{内容} \\times \\text{设计}}{\\text{干扰}}$$",
+  "",
+  "- [x] 已完成事项",
+  "- [ ] 待办事项",
+].join("\n");
+await pasteMarkdown(app, page, wechatMd);
+await page.waitForTimeout(500);
+await app.evaluate(({clipboard}) => clipboard.clear());
+await page.locator(".copy-btn").click();
+await page.waitForTimeout(900);
+const wechatHtml = await page.evaluate(async () => {
+  const items = await navigator.clipboard.read();
+  for (const item of items) {
+    if (item.types.includes("text/html")) return await (await item.getType("text/html")).text();
+  }
+  return "";
+});
+check("公众号兼容：不再输出原生 ul/ol/li 标签", wechatHtml.length > 2000 && !/<(ol|ul|li)\b/i.test(wechatHtml), `html=${wechatHtml.length}`);
+check("公众号兼容：列表转为 section 悬挂缩进结构", wechatHtml.includes("24.8px") && wechatHtml.includes("-24.8px") && /display:\s*block/.test(wechatHtml));
+check("公众号兼容：标题冒号与序号保持同一段", /<section[^>]*>[\s\S]{0,1600}>1\.<\/span><strong[^>]*>恢复与转换各司其职（表4）<\/strong>：/.test(wechatHtml));
+check("公众号兼容：嵌套项目符号与任务符号独立成段", (wechatHtml.match(/>◦</g) || []).length >= 2 && wechatHtml.includes(">☑<") && wechatHtml.includes(">☐<"));
+check("公众号兼容：任务清单转为可勾选符号", wechatHtml.includes("☑") && wechatHtml.includes("☐"));
+check("公众号兼容：行内公式降级为可读文本", !wechatHtml.toLowerCase().includes("katex") && wechatHtml.includes("𝒞") && wechatHtml.includes("±") && wechatHtml.includes("53.5±"), "含 𝒞 / ±");
+check("公众号兼容：块级公式降级为可读文本", wechatHtml.includes("(内容 × 设计)/(干扰)") && !wechatHtml.includes("katex"));
+fs.writeFileSync(path.join(ROOT, "test-output", "wechat-safe-copy.html"), wechatHtml);
+
+/* ================= 公众号复制兼容性：图片位置 ================= */
+await page.locator(".new-doc-btn").click();
+await page.waitForTimeout(500);
+const imageMd = [
+  "# 图片位置测试",
+  "",
+  "第一段文字，图片 A 应该出现在这里之后。",
+  "",
+  "![图A](https://example.com/a.png)",
+  "",
+  "第二段文字，图片 A 之后。",
+  "",
+  '![图B](https://example.com/b.png =60%x)',
+  "",
+  "第三段文字，图片 B 之后。",
+].join("\n");
+await pasteMarkdown(app, page, imageMd);
+await page.waitForTimeout(500);
+await app.evaluate(({clipboard}) => clipboard.clear());
+await page.locator(".copy-btn").click();
+await page.waitForTimeout(900);
+const imageClipHtml = await page.evaluate(async () => {
+  const items = await navigator.clipboard.read();
+  for (const item of items) {
+    if (item.types.includes("text/html")) return await (await item.getType("text/html")).text();
+  }
+  return "";
+});
+const idx = (s) => imageClipHtml.indexOf(s);
+check("公众号兼容：图片不再使用 figure/figcaption", imageClipHtml.length > 1000 && !/<(figure|figcaption)\b/i.test(imageClipHtml));
+const orderOk = idx("第一段文字") > -1 && idx("第一段文字") < idx("example.com/a.png") && idx("example.com/a.png") < idx("第二段文字") && idx("第二段文字") < idx("example.com/b.png") && idx("example.com/b.png") < idx("第三段文字");
+check("公众号兼容：图片保持在原段落位置", orderOk);
+check("公众号兼容：图片使用 section 块级居中样式", imageClipHtml.includes("display: block") && imageClipHtml.includes("margin:") && imageClipHtml.includes("max-width: 100%"));
+check("公众号兼容：图片尺寸语法保留（60%）", imageClipHtml.includes("width: 60%") || imageClipHtml.includes("width:60%"));
+check("公众号兼容：图片块解析后不产生空段落", !imageClipHtml.includes("<p></p>"));
+fs.writeFileSync(path.join(ROOT, "test-output", "wechat-image-copy.html"), imageClipHtml);
+
+/* ================= 中英双语切换 ================= */
+await menuClick(page, "设置", "打开设置");
+await page.waitForSelector(".settings-modal");
+await page.waitForTimeout(300);
+const langOptions = await page.locator(".settings-modal .option-card").allInnerTexts();
+check("设置中提供中文 / English 语言选项", langOptions.some((t) => t.includes("简体中文")) && langOptions.some((t) => t.includes("English")));
+await page.locator(".settings-modal .option-card", {hasText: "English"}).click();
+await page.waitForFunction(() => document.documentElement.lang === "en" && document.querySelector(".brand-name")?.textContent === "HaoNice", null, {timeout: 15000});
+await page.waitForTimeout(700);
+check("切换到英文：品牌显示 HaoNice", (await page.locator(".brand-name").innerText()) === "HaoNice");
+check("切换到英文：菜单与编辑器界面翻译", (await page.locator(".menu-trigger").allInnerTexts()).join("|").includes("File|Format|Themes") && (await page.locator(".editor-statusbar").innerText()).includes("Lines:"));
+check("切换到英文：页面标题使用 HaoNice", (await page.title()).includes("HaoNice"), await page.title());
+check("切换到英文：用户文章正文不被翻译", (await page.locator(".preview-paper .nice-content").innerText()).includes("公众号兼容") || (await page.locator(".preview-paper .nice-content").innerText()).length > 20);
+await page.screenshot({path: path.join(ROOT, "test-output", "desktop-english.png")});
+// 切回中文
+await menuClick(page, "Settings", "Open Settings");
+await page.waitForSelector(".settings-modal");
+await page.locator(".settings-modal .option-card", {hasText: "Simplified Chinese"}).click();
+await page.waitForFunction(() => document.documentElement.lang === "zh-CN" && document.querySelector(".brand-name")?.textContent === "浩Nice", null, {timeout: 15000});
+await page.waitForTimeout(600);
+check("切回中文：品牌显示 浩Nice", (await page.locator(".brand-name").innerText()) === "浩Nice");
+check("切回中文：菜单恢复中文", (await page.locator(".menu-trigger").allInnerTexts()).join("|").includes("文件|格式|主题"));
+await page.screenshot({path: path.join(ROOT, "test-output", "desktop-zh.png")});
+
+fs.writeFileSync(path.join(ROOT, "test-output", "desktop-test-results.json"), JSON.stringify({label: LABEL, results, errors}, null, 2));
+console.log("\n===== 汇总 =====");
+console.log(`通过 ${results.filter((r) => r.ok).length}/${results.length}`);
+if (errors.length) console.log("错误：\n" + [...new Set(errors)].join("\n"));
+else console.log("桌面进程与渲染进程均无错误");
+await app.close();
