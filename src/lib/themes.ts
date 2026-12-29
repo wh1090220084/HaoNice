@@ -15,10 +15,21 @@ export interface Theme {
 }
 
 /**
- * 主题顺序：2 套本地定制主题（星矢、皮卡丘）+ 参考站点主题，每页 12 套，共 32 套。
+ * 主题顺序：3 套本地定制主题（鲸娘、星矢、皮卡丘）+ 参考站点主题，每页 12 套，共 33 套。
  * 封面图保存在 public/themes 下，离线可用。
  */
 export const THEMES: Theme[] = [
+  {
+    id: "whale-girl",
+    name: "鲸娘",
+    author: "浩Nice 定制",
+    description: "深海蓝白与鲸尾点缀，女仆围裙的清爽与冬日毛衣的温柔",
+    cover: "./themes/whale-girl.png",
+    mood: "creative",
+    accent: "#3f6fc9",
+    isNew: true,
+    defaultCodeTheme: "github-light",
+  },
   {
     id: "saint-seiya",
     name: "星矢",

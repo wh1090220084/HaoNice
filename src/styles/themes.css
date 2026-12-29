@@ -843,6 +843,117 @@
   }
 
   /* =========================================================
+     主题：鲸娘（本地定制 · 深海蓝白）
+     ========================================================= */
+  .nice-content[data-theme="whale-girl"] {
+    --nice-primary: #3f6fc9;
+    --nice-text: #2b3555;
+    --nice-heading: #1f2c5e;
+    --nice-strong: #2f5fb8;
+    --nice-soft: #eef5ff;
+    --nice-bg: #f8fbff;
+    --nice-border: #cfe0fb;
+    --nice-muted: #7685a8;
+    --nice-quote-bg: #eef5ff;
+    --nice-quote-text: #33446b;
+    --nice-quote-border: #3f6fc9;
+    --nice-th-bg: #263a72;
+    --nice-th-color: #ffffff;
+    --nice-td-border: #c9d8f2;
+    --nice-tr-even: #f4f8ff;
+    --nice-code-fg: #2f5fb8;
+    --nice-code-bg: #e8f1ff;
+    --nice-toc-bg: #f2f7ff;
+    --nice-link: #2f6fd0;
+    --nice-img-radius: 12px;
+    background-color: #f8fbff;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22300%22%20viewBox%3D%220%200%20300%20300%22%3E%20%3Cdefs%3E%20%3Cg%20id%3D%22whale%22%3E%20%3Cpath%20d%3D%22M-28%2C4%20C-26%2C-12%20-8%2C-19%208%2C-15%20C20%2C-12%2026%2C-2%2027%2C4%20C30%2C0%2036%2C-6%2042%2C-5%20C40%2C1%2037%2C6%2032%2C9%20C35%2C12%2037%2C16%2037%2C20%20C30%2C18%2024%2C14%2020%2C10%20C12%2C19%200%2C22%20-12%2C19%20C-23%2C16%20-29%2C11%20-28%2C4%20Z%22%20fill%3D%22%23c7e2ff%22%20stroke%3D%22%236fa2e0%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3Cpath%20d%3D%22M-19%2C8%20C-9%2C13%203%2C13%2011%2C9%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.9%22%2F%3E%20%3Ccircle%20cx%3D%22-14%22%20cy%3D%22-1%22%20r%3D%222.2%22%20fill%3D%22%2336578f%22%2F%3E%20%3Cpath%20d%3D%22M-9%2C-18%20C-8%2C-24%20-3%2C-27%202%2C-26%20M-3%2C-24%20C-1%2C-30%204%2C-32%208%2C-30%22%20fill%3D%22none%22%20stroke%3D%22%238fc1ff%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%20%3Ccircle%20cx%3D%22-23%22%20cy%3D%223%22%20r%3D%222.6%22%20fill%3D%22%23ffd7de%22%20opacity%3D%220.9%22%2F%3E%20%3C%2Fg%3E%20%3Cg%20id%3D%22bow%22%3E%20%3Cpath%20d%3D%22M0%2C0%20L-10%2C-6%20L-10%2C6%20Z%20M0%2C0%20L10%2C-6%20L10%2C6%20Z%22%20fill%3D%22%23e4c98f%22%20stroke%3D%22%23c9a86a%22%20stroke-width%3D%221.4%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3Ccircle%20cx%3D%220%22%20cy%3D%220%22%20r%3D%222.6%22%20fill%3D%22%23f3e2bd%22%20stroke%3D%22%23c9a86a%22%20stroke-width%3D%221.2%22%2F%3E%20%3C%2Fg%3E%20%3Cg%20id%3D%22spark%22%3E%20%3Cpath%20d%3D%22M0%2C-8%20C1.2%2C-3%202.6%2C-1.2%208%2C0%20C2.6%2C1.2%201.2%2C3%200%2C8%20C-1.2%2C3%20-2.6%2C1.2%20-8%2C0%20C-2.6%2C-1.2%20-1.2%2C-3%200%2C-8%20Z%22%20fill%3D%22%23e4c98f%22%2F%3E%20%3C%2Fg%3E%20%3C%2Fdefs%3E%20%3Cg%20opacity%3D%220.55%22%3E%20%3Cpath%20d%3D%22M10%2C212%20C22%2C200%2034%2C200%2046%2C212%20M30%2C228%20C42%2C216%2054%2C216%2066%2C228%20M232%2C250%20C244%2C238%20256%2C238%20268%2C250%22%20fill%3D%22none%22%20stroke%3D%22%23a8ccf5%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.65%22%2F%3E%20%3Cuse%20href%3D%22%23whale%22%20transform%3D%22translate(82%2086)%20rotate(-8)%20scale(1.02)%22%2F%3E%20%3Cuse%20href%3D%22%23whale%22%20transform%3D%22translate(224%20206)%20rotate(9)%20scale(0.72)%22%2F%3E%20%3Cuse%20href%3D%22%23bow%22%20transform%3D%22translate(228%2062)%20rotate(10)%20scale(1.05)%22%2F%3E%20%3Cuse%20href%3D%22%23bow%22%20transform%3D%22translate(44%20244)%20rotate(-8)%20scale(0.9)%22%2F%3E%20%3Cuse%20href%3D%22%23spark%22%20transform%3D%22translate(168%20154)%20scale(0.95)%22%2F%3E%20%3Cuse%20href%3D%22%23spark%22%20transform%3D%22translate(18%20152)%20scale(0.6)%22%2F%3E%20%3Cuse%20href%3D%22%23spark%22%20transform%3D%22translate(282%20138)%20scale(0.65)%22%2F%3E%20%3Cuse%20href%3D%22%23spark%22%20transform%3D%22translate(156%2024)%20scale(0.6)%22%2F%3E%20%3Cuse%20href%3D%22%23spark%22%20transform%3D%22translate(148%20284)%20scale(0.65)%22%2F%3E%20%3Ccircle%20cx%3D%2230%22%20cy%3D%2244%22%20r%3D%223.4%22%20fill%3D%22none%22%20stroke%3D%22%239cc4f5%22%20stroke-width%3D%221.8%22%2F%3E%20%3Ccircle%20cx%3D%2246%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%23c7e2ff%22%2F%3E%20%3Ccircle%20cx%3D%22176%22%20cy%3D%22102%22%20r%3D%222.6%22%20fill%3D%22none%22%20stroke%3D%22%239cc4f5%22%20stroke-width%3D%221.6%22%2F%3E%20%3Ccircle%20cx%3D%22188%22%20cy%3D%2290%22%20r%3D%221.7%22%20fill%3D%22%23c7e2ff%22%2F%3E%20%3Ccircle%20cx%3D%22264%22%20cy%3D%22122%22%20r%3D%222.8%22%20fill%3D%22none%22%20stroke%3D%22%239cc4f5%22%20stroke-width%3D%221.6%22%2F%3E%20%3Ccircle%20cx%3D%22132%22%20cy%3D%22246%22%20r%3D%222.2%22%20fill%3D%22%23c7e2ff%22%2F%3E%20%3Ccircle%20cx%3D%22274%22%20cy%3D%2234%22%20r%3D%222.4%22%20fill%3D%22%23e4c98f%22%2F%3E%20%3Ccircle%20cx%3D%22120%22%20cy%3D%22170%22%20r%3D%221.8%22%20fill%3D%22%23c9a86a%22%2F%3E%20%3Ccircle%20cx%3D%2214%22%20cy%3D%22102%22%20r%3D%222%22%20fill%3D%22%23c7e2ff%22%2F%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E");
+    background-repeat: repeat;
+    background-size: 300px 300px;
+  }
+  .nice-content[data-theme="whale-girl"] h1 {
+    display: table;
+    max-width: 100%;
+    margin: 1.2em 0 0.95em;
+    padding: 7px 18px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #2b407f 0%, #1b2855 100%);
+    border: 1.5px solid #c9a86a;
+    border-radius: 14px 14px 14px 4px;
+    box-shadow: 0 0 0 3px #e7efff, 4px 4px 0 rgba(31, 44, 94, 0.16);
+    font-size: 1.46em;
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: 0.04em;
+  }
+  .nice-content[data-theme="whale-girl"] h2 {
+    display: table;
+    max-width: 100%;
+    margin: 1.85em 0 0.85em;
+    padding: 6px 16px;
+    color: #1f2c5e;
+    background: linear-gradient(90deg, #e3efff 0%, #f5f9ff 100%);
+    border-left: 6px solid #3f6fc9;
+    border-bottom: 2px solid #c9a86a;
+    border-radius: 0 10px 10px 0;
+    font-size: 1.22em;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+  }
+  .nice-content[data-theme="whale-girl"] h3 {
+    padding: 4px 10px;
+    color: #2c5bb5;
+    background: linear-gradient(90deg, #eaf3ff 0%, rgba(234, 243, 255, 0) 92%);
+    border-left: 4px solid #8fc1ff;
+    border-radius: 0 6px 6px 0;
+  }
+  .nice-content[data-theme="whale-girl"] h4 {
+    color: #3b5fa8;
+  }
+  .nice-content[data-theme="whale-girl"] blockquote {
+    padding: 14px 16px;
+    background-color: #eef5ff;
+    border: 1px solid #cfe0fb;
+    border-left: 4px solid #3f6fc9;
+    border-radius: 10px;
+    box-shadow: 3px 3px 0 #dce9ff;
+  }
+  .nice-content[data-theme="whale-girl"] blockquote blockquote {
+    background-color: #f7faff;
+    box-shadow: none;
+  }
+  .nice-content[data-theme="whale-girl"] th {
+    border-color: #c9d8f2;
+  }
+  .nice-content[data-theme="whale-girl"] .md-toc {
+    background-color: #f2f7ff;
+    border: 1px dashed #9dbcf0;
+    border-radius: 10px;
+  }
+  .nice-content[data-theme="whale-girl"] .md-toc-title {
+    color: #2c5bb5;
+  }
+  .nice-content[data-theme="whale-girl"] .code-block {
+    border: 1px solid #c9d8f2;
+    box-shadow: 0 8px 20px rgba(31, 44, 94, 0.1);
+  }
+  .nice-content[data-theme="whale-girl"] .md-figure img,
+  .nice-content[data-theme="whale-girl"] .md-img-block img,
+  .nice-content[data-theme="whale-girl"] .md-img-inline img {
+    border: 1px solid #c9d8f2;
+    border-radius: 12px;
+    box-shadow: 0 0 0 3px #e7efff, 0 8px 20px rgba(31, 44, 94, 0.12);
+  }
+  .nice-content[data-theme="whale-girl"] hr {
+    height: 2px;
+    background: linear-gradient(90deg, #3f6fc9 0%, #c9a86a 55%, rgba(201, 168, 106, 0) 100%);
+    border-radius: 999px;
+  }
+  .nice-content[data-theme="whale-girl"] li::marker {
+    color: #3f6fc9;
+  }
+
+  /* =========================================================
      主题：圣斗士星矢（本地定制 · 鎏金星空）
      ========================================================= */
   .nice-content[data-theme="saint-seiya"] {

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+<defs>
+  <g id="whale">
+    <path d="M-28,4 C-26,-12 -8,-19 8,-15 C20,-12 26,-2 27,4 C30,0 36,-6 42,-5 C40,1 37,6 32,9 C35,12 37,16 37,20 C30,18 24,14 20,10 C12,19 0,22 -12,19 C-23,16 -29,11 -28,4 Z" fill="#c7e2ff" stroke="#6fa2e0" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M-19,8 C-9,13 3,13 11,9" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+    <circle cx="-14" cy="-1" r="2.2" fill="#36578f"/>
+    <path d="M-9,-18 C-8,-24 -3,-27 2,-26 M-3,-24 C-1,-30 4,-32 8,-30" fill="none" stroke="#8fc1ff" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="-23" cy="3" r="2.6" fill="#ffd7de" opacity="0.9"/>
+  </g>
+  <g id="bow">
+    <path d="M0,0 L-10,-6 L-10,6 Z M0,0 L10,-6 L10,6 Z" fill="#e4c98f" stroke="#c9a86a" stroke-width="1.4" stroke-linejoin="round"/>
+    <circle cx="0" cy="0" r="2.6" fill="#f3e2bd" stroke="#c9a86a" stroke-width="1.2"/>
+  </g>
+  <g id="spark">
+    <path d="M0,-8 C1.2,-3 2.6,-1.2 8,0 C2.6,1.2 1.2,3 0,8 C-1.2,3 -2.6,1.2 -8,0 C-2.6,-1.2 -1.2,-3 0,-8 Z" fill="#e4c98f"/>
+  </g>
+</defs>
+<g opacity="0.55">
+  <path d="M10,212 C22,200 34,200 46,212 M30,228 C42,216 54,216 66,228 M232,250 C244,238 256,238 268,250" fill="none" stroke="#a8ccf5" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
+  <use href="#whale" transform="translate(82 86) rotate(-8) scale(1.02)"/>
+  <use href="#whale" transform="translate(224 206) rotate(9) scale(0.72)"/>
+  <use href="#bow" transform="translate(228 62) rotate(10) scale(1.05)"/>
+  <use href="#bow" transform="translate(44 244) rotate(-8) scale(0.9)"/>
+  <use href="#spark" transform="translate(168 154) scale(0.95)"/>
+  <use href="#spark" transform="translate(18 152) scale(0.6)"/>
+  <use href="#spark" transform="translate(282 138) scale(0.65)"/>
+  <use href="#spark" transform="translate(156 24) scale(0.6)"/>
+  <use href="#spark" transform="translate(148 284) scale(0.65)"/>
+  <circle cx="30" cy="44" r="3.4" fill="none" stroke="#9cc4f5" stroke-width="1.8"/>
+  <circle cx="46" cy="30" r="2" fill="#c7e2ff"/>
+  <circle cx="176" cy="102" r="2.6" fill="none" stroke="#9cc4f5" stroke-width="1.6"/>
+  <circle cx="188" cy="90" r="1.7" fill="#c7e2ff"/>
+  <circle cx="264" cy="122" r="2.8" fill="none" stroke="#9cc4f5" stroke-width="1.6"/>
+  <circle cx="132" cy="246" r="2.2" fill="#c7e2ff"/>
+  <circle cx="274" cy="34" r="2.4" fill="#e4c98f"/>
+  <circle cx="120" cy="170" r="1.8" fill="#c9a86a"/>
+  <circle cx="14" cy="102" r="2" fill="#c7e2ff"/>
+</g>
+</svg>
