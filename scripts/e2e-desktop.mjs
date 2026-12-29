@@ -1,6 +1,6 @@
 /**
  * HaoNice 浩Nice 桌面版端到端测试
- * 默认测试开发目录（electron .）；设置 MN_EXE=release/HaoNice-1.4.1-win32-x64/HaoNice.exe 可测试打包后的真实 exe。
+ * 默认测试开发目录（electron .）；设置 MN_EXE=release/HaoNice-1.4.2-win32-x64/HaoNice.exe 可测试打包后的真实 exe。
  */
 import {_electron as electron} from "playwright-core";
 import fs from "node:fs";
@@ -73,6 +73,11 @@ const menuClick = async (page, menu, itemText) => {
   await page.locator(".menu-trigger", {hasText: menu}).first().click();
   await page.locator(".menu-dropdown .menu-item", {hasText: itemText}).first().click();
 };
+const openTheme = async (p) => {
+  await p.locator(".menu-trigger", {hasText: "主题"}).first().click();
+  await p.locator(".menu-dropdown .menu-item", {hasText: "打开主题库"}).first().click();
+  await p.waitForSelector(".theme-modal");
+};
 const setClipboardText = async (app, text) => {
   await app.evaluate(async ({clipboard}, value) => {
     await clipboard.writeText(value);
@@ -102,7 +107,7 @@ check("默认窗口尺寸合理", bounds.width >= 1200 && bounds.height >= 800, 
 await page.screenshot({path: path.join(ROOT, "test-output", "desktop-home.png")});
 await page.screenshot({path: path.join(ROOT, "test-output", "desktop-test.png")});
 
-check("全屏预览入口不重复（仅预览区右上角保留）", (await page.locator(".preview-full-btn").count()) === 1 && (await page.locator('.right-rail [aria-label="全屏预览"]').count()) === 0);
+check("入口去重：无右侧栏/主题胶囊，复制与全屏入口各保留 1 个", (await page.locator(".right-rail").count()) === 0 && (await page.locator(".theme-chip").count()) === 0 && (await page.locator(".preview-theme-chip").count()) === 0 && (await page.locator(".copy-btn").count()) === 1 && (await page.locator(".preview-full-btn").count()) === 1);
 /* ================= 复制到公众号（Electron 剪贴板） ================= */
 await app.evaluate(({clipboard}) => clipboard.clear());
 await page.locator(".copy-btn").click();
@@ -139,8 +144,7 @@ check("代码高亮与目录生效", (await page.locator(".preview-paper .hljs-k
 check("保存状态为已保存", (await page.locator(".save-chip").innerText()).includes("已保存到本地"), await page.locator(".save-chip").innerText());
 
 /* ================= 主题 ================= */
-await page.locator(".theme-chip").click();
-await page.waitForSelector(".theme-modal");
+await openTheme(page);
 await page.waitForTimeout(350);
 const themeNames = (await page.locator(".theme-card-name").allInnerTexts()).map((t) => t.trim());
 const themePages = await page.locator(".page-num").count();
@@ -165,8 +169,7 @@ const whaleClipHtml = await page.evaluate(async () => {
   return "";
 });
 check("鲸娘：复制保留蓝白排版并改用公众号兼容渐变背景", whaleClipHtml.includes("rgb(63, 111, 201)") && whaleClipHtml.includes("radial-gradient") && whaleClipHtml.includes("linear-gradient") && !whaleClipHtml.includes("data:image/svg+xml") && whaleClipHtml.includes("46px 46px"), `html=${whaleClipHtml.length}`);
-await page.locator(".theme-chip").click();
-await page.waitForSelector(".theme-modal");
+await openTheme(page);
 await page.waitForTimeout(300);
 await page.locator(".theme-card", {hasText: "皮卡丘"}).click();
 await page.waitForTimeout(500);
@@ -191,8 +194,7 @@ const pikaClipHtml = await page.evaluate(async () => {
 check("皮卡丘主题复制为内联样式（明黄标题 + 暖奶油底色）", pikaClipHtml.includes("rgb(255, 217, 59)") && pikaClipHtml.includes("rgb(255, 253, 245)"), `html=${pikaClipHtml.length}`);
 check("皮卡丘主题复制改用公众号兼容的 CSS 渐变背景", pikaClipHtml.includes("linear-gradient") && pikaClipHtml.includes("radial-gradient") && !pikaClipHtml.includes("data:image/svg+xml") && pikaClipHtml.includes("48px 48px"));
 // 圣斗士星矢主题
-await page.locator(".theme-chip").click();
-await page.waitForSelector(".theme-modal");
+await openTheme(page);
 await page.waitForTimeout(300);
 await page.locator(".theme-card", {hasText: "星矢"}).click();
 await page.waitForTimeout(600);
@@ -213,15 +215,13 @@ const seiyaClipHtml = await page.evaluate(async () => {
   return "";
 });
 check("星矢：复制保留金色标题并改用公众号兼容渐变背景", seiyaClipHtml.includes("rgb(255, 215, 106)") && seiyaClipHtml.includes("radial-gradient") && seiyaClipHtml.includes("linear-gradient") && !seiyaClipHtml.includes("data:image/svg+xml") && seiyaClipHtml.includes("44px 44px"), `html=${seiyaClipHtml.length}`);
-await page.locator(".theme-chip").click();
-await page.waitForSelector(".theme-modal");
+await openTheme(page);
 await page.locator(".page-num", {hasText: /^3$/}).click();
 await page.waitForTimeout(200);
 await page.locator(".theme-card", {hasText: "Obsidian"}).click();
 await page.waitForTimeout(500);
 check("切换深色主题 Obsidian", (await page.locator(".preview-paper .nice-content").getAttribute("data-theme")) === "obsidian");
-await page.locator(".theme-chip").click();
-await page.waitForSelector(".theme-modal");
+await openTheme(page);
 await page.locator(".theme-card", {hasText: "橙心"}).click();
 await page.waitForTimeout(450);
 check("切回橙心主题", (await page.locator(".preview-paper .nice-content").getAttribute("data-theme")) === "orange");
