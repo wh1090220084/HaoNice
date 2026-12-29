@@ -14,17 +14,38 @@ import {
 } from "lucide-react";
 import type {AppActions} from "../lib/actions";
 import type {Doc} from "../lib/types";
+import {TopicDialog,TopicGroup,dragType} from "./TopicGroup";
+import {LibraryFolders} from "./LibraryFolders";
 import {TEMPLATES} from "../lib/templates";
 import {getTheme} from "../lib/themes";
 import {countWords, excerptOf, formatDate} from "../lib/utils";
 
 interface SidebarProps {
+  en:boolean;
+  names:string[];
+  organize:(names:string[],ids:string[],target:string)=>void;
   docs: Doc[];
   activeId: string;
   actions: AppActions;
 }
 
-export const Sidebar: React.FC<SidebarProps> = ({docs, activeId, actions}) => {
+export const Sidebar: React.FC<SidebarProps> = ({docs,activeId,actions,en,names,organize}) => {
+  const [folder,setFolder]=useState("");
+  const activeDoc=docs.find(d=>d.id===activeId)!;
+  const [editing,setEditing]=useState<string|null>(null);
+  const [collapsed,fold]=useState<string[]>([]);
+  const dragged=useRef("");
+  const topics=Array.from(new Set([...(Array.isArray(names)?names:[]),...docs.map(d=>d.folder)]
+    .filter((s):s is string=>typeof s==="string"&&!!s.trim())));
+  const reveal=(target:string)=>{
+    fold(old=>old.filter(v=>v!==target));
+    setQuery("");setOnlyFav(false);
+  };
+  const move=(id:string,target:string)=>{
+    if(!docs.some(d=>d.id===id))return;
+    organize(target && !topics.includes(target)?[target,...topics]:topics,[id],target);
+    reveal(target);
+  };
   const [tab, setTab] = useState<"docs" | "templates">("docs");
   const [query, setQuery] = useState("");
   const [onlyFav, setOnlyFav] = useState(false);
@@ -51,14 +72,20 @@ export const Sidebar: React.FC<SidebarProps> = ({docs, activeId, actions}) => {
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return docs
+      .filter(d=>!folder || (folder==="-" ? !d.folder : d.folder===folder.slice(2)))
       .filter((d) => (onlyFav ? d.favorite : true))
       .filter((d) => {
         if (!q) return true;
         return d.title.toLowerCase().includes(q) || d.content.toLowerCase().includes(q);
       })
       .sort((a, b) => b.updatedAt - a.updatedAt);
-  }, [docs, onlyFav, query]);
+  }, [docs, onlyFav, query, folder]);
 
+  const groups=new Map<string,Doc[]>();
+  for(const topic of [...topics,""]){
+    if(!folder || folder===(topic?"f:"+topic:"-"))groups.set(topic,[]);
+  }
+  for(const doc of filtered)groups.get(doc.folder||"")?.push(doc);
   const favoriteCount = docs.filter((d) => d.favorite).length;
 
   return (
@@ -121,6 +148,16 @@ export const Sidebar: React.FC<SidebarProps> = ({docs, activeId, actions}) => {
                 </button>
               )}
             </div>
+            {editing!==null && <TopicDialog name={editing||undefined} topics={topics} en={en} close={()=>setEditing(null)}
+              save={value=>{
+                const ids=editing?docs.filter(d=>d.folder===editing).map(d=>d.id):[];
+                const next=editing?topics.map(t=>t===editing?value:t).filter(Boolean):[value,...topics];
+                organize(next,ids,value);
+                setFolder("");reveal(value);
+                listRef.current?.scrollTo(0,0);
+              }}/>}
+            <LibraryFolders folders={topics} create={()=>setEditing("")} active={activeDoc} filter={folder} setFilter={setFolder} en={en}
+              move={value=>move(activeId,value)}/>
             <div className="filter-row">
               <button
                 type="button"
@@ -143,12 +180,12 @@ export const Sidebar: React.FC<SidebarProps> = ({docs, activeId, actions}) => {
           </div>
 
           <div className="sidebar-list" ref={listRef}>
-            {filtered.length === 0 ? (
+            {filtered.length === 0 && (query.trim() || onlyFav) ? (
               <div className="sidebar-empty">
                 <div className="sidebar-empty-icon">
                   {query ? <Search size={20} /> : <FileText size={20} />}
                 </div>
-                <div className="sidebar-empty-title">{query ? "没有找到匹配的文章" : "还没有收藏的文章"}</div>
+                <div className="sidebar-empty-title">{query || folder ? "没有找到匹配的文章" : "还没有收藏的文章"}</div>
                 <div className="sidebar-empty-text">
                   {query ? "换个关键词试试，或者新建一篇文章。" : "点击文章右上角的星标，把常用文章收藏起来。"}
                 </div>
@@ -157,13 +194,32 @@ export const Sidebar: React.FC<SidebarProps> = ({docs, activeId, actions}) => {
                 </button>
               </div>
             ) : (
-              filtered.map((doc) => {
+              Array.from(groups,([topic,items])=>{
+                if(!items.length && (query.trim()||onlyFav))return null;
+                const open=!collapsed.includes(topic)||!!query.trim();
+                return <TopicGroup key={topic} name={topic} count={items.length} en={en} open={open}
+                  toggle={()=>fold(old=>old.includes(topic)?old.filter(v=>v!==topic):[...old,topic])}
+                  edit={()=>setEditing(topic)}
+                  drop={id=>{
+                    if(id!==dragged.current)return;
+                    dragged.current="";
+                    move(id,topic);
+                  }}>
+                {items.map((doc) => {
                 const active = doc.id === activeId;
                 const theme = getTheme(doc.themeId);
                 const stats = countWords(doc.content);
                 return (
                   <div
                     key={doc.id}
+                    draggable
+                    onDragStart={e=>{
+                      dragged.current=doc.id;
+                      e.dataTransfer.effectAllowed="move";
+                      e.dataTransfer.setData(dragType,doc.id);
+                      setMenuDocId(null);
+                    }}
+                    onDragEnd={()=>{dragged.current="";}}
                     className={`doc-item ${active ? "active" : ""}`}
                     onClick={() => actions.selectDoc(doc.id)}
                     role="button"
@@ -266,6 +322,8 @@ export const Sidebar: React.FC<SidebarProps> = ({docs, activeId, actions}) => {
                     </div>
                   </div>
                 );
+              })}
+              </TopicGroup>;
               })
             )}
           </div>

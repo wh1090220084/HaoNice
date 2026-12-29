@@ -34,6 +34,8 @@ import {
 } from "lucide-react";
 import type {AppActions} from "../lib/actions";
 import type {Doc, Settings} from "../lib/types";
+import {CommandPalette} from "./CommandPalette";
+import {ResearchTools} from "./ResearchTools";
 import type {FormatCommand} from "../lib/editor";
 import {buildEditorExtensions, runFormatCommand} from "../lib/editor";
 import {countWords, readingMinutes} from "../lib/utils";
@@ -122,6 +124,7 @@ export const EditorPane: React.FC<EditorPaneProps> = ({
 }) => {
   const localViewRef = useRef<EditorView | null>(null);
   const [cursor, setCursor] = useState({line: 1, col: 1, selected: 0});
+  const [palette,showPalette]=useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const moreRef = useRef<HTMLDivElement>(null);
 
@@ -187,7 +190,17 @@ export const EditorPane: React.FC<EditorPaneProps> = ({
     [onNotify]
   );
 
-  const allExtensions = useMemo(() => [...extensions, imageEvents], [extensions, imageEvents]);
+  const positions = useRef(new Map<string, number>());
+  const allExtensions = useMemo(() => [...extensions, imageEvents, CMView.domEventHandlers({
+    keydown(event){
+      if((event.ctrlKey||event.metaKey)&&event.shiftKey&&event.key.toLowerCase()==="p"){
+        event.preventDefault();showPalette(true);return true;
+      }
+      return false;
+    }
+  }), CMView.updateListener.of(update=>{
+    if (update.selectionSet || update.docChanged) positions.current.set(doc.id,update.state.selection.main.head);
+  })], [extensions, imageEvents,doc.id]);
 
   useEffect(() => {
     if (editorRef.current !== localViewRef.current) editorRef.current = localViewRef.current;
@@ -358,6 +371,9 @@ export const EditorPane: React.FC<EditorPaneProps> = ({
           </button>
           {moreOpen && (
             <div className="tool-dropdown tool-dropdown-wide" role="menu">
+              <button className="tool-dropdown-item" type="button" onClick={()=>{setMoreOpen(false);showPalette(true);}}>
+                <Sparkles size={15}/> {settings.language==="en"?"Writing commands":"写作命令"}
+              </button>
               <button
                 type="button"
                 className="tool-dropdown-item"
@@ -473,6 +489,7 @@ export const EditorPane: React.FC<EditorPaneProps> = ({
           )}
         </div>
         <div className="toolbar-spacer" />
+        <ResearchTools view={localViewRef} en={settings.language==="en"}/>
         <button
           type="button"
           className={`tool-text-btn ${findOpen ? "active" : ""}`}
@@ -484,6 +501,8 @@ export const EditorPane: React.FC<EditorPaneProps> = ({
         </button>
       </div>
 
+      {palette && localViewRef.current && <CommandPalette settings={settings} view={localViewRef.current}
+        close={()=>{showPalette(false);requestAnimationFrame(()=>localViewRef.current?.focus());}}/>}
       <div className="editor-body">
         <CodeMirror
           key={doc.id}
@@ -495,6 +514,12 @@ export const EditorPane: React.FC<EditorPaneProps> = ({
           extensions={allExtensions}
           onCreateEditor={(view) => {
             localViewRef.current = view;
+            const saved = positions.current.get(doc.id);
+            if (saved !== undefined) requestAnimationFrame(()=>{
+              if (localViewRef.current===view && view.dom.isConnected) {
+                view.dispatch({selection:{anchor:Math.min(saved,view.state.doc.length)},scrollIntoView:true});
+              }
+            });
             editorRef.current = view;
           }}
           onChange={(value) => onChange({content: value})}

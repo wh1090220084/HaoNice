@@ -32,6 +32,7 @@ fs.mkdirSync(OUT, {recursive: true});
 console.log("正在打包 HaoNice 浩Nice 桌面版（Windows x64）…");
 const appPaths = await packager({
   dir: ROOT,
+  electronZipDir: process.env.MN_ELECTRON_ZIP_DIR || undefined,
   out: OUT,
   name: `HaoNice-${pkg.version}`,
   executableName: "HaoNice",

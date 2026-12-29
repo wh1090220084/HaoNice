@@ -4,7 +4,7 @@
  * - 导出文件使用系统原生“另存为”对话框
  * - PDF 由 Chromium 直接生成，无需打印对话框
  */
-const {app, BrowserWindow, protocol, shell, Menu, ipcMain, dialog, session} = require("electron");
+const {app, BrowserWindow, protocol, shell, Menu, dialog, session} = require("electron");
 const path = require("node:path");
 const fs = require("node:fs");
 const fsp = require("node:fs/promises");
@@ -75,6 +75,7 @@ protocol.registerSchemesAsPrivileged([
 
 /** @type {BrowserWindow | null} */
 let mainWindow = null;
+const services = require("./desktop-services.cjs").createDesktopServices(() => mainWindow);
 /** 临时用于 PDF 导出的 HTML 内容（通过 app://local/__print.html 访问，保证相对图片路径可用） */
 let printHtmlBuffer = null;
 
@@ -222,7 +223,7 @@ async function waitForImages(webContents) {
   }
 }
 
-ipcMain.handle("marknice:export-pdf", async (_event, payload) => {
+services.handle("marknice:export-pdf", async (_event, payload) => {
   const html = payload && typeof payload.html === "string" ? payload.html : "";
   const suggestedName = (payload && typeof payload.suggestedName === "string" && payload.suggestedName) || "HaoNice文章";
   if (!html.trim()) return {ok: false, error: "没有可导出的内容"};
@@ -271,7 +272,7 @@ ipcMain.handle("marknice:export-pdf", async (_event, payload) => {
   }
 });
 
-ipcMain.handle("marknice:open-external", async (_event, url) => {
+services.handle("marknice:open-external", async (_event, url) => {
   if (typeof url === "string" && /^https?:\/\//i.test(url)) {
     await shell.openExternal(url);
     return true;
@@ -359,7 +360,8 @@ if (!gotLock) {
     }
   });
 
-  app.whenReady().then(() => {
+  app.whenReady().then(async () => {
+    if (await services.boot()) return;
     registerAppProtocol();
     setupDownloads();
     createWindow();

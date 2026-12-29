@@ -683,6 +683,7 @@ export interface InlineExportInput {
   lineHeight: number;
   /** 公众号复制模式：列表结构化 + 公式降级为可读文本 + 图片 section 化 */
   wechatSafe?: boolean;
+  mathImages?: boolean;
   /** 皮卡丘背景图的公网地址（可选，公众号复制时使用） */
   pikachuBgUrl?: string;
 }
@@ -697,6 +698,42 @@ export interface InlineExportResult {
  * 在隐藏 iframe 中渲染主题样式，读取 getComputedStyle 并内联化。
  * 这样复制到公众号编辑器后，即使 <style> 被移除也能保留排版。
  */
+async function renderEquations(root: HTMLElement) {
+  const nodes = root.querySelectorAll<HTMLElement>(".katex-display, .katex:not(.katex-display .katex)");
+  if (!nodes.length) return;
+  const {toPng, getFontEmbedCSS} = await import("html-to-image");
+  const host = document.createElement("div");
+  host.style.cssText = "position:fixed;left:-20000px;top:0;width:max-content;pointer-events:none";
+  document.body.append(host);
+  try {
+    const fontEmbedCSS = await getFontEmbedCSS(host);
+    for (const node of nodes) {
+      const block = node.matches(".katex-display");
+      const style = node.ownerDocument.defaultView!.getComputedStyle(node);
+      const box = document.createElement("div");
+      box.style.cssText = "display:inline-block;width:max-content;padding:3px;background:white;color:#202632";
+      box.style.fontSize = style.fontSize;
+      const clone = node.cloneNode(true) as HTMLElement;
+      clone.style.margin = "0";
+      box.append(clone);
+      host.replaceChildren(box);
+      await document.fonts.ready;
+      const width = box.offsetWidth;
+      if (!width || width > 4000 || box.offsetHeight > 2000) continue;
+      const img = node.ownerDocument.createElement("img");
+      img.src = await toPng(box, {pixelRatio: 3, fontEmbedCSS});
+      img.alt = texSourceOf(node) || mathTextFallback(node);
+      img.style.cssText = "width:" + width + "px;max-width:100%;height:auto;vertical-align:middle;" +
+        (block ? "display:block;margin:12px auto" : "display:inline-block;margin:0");
+      node.replaceWith(img);
+    }
+  } catch (err) {
+    console.warn("Formula PNG conversion failed, using text", err);
+  } finally {
+    host.remove();
+  }
+}
+
 export const buildInlineExport = async (input: InlineExportInput): Promise<InlineExportResult> => {
   const iframe = document.createElement("iframe");
   iframe.setAttribute("aria-hidden", "true");
@@ -734,7 +771,10 @@ export const buildInlineExport = async (input: InlineExportInput): Promise<Inlin
     // 图片 figure/figcaption 转为公众号稳定的 section + img（避免图片位置错乱）
     normalizeImagesForExport(root, doc);
     // 公众号复制时，公式降级为可读文本（KaTeX 的定位 span 会被公众号过滤）
-    if (input.wechatSafe) normalizeMathForExport(root, doc);
+    if (input.wechatSafe) {
+      if (input.mathImages) await renderEquations(root);
+      normalizeMathForExport(root, doc);
+    }
     // 皮卡丘背景：公众号会过滤 data URI 背景图，复制时改用 CSS 渐变图案或用户提供的公网图片
     if (input.wechatSafe && input.themeId === "pikachu") {
       const remote = (input.pikachuBgUrl || "").trim();
@@ -754,6 +794,11 @@ export const buildInlineExport = async (input: InlineExportInput): Promise<Inlin
       root.style.backgroundImage = WECHAT_WHALE_BG;
       root.style.backgroundSize = "46px 46px, 68px 68px, 30px 30px";
       root.style.backgroundRepeat = "repeat";
+    }
+    // 微信过滤内嵌背景，保留设计器设置的纯色底。
+    if (input.wechatSafe && input.customCss?.includes("/* HN studio ") &&
+        /url\(["']?data:image/i.test(doc.defaultView!.getComputedStyle(root).backgroundImage)) {
+      root.style.setProperty("background-image", "none", "important");
     }
     // KaTeX 的 MathML 部分仅用于无障碍，保留会造成重复文本
     root.querySelectorAll(".katex-mathml").forEach((n) => n.remove());
@@ -779,13 +824,22 @@ export const buildInlineExport = async (input: InlineExportInput): Promise<Inlin
     });
 
     elements.forEach((el) => stripAttributes(el));
+    if (input.wechatSafe) {
+      root.querySelectorAll<HTMLElement>("th,td").forEach(cell => {
+        cell.style.whiteSpace = "normal";
+        cell.style.overflowWrap = "anywhere";
+        cell.style.wordBreak = "break-word";
+      });
+      root.querySelectorAll("table").forEach(table => table.style.tableLayout = "fixed");
+    }
 
     const plainText = (root.innerText || root.textContent || "")
       .replace(/[ \t]+\n/g, "\n")
       .replace(/\n{3,}/g, "\n\n")
       .trim();
     const html = root.outerHTML;
-    const hasLocalImages = /<img[^>]+src="(data:|\.{0,2}\/)/i.test(html);
+    const hasLocalImages = Array.from(root.querySelectorAll("img")).some(img =>
+      !/^https?:\/\//i.test(img.getAttribute("src") || ""));
     return {html, plainText, hasLocalImages};
   } finally {
     iframe.remove();

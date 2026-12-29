@@ -1,0 +1,16 @@
+.extension-center{display:grid;gap:16px;min-width:0}
+.extension-box,.command-list{padding:18px;color:var(--text);font-size:14px;line-height:1.6}
+.extension-box{border-radius:12px;border:1px solid var(--line);background:var(--panel)}
+.extension-box h3{font-size:16px;margin:0 0 10px}
+.extension-box p,.extension-box small,.command-list small{font-size:12px;color:var(--text-2);margin:6px 0}
+.extension-actions,.plugin-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 0}
+.extension-actions label{cursor:pointer}
+.plugin-row{border-top:1px solid var(--line)}
+.plugin-row div{flex:1;overflow-wrap:anywhere}
+.plugin-row small{display:block;margin:0}
+.plugin-preview{padding:12px;border-radius:8px;background:var(--panel-soft);margin:8px 0;overflow-wrap:anywhere}
+.plugin-preview pre{white-space:pre-wrap}
+.plugin-preview summary{cursor:pointer;margin:6px 0}
+.command-list input{border:1px solid var(--line);background:var(--panel-soft);color:inherit;border-radius:8px;font:inherit;width:100%;padding:10px;margin-bottom:10px;outline-color:var(--accent)}
+.command-list button{border:0;background:none;color:inherit;display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:5px 10px;width:100%;border-radius:6px}
+.command-list button.selected,.command-list button:hover{background:var(--accent-soft);color:var(--accent-strong)}

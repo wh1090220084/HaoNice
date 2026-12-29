@@ -5,6 +5,7 @@ export type AppLanguage = "zh" | "en";
 export type CodeThemeId = "atom-dark" | "github-light" | "monokai" | "xcode" | "vs2015" | "dracula";
 
 export interface Doc {
+  folder?: string;
   id: string;
   title: string;
   titleManual?: boolean;
@@ -28,6 +29,10 @@ export interface Snapshot {
 }
 
 export interface Settings {
+  articleTopics?: string[];
+  plugins?: import("./plugins").WritingPlugin[];
+  disabledPlugins?: string[];
+  designPresets?: {name:string; design:import("./design").Design}[];
   codeTheme: CodeThemeId;
   macCode: boolean;
   linkToFootnote: boolean;
@@ -45,6 +50,8 @@ export interface Settings {
   sidebarOpen: boolean;
   favoriteThemes: string[];
   pikachuBgUrl?: string;
+  reviewCopy?: boolean;
+  mathImages?: boolean;
 }
 
 export interface BackupPayload {

@@ -23,6 +23,7 @@ import {
   Trash2,
 } from "lucide-react";
 import type {LucideIcon} from "lucide-react";
+import {ExtensionCenter} from "./ExtensionCenter";
 import {Modal} from "./Modal";
 import {BrandMark} from "./Brand";
 import type {Settings} from "../lib/types";
@@ -42,7 +43,7 @@ interface SettingsModalProps {
   onClose: () => void;
 }
 
-type SettingsTab = "general" | "editor" | "data" | "about";
+type SettingsTab = "general" | "editor" | "data" | "extensions" | "about";
 
 const Switch: React.FC<{checked: boolean; onChange: () => void; label: string}> = ({checked, onChange, label}) => (
   <button
@@ -76,6 +77,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
     {key: "general", label: "通用设置", icon: SettingsIcon},
     {key: "editor", label: "编辑器", icon: PenLine},
     {key: "data", label: "数据与备份", icon: Database},
+    {key:"extensions",label:settings.language==="en"?"Extensions & updates":"插件与更新",icon:Sparkles},
     {key: "about", label: "关于", icon: Info},
   ];
 
@@ -396,13 +398,14 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             </>
           )}
 
+          {tab==="extensions" && <ExtensionCenter settings={settings} update={onUpdateSettings}/>}
           {tab === "about" && (
             <div className="about-panel">
               <div className="about-brand">
                 <BrandMark size={52} />
                 <div>
                   <div className="about-name">浩Nice 本地版</div>
-                  <div className="about-version">Version 1.4.5 · 离线可用的公众号排版工作台</div>
+                  <div className="about-version">Version 2.0.0 · 离线可用的公众号排版工作台</div>
                 </div>
               </div>
               <p className="about-desc">

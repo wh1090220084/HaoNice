@@ -1,6 +1,6 @@
 /**
  * HaoNice 浩Nice 桌面版端到端测试
- * 默认测试开发目录（electron .）；设置 MN_EXE=release/HaoNice-1.4.5-win32-x64/HaoNice.exe 可测试打包后的真实 exe。
+ * 默认测试开发目录（electron .）；设置 MN_EXE=release/HaoNice-2.0.0-win32-x64/HaoNice.exe 可测试打包后的真实 exe。
  */
 import {_electron as electron} from "playwright-core";
 import fs from "node:fs";
@@ -108,6 +108,23 @@ await page.screenshot({path: path.join(ROOT, "test-output", "desktop-home.png")}
 await page.screenshot({path: path.join(ROOT, "test-output", "desktop-test.png")});
 
 check("入口去重：无右侧栏/主题胶囊，复制与全屏入口各保留 1 个", (await page.locator(".right-rail").count()) === 0 && (await page.locator(".theme-chip").count()) === 0 && (await page.locator(".preview-theme-chip").count()) === 0 && (await page.locator(".copy-btn").count()) === 1 && (await page.locator(".preview-full-btn").count()) === 1);
+const createTopic=async name=>{
+  await page.locator(".topic-add").click();
+  await page.locator(".topic-form input").fill(name);
+  await page.locator(".topic-actions .primary-btn").click();
+};
+await createTopic("目标检测");
+const targetTopic=()=>page.locator('[data-topic="目标检测"]');
+check("创建空的一级文章主题",await targetTopic().locator(".topic-empty").isVisible());
+const dragDoc=page.locator('[data-topic=""] .doc-item:not(.active)').first();
+const draggedTitle=await dragDoc.locator(".doc-item-title").textContent();
+await dragDoc.dragTo(targetTopic().locator(".topic-toggle"));
+check("拖动未选中文章到目标检测",await targetTopic().locator(".doc-item").count()===1 &&
+  await targetTopic().locator(".doc-item-title").textContent()===draggedTitle);
+await targetTopic().locator(".topic-toggle").click();
+check("收起文章主题",await targetTopic().locator(".doc-item").count()===0);
+await targetTopic().locator(".topic-toggle").click();
+await page.screenshot({path:path.join(ROOT,"test-output","topics.png")});
 /* ================= 复制到公众号（Electron 剪贴板） ================= */
 await app.evaluate(({clipboard}) => clipboard.clear());
 await page.locator(".copy-btn").click();
@@ -305,6 +322,18 @@ await page.waitForTimeout(800);
 await app.close();
 await sleep(800);
 ({app, page} = await launch());
+check("重启保留主题归属",await targetTopic().locator(".doc-item-title").textContent()===draggedTitle);
+await targetTopic().locator(".topic-edit").click();
+await page.locator(".topic-form input").fill("目标检测研究");
+await page.locator(".topic-actions .primary-btn").click();
+const renamed=page.locator('[data-topic="目标检测研究"]');
+check("重命名保留文章",await renamed.locator(".doc-item-title").textContent()===draggedTitle);
+await renamed.locator(".topic-edit").click();
+await page.locator(".topic-actions .ghost-btn").click();
+await page.locator(".topic-actions .danger-solid-btn").click();
+check("删除主题将文章移回未分类",await renamed.count()===0 &&
+  await page.locator('[data-topic=""] .doc-item-title',{hasText:draggedTitle}).count()===1);
+check("重启恢复打开的标签",await page.locator(".doc-tab").count()===2);
 check("重启后仍为 3 篇文章（数据已持久化）", (await page.locator(".doc-item").count()) === 3, `docs=${await page.locator(".doc-item").count()}`);
 check("重启后当前文章保留", (await page.locator(".doc-title-input").inputValue()) === "桌面版测试文章", await page.locator(".doc-title-input").inputValue());
 check("重启后主题保留", (await page.locator(".preview-paper .nice-content").getAttribute("data-theme")) === "orange");
@@ -385,6 +414,115 @@ check("公众号兼容：图片尺寸语法保留（60%）", imageClipHtml.inclu
 check("公众号兼容：图片块解析后不产生空段落", !imageClipHtml.includes("<p></p>"));
 fs.writeFileSync(path.join(ROOT, "test-output", "wechat-image-copy.html"), imageClipHtml);
 
+await menuClick(page, "样式", "排版与自定义 CSS");
+await page.getByText("公式转 3 倍", {exact:false}).last().click();
+const studio = page.locator(".studio");
+const localFile = studio.locator('input[accept^="image"]');
+await localFile.setInputFiles(path.resolve("public/icon-192.png"));
+await studio.getByPlaceholder("已嵌入本地图片").waitFor();
+await studio.locator("select").first().selectOption("center");
+await studio.getByPlaceholder("预设名称").fill("海岸");
+await studio.getByText("保存预设",{exact:true}).click();
+await studio.getByText("移除图片",{exact:true}).click();
+await studio.getByText("海岸",{exact:true}).click();
+check("预设恢复本地图片", await studio.getByPlaceholder("已嵌入本地图片").isVisible());
+await studio.getByPlaceholder("预设名称").fill("StudioRoundtrip");
+await studio.getByText("导出 JSON",{exact:true}).click();
+const exportedDesign = path.join(AUTO_DIR,"StudioRoundtrip.json");
+for(let i=0; i<50 && !fs.existsSync(exportedDesign); i++) await page.waitForTimeout(100);
+check("预设导出文件包含本地图片", JSON.parse(fs.readFileSync(exportedDesign,"utf8")).bg.startsWith("data:image/webp"));
+await studio.getByText("移除图片",{exact:true}).click();
+await studio.locator('input[accept=".json"]').setInputFiles(exportedDesign);
+await studio.getByPlaceholder("已嵌入本地图片").waitFor();
+check("JSON 导入恢复背景和标题对齐", await studio.locator("select").first().inputValue()==="center");
+await page.locator(".css-editor").fill(".nice-content p { letter-spacing: 1px; }");
+await studio.getByText("应用到文章",{exact:true}).click();
+await page.locator(".style-modal .modal-close").click();
+await page.waitForTimeout(400);
+check("预览嵌入本地背景",await page.locator(".preview-paper .nice-content").evaluate(el=>getComputedStyle(el).backgroundImage.includes("data:image/webp")));
+await menuClick(page, "样式", "排版与自定义 CSS");
+check("设计器重新打开恢复参数",await studio.locator("select").first().inputValue()==="center" && await studio.getByPlaceholder("已嵌入本地图片").isVisible());
+check("手写 CSS 独立保留", (await page.locator(".css-editor").inputValue())===".nice-content p { letter-spacing: 1px; }");
+await studio.locator('input[accept=".json"]').setInputFiles({name:"invalid.json",mimeType:"application/json",buffer:Buffer.from('{"ink":"bad"}')});
+await studio.getByText("预设格式无效",{exact:true}).waitFor();
+check("无效预设未覆盖原设计",await studio.locator("select").first().inputValue()==="center");
+await page.locator(".style-modal .modal-close").click();
+await pasteMarkdown(app, page, "公众号兼容检查测试 $s$ \n\n$$\\frac{1}{2}$$\n\n|A|B|\n|---|---|\n|hello|world|");
+await page.waitForTimeout(600);
+await page.locator(".copy-btn").click();
+const reviewFrame = page.frameLocator('iframe[title="WeChat"]');
+await reviewFrame.locator("table").waitFor();
+check("公式 PNG 预览", await reviewFrame.locator("img").evaluateAll(images =>
+  images.length === 2 && images.every(img => img.src.startsWith("data:image/png") && img.naturalWidth > 0)));
+check("公众号移除本地背景",!(await page.locator('iframe[title="WeChat"]').getAttribute("srcdoc")).includes("data:image/webp"));
+check("表格固定布局", await reviewFrame.locator("table").evaluate(el => el.style.tableLayout === "fixed"));
+const address = page.getByPlaceholder("https://…",{exact:true}).first();
+await address.fill("invalid");
+check("禁止无效地址", await page.getByText("确认复制",{exact:true}).isDisabled());
+await address.fill("https://example.invalid/equation.png");
+await page.getByText("确认复制",{exact:true}).click();
+await page.waitForTimeout(400);
+check("剪贴板使用替换地址", (await page.evaluate(async () => {
+  for (const item of await navigator.clipboard.read()) {
+    if (item.types.includes("text/html")) return (await item.getType("text/html")).text();
+  }
+  return "";
+})).includes("example.invalid/equation.png"));
+
+/* ================= 文档管理与科研写作 ================= */
+await page.locator(".sidebar-tab").nth(1).click();
+await page.locator(".template-card",{hasText:"论文解读"}).click();
+await page.locator('.doc-tab[aria-current]',{hasText:"论文解读"}).waitFor();
+await page.locator(".sidebar-tab").first().click();
+check("创建论文解读模板", (await page.locator(".cm-content").innerText()).includes("消融与局限"));
+await page.locator(".folder-tools .topic-move").click();
+await page.locator(".folder-form input").fill("实验记录");
+await page.locator(".folder-apply").click();
+check("按文件夹筛选",await page.locator(".doc-item").count()===1);
+await page.locator(".folder-tools select").selectOption("");
+await page.locator(".cm-content").click();
+await page.keyboard.press("Control+End");
+const research=async(kind,value)=>{
+  await page.locator(".research-open").click();
+  await page.locator(".research-kinds button").nth(kind).click();
+  await page.locator(".research-form textarea").fill(value);
+  await page.locator(".research-insert").click();
+  await page.waitForTimeout(350);
+};
+await research(1,"消融结果");
+check("续编图号", (await page.locator(".cm-content").innerText()).includes("图 2"));
+await research(2,"结果对比");
+check("续编表号", (await page.locator(".cm-content").innerText()).includes("表 2"));
+await research(0,"\\frac{a}{b}");
+await page.locator(".preview-paper .katex").first().waitFor();
+check("科研公式插入",await page.locator(".preview-paper .katex").count()>0);
+await research(3,"示例文献 2026");
+await research(3,"示例文献 2026");
+const readArticle = async () => {
+  await page.locator(".cm-content").click();
+  await page.keyboard.press("Control+a");
+  await page.keyboard.press("Control+c");
+  await page.waitForTimeout(150);
+  return page.evaluate(()=>navigator.clipboard.readText());
+};
+const beforeSwitch=await readArticle();
+console.log("引用检查",JSON.stringify(beforeSwitch.slice(-170)),await page.locator(".preview-paper .footnotes").count());
+check("重复引用只生成一条脚注",await page.locator(".preview-paper .footnote-item").count()===1 &&
+  await page.locator(".preview-paper .footnote-ref").count()===2);
+await page.locator(".doc-tab .tab-select").first().click();
+await page.locator(".doc-tab .tab-select").last().click();
+await page.waitForTimeout(450);
+check("切换保留文稿",beforeSwitch.includes("示例文献 2026") && (await readArticle())===beforeSwitch);
+await page.keyboard.press("Control+End");
+await page.screenshot({path:path.join(ROOT,"test-output","workbench.png")});
+const beforeClose=await page.locator(".doc-item").count();
+await page.locator(".doc-tab[aria-current] .tab-close").click();
+check("关闭标签不删除文章",await page.locator(".doc-item").count()===beforeClose);
+await page.locator(".folder-tools select").selectOption("f:实验记录");
+await page.locator(".doc-item").first().click();
+check("文档库重新打开已关闭标签",await page.locator(".doc-tab[aria-current]").innerText().then(s=>s.includes("论文解读")));
+await page.locator(".folder-tools select").selectOption("");
+
 /* ================= 中英双语切换 ================= */
 await menuClick(page, "设置", "打开设置");
 await page.waitForSelector(".settings-modal");
@@ -409,9 +547,60 @@ check("切回中文：品牌显示 浩Nice", (await page.locator(".brand-name").
 check("切回中文：菜单恢复中文", (await page.locator(".menu-trigger").allInnerTexts()).join("|").includes("文件|格式|主题"));
 await page.screenshot({path: path.join(ROOT, "test-output", "desktop-zh.png")});
 
+await menuClick(page,"设置","打开设置");
+await page.locator(".settings-nav-item",{hasText:"插件与更新"}).click();
+const center=page.locator(".extension-center");
+if(MN_EXE){
+  await center.locator(".update-auto").waitFor();
+  check("自动检查默认关闭",!(await center.locator(".update-auto").isChecked()));
+  await center.locator(".update-auto").check();
+  await page.waitForTimeout(250);
+  check("桌面服务持久化更新选项",JSON.parse(fs.readFileSync(path.join(USER_DATA,"updates","preferences.json"),"utf8")).auto===true);
+  await center.locator(".update-auto").uncheck();
+  await page.waitForTimeout(200);
+  await app.evaluate(()=>{
+    globalThis.testFetch=globalThis.fetch;
+    globalThis.fetch=async()=>Response.json({tag_name:"v1.7.0",assets:[]});
+  });
+  await center.getByText("检查更新",{exact:true}).click();
+  await center.getByText("没有更新的正式版").waitFor({timeout:5000});
+  check("更新检查拒绝降级",true);
+  await app.evaluate(()=>{globalThis.fetch=globalThis.testFetch;delete globalThis.testFetch;});
+}
+const pluginFile=center.locator('input[type=file]');
+await pluginFile.setInputFiles({name:"unknown.json",mimeType:"application/json",buffer:Buffer.from('{"api":1,"script":"test"}')});
+await center.getByText("无效的写作插件",{exact:false}).waitFor();
+check("拒绝无效插件", await center.locator(".plugin-install").count()===0);
+await center.getByText("下载示例").click();
+const examplePath=path.join(AUTO_DIR,"lab.notes.json");
+await waitFor(()=>fs.existsSync(examplePath));
+await pluginFile.setInputFiles(examplePath);
+await center.locator(".plugin-install").click();
+const pluginSwitch=center.getByRole("switch",{name:"实验笔记"});
+check("安装示例插件",await pluginSwitch.getAttribute("aria-checked")==="true");
+await pluginSwitch.click();
+check("禁用插件",await pluginSwitch.getAttribute("aria-checked")==="false");
+await pluginSwitch.click();
+await page.screenshot({path:path.join(ROOT,"test-output","extension-center.png")});
+await page.locator(".settings-modal .modal-close").click();
+await page.locator(".cm-content").click();
+await page.keyboard.press("Control+End");
+await page.keyboard.press("Control+Shift+p");
+await page.locator(".command-list input").waitFor({timeout:5000});
+await page.locator(".command-list input").fill("实验记录");
+await page.keyboard.press("Enter");
+await page.waitForTimeout(500);
+check("插件命令写入文章", (await readArticle()).includes("**目的**"));
+await menuClick(page,"设置","打开设置");
+await page.locator(".settings-nav-item",{hasText:"插件与更新"}).click();
+await center.getByText("卸载",{exact:true}).click();
+await center.getByText("确认卸载",{exact:true}).click();
+check("卸载插件保留内置工具",await center.locator(".plugin-row").count()===1);
+await page.locator(".settings-modal .modal-close").click();
 fs.writeFileSync(path.join(ROOT, "test-output", "desktop-test-results.json"), JSON.stringify({label: LABEL, results, errors}, null, 2));
 console.log("\n===== 汇总 =====");
 console.log(`通过 ${results.filter((r) => r.ok).length}/${results.length}`);
 if (errors.length) console.log("错误：\n" + [...new Set(errors)].join("\n"));
 else console.log("桌面进程与渲染进程均无错误");
+if(errors.length || results.some(r=>!r.ok)) process.exitCode=1;
 await app.close();

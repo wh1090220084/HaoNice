@@ -1,5 +1,7 @@
 import React, {useEffect, useRef, useState} from "react";
 import {Check, Code2, Palette, RotateCcw, SlidersHorizontal, Sparkles} from "lucide-react";
+import {DesignStudio} from "./DesignStudio";
+import {block, designCss, readDesign} from "../lib/design";
 import {Modal} from "./Modal";
 import type {Doc, Settings} from "../lib/types";
 import {CODE_THEMES, type Theme} from "../lib/themes";
@@ -31,17 +33,20 @@ export const StyleModal: React.FC<StyleModalProps> = ({
   onNotify,
   onClose,
 }) => {
-  const [css, setCss] = useState(doc.customCss || "");
+  const en = settings.language === "en";
+  const [design, setDesign] = useState(() => readDesign(doc.customCss || ""));
+  const [css, setCss] = useState(() => design ? (doc.customCss || "").replace(block,"").trimEnd() : doc.customCss || "");
+  const combined = design ? [css.trimEnd(),designCss(design)].filter(Boolean).join("\n\n") : css;
   const cssRef = useRef(css);
-  cssRef.current = css;
+  cssRef.current = combined;
 
   // 输入停顿后实时应用
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      if ((doc.customCss || "") !== css) onChangeCustomCss(css);
+      if ((doc.customCss || "") !== combined) onChangeCustomCss(combined);
     }, 280);
     return () => window.clearTimeout(timer);
-  }, [css, doc.customCss, onChangeCustomCss]);
+  }, [combined, doc.customCss, onChangeCustomCss]);
 
   const handleClose = () => {
     if ((doc.customCss || "") !== cssRef.current) onChangeCustomCss(cssRef.current);
@@ -50,7 +55,7 @@ export const StyleModal: React.FC<StyleModalProps> = ({
 
   const handleResetCss = () => {
     setCss("");
-    onChangeCustomCss("");
+    onChangeCustomCss(design ? designCss(design) : "");
     onNotify("已重置当前文章的自定义 CSS", "info");
   };
 
@@ -96,6 +101,7 @@ export const StyleModal: React.FC<StyleModalProps> = ({
         </div>
       }
     >
+      <DesignStudio current={design} settings={settings} update={onUpdateSettings} apply={setDesign}/>
       <div className="style-current-theme">
         <img src={theme.cover} alt="" className="style-theme-thumb" />
         <div className="style-theme-info">
@@ -187,6 +193,15 @@ export const StyleModal: React.FC<StyleModalProps> = ({
           </div>
         </div>
 
+        <div className="style-subsection-title">{en ? "WeChat copy" : "公众号复制"}</div>
+        <div style={{display:"grid",gap:10}}>
+          <label><input type="checkbox" checked={!!settings.reviewCopy || !!settings.mathImages}
+            disabled={settings.mathImages} onChange={e => onUpdateSettings({reviewCopy:e.target.checked})}/>
+            {en ? " Review images and tables before copying" : " 复制前检查图片与表格，模拟手机预览"}</label>
+          <label><input type="checkbox" checked={!!settings.mathImages}
+            onChange={e => onUpdateSettings({mathImages:e.target.checked})}/>
+            {en ? " 3× PNG equations with review (text fallback)" : " 公式转 3 倍高清 PNG 并检查，转换失败时回退为文本"}</label>
+        </div>
         <div className="style-subsection-title">代码高亮配色</div>
         <div className="code-theme-grid">
           {CODE_THEMES.map((ct) => {

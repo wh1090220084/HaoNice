@@ -2,10 +2,13 @@ import React, {useCallback, useEffect, useMemo, useRef, useState} from "react";
 import type {EditorView} from "@codemirror/view";
 import {Loader2, Minimize2, PenLine, Eye} from "lucide-react";
 import {TopBar} from "./components/TopBar";
+import {DocumentTabs} from "./components/DocumentTabs";
 import {Sidebar} from "./components/Sidebar";
 import {EditorPane, insertImageFile} from "./components/EditorPane";
 import {PreviewPane} from "./components/PreviewPane";
 import {ThemeModal} from "./components/ThemeModal";
+import {CopyReview} from "./components/CopyReview";
+import type {InlineExportResult} from "./lib/exporter";
 import {StyleModal} from "./components/StyleModal";
 import {SettingsModal} from "./components/SettingsModal";
 import {HistoryModal} from "./components/HistoryModal";
@@ -76,7 +79,7 @@ interface BeforeInstallPromptEvent extends Event {
 }
 
 const docSignature = (doc: Doc): string =>
-  JSON.stringify([doc.title, doc.titleManual, doc.content, doc.themeId, doc.customCss || "", !!doc.favorite]);
+  JSON.stringify([doc.title, doc.titleManual, doc.content, doc.themeId, doc.customCss || "", doc.folder || "", !!doc.favorite]);
 
 const normalizeDoc = (raw: unknown): Doc | null => {
   if (!raw || typeof raw !== "object") return null;
@@ -90,6 +93,7 @@ const normalizeDoc = (raw: unknown): Doc | null => {
     content: r.content,
     themeId: typeof r.themeId === "string" ? r.themeId : DEFAULT_THEME_ID,
     customCss: typeof r.customCss === "string" ? r.customCss : "",
+    folder: typeof r.folder === "string" ? r.folder.trim().slice(0,48) : "",
     favorite: !!r.favorite,
     createdAt: typeof r.createdAt === "number" ? r.createdAt : now,
     updatedAt: typeof r.updatedAt === "number" ? r.updatedAt : now,
@@ -98,6 +102,8 @@ const normalizeDoc = (raw: unknown): Doc | null => {
 
 export default function App() {
   const [docs, setDocs] = useState<Doc[]>([]);
+  const loadedLibrary = useRef(false);
+  const [openIds, setOpenIds] = useState<string[]>([]);
   const [activeId, setActiveId] = useState("");
   const [snapshots, setSnapshots] = useState<Snapshot[]>([]);
   const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
@@ -109,6 +115,7 @@ export default function App() {
   const isNarrow = useMediaQuery("(max-width: 960px)");
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [findOpen, setFindOpen] = useState(false);
+  const [review, setReview] = useState<InlineExportResult | null>(null);
   const [copying, setCopying] = useState(false);
   const [exportingPng, setExportingPng] = useState(false);
   const [editorRatio, setEditorRatio] = useState(0.5);
@@ -156,11 +163,12 @@ export default function App() {
     let cancelled = false;
     (async () => {
       try {
-        const [storedSettings, storedDocs, storedActive, allSnaps] = await Promise.all([
+        const [storedSettings, storedDocs, storedActive, allSnaps, storedTabs] = await Promise.all([
           getKV<Partial<Settings>>("settings", {}),
           loadDocs(),
           getKV<string>("activeDocId", ""),
           loadAllSnapshots(),
+          getKV<string[]>("openDocIds", []),
         ]);
         if (cancelled) return;
         const mergedSettings: Settings = {
@@ -184,9 +192,12 @@ export default function App() {
         const active = list.find((d) => d.id === storedActive) || list[0];
         activeIdRef.current = active.id;
         setActiveId(active.id);
+        setOpenIds(Array.from(new Set([...(Array.isArray(storedTabs)?storedTabs:[]),active.id]))
+          .filter(id=>list.some(d=>d.id===id)));
         if (storedActive !== active.id) void setKV("activeDocId", active.id).catch(() => {});
         snapshotsRef.current = allSnaps;
         setSnapshots(allSnaps);
+        loadedLibrary.current = true;
         setSaveStatus("saved");
       } catch (err) {
         console.error("[浩Nice] 初始化本地数据失败", err);
@@ -204,6 +215,18 @@ export default function App() {
       cancelled = true;
     };
   }, []);
+
+  useEffect(()=>{
+    const api=window.markniceDesktop;
+    if(loading || !loadedLibrary.current || !api?.service) return;
+    const stop=api.subscribeUpdates(state=>{
+      if(state.status==="available") notify(settingsRef.current.language==="en"
+        ? "HaoNice "+state.latest+" available in Settings → Extensions & updates"
+        : "发现新版本 "+state.latest+"，可在设置 → 插件与更新中下载","info");
+    });
+    void api.service("loaded").catch(()=>{});
+    return stop;
+  },[loading,notify]);
 
   /* ---------------- 设置持久化 ---------------- */
   useEffect(() => {
@@ -428,6 +451,27 @@ export default function App() {
     [saveDocImmediate, updateSettings]
   );
 
+  useEffect(() => {
+    if (loading || !activeId) return;
+    setOpenIds(prev => {
+      const existing = new Set(docs.map(doc => doc.id));
+      const valid = prev.filter(id => existing.has(id));
+      if (!valid.includes(activeId)) valid.push(activeId);
+      return valid.length === prev.length && valid.every((id,i)=>id===prev[i]) ? prev : valid;
+    });
+  }, [loading, activeId, docs]);
+
+  useEffect(() => {
+    if (!loading && openIds.length) void setKV("openDocIds", openIds).catch(() => {});
+  }, [openIds, loading]);
+
+  const closeTab = (id:string) => {
+    if (openIds.length < 2) return;
+    const index = openIds.indexOf(id);
+    if (id === activeId) selectDoc(openIds[index+1] || openIds[index-1]);
+    setOpenIds(ids => ids.filter(other => other !== id));
+  };
+
   const newDoc = useCallback(() => {
     const themeId = getTheme(docsRef.current.find((d) => d.id === activeIdRef.current)?.themeId).id;
     const doc = createBlankDoc(themeId);
@@ -617,11 +661,12 @@ export default function App() {
       fontSize: st.fontSize,
       lineHeight: st.lineHeight,
       wechatSafe,
+      mathImages: st.mathImages,
       pikachuBgUrl: st.pikachuBgUrl || "",
     });
   }, []);
 
-  const handleCopyWechat = useCallback(async () => {
+  const handleCopyWechat = useCallback(async (approved?: InlineExportResult) => {
     const doc = docsRef.current.find((d) => d.id === activeIdRef.current);
     if (!doc) return;
     if (!doc.content.trim()) {
@@ -631,7 +676,11 @@ export default function App() {
     if (copying) return;
     setCopying(true);
     try {
-      const inline = await buildInlineFor(doc, true);
+      const inline = approved || await buildInlineFor(doc, true);
+      if (!approved && (settingsRef.current.reviewCopy || settingsRef.current.mathImages)) {
+        setReview(inline);
+        return;
+      }
       const res = await copyRichHtml(inline.html, inline.plainText);
       if (res.ok) {
         if (inline.hasLocalImages) {
@@ -814,6 +863,8 @@ export default function App() {
       const nextSettings: Settings = {
         ...settingsRef.current,
         ...(data.settings && typeof data.settings === "object" ? data.settings : {}),
+        articleTopics:Array.from(new Set([...(Array.isArray(settingsRef.current.articleTopics)?settingsRef.current.articleTopics:[]),
+          ...(Array.isArray(data.settings?.articleTopics)?data.settings.articleTopics:[])])),
         favoriteThemes: Array.isArray(data.settings?.favoriteThemes)
           ? data.settings!.favoriteThemes
           : settingsRef.current.favoriteThemes,
@@ -1173,6 +1224,8 @@ export default function App() {
       className={`app ${focusMode ? "focus-mode" : ""} ${sidebarVisible ? "sidebar-open" : "sidebar-closed"}`}
       data-appearance={settings.appearance}
     >
+      {review && <CopyReview data={review} en={settings.language === "en"} close={() => setReview(null)}
+        submit={result => {setReview(null); void handleCopyWechat(result);}} />}
       <TopBar
         activeDoc={activeDoc}
         settings={settings}
@@ -1187,11 +1240,29 @@ export default function App() {
       <div className="app-body">
         {sidebarVisible && (
           <>
-            <Sidebar docs={docs} activeId={activeDoc.id} actions={actions} />
+            <Sidebar en={settings.language==="en"} names={settings.articleTopics||[]}
+              organize={(articleTopics,ids,target)=>{
+                updateSettings({articleTopics});
+                void setKV("settings",settingsRef.current).catch(()=>notify("主题保存失败","error"));
+                const selected=new Set(ids);
+                if(!selected.size)return;
+                const next=docsRef.current.map(doc=>{
+                  if(!selected.has(doc.id))return doc;
+                  const moved={...doc,folder:target};
+                  void saveDocImmediate(moved);
+                  return moved;
+                });
+                applyDocs(next);
+                if(selected.has(activeId))setSaveStatus("saved");
+              }} docs={docs} activeId={activeDoc.id} actions={actions} />
             {isNarrow && <div className="sidebar-scrim" onClick={() => setMobileSidebarOpen(false)} />}
           </>
         )}
 
+        <div
+          className="document-area">
+          {!focusMode && <DocumentTabs docs={docs} ids={openIds} active={activeId} select={selectDoc}
+            close={closeTab} en={settings.language==="en"}/>}
         <div
           ref={workspaceRef}
           className={`workspace view-${settings.viewMode} mobile-pane-${mobilePane}`}
@@ -1259,6 +1330,7 @@ export default function App() {
               <Minimize2 size={14} /> 退出专注（Esc）
             </button>
           )}
+        </div>
         </div>
 
       </div>

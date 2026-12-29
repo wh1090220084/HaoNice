@@ -1,3 +1,4 @@
+import paperMd from "../content/tpl-paper.md?raw";
 import welcomeMd from "../content/welcome.md?raw";
 import syntaxMd from "../content/syntax.md?raw";
 import techMd from "../content/tpl-tech.md?raw";
@@ -18,6 +19,10 @@ export interface TemplateItem {
 }
 
 export const TEMPLATES: TemplateItem[] = [
+  {
+    id: "paper", name: "论文解读", tag: "科研", accent: "#0d9488",
+    description: "研究动机、方法、实验与局限", content: paperMd,
+  },
   {
     id: "tech",
     name: "技术博客",
