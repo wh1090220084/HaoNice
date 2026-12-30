@@ -29,6 +29,7 @@ export interface Snapshot {
 }
 
 export interface Settings {
+  backgrounds?: Record<string, import("./background").Background>;
   articleTopics?: string[];
   plugins?: import("./plugins").WritingPlugin[];
   disabledPlugins?: string[];
@@ -51,6 +52,9 @@ export interface Settings {
   favoriteThemes: string[];
   pikachuBgUrl?: string;
   whaleBgUrl?: string;
+  seiyaBgUrl?: string;
+  judyBgUrl?: string;
+  shiryuBgUrl?: string;
   reviewCopy?: boolean;
   mathImages?: boolean;
 }

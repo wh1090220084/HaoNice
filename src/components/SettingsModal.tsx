@@ -265,9 +265,36 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   </div>
                   <div className="settings-row settings-row-stack">
                     <div>
+                      <div className="settings-row-title">{settings.language==="en"?"Dragon Shiryu background URL (optional)":"紫龙背景图地址（可选）"}</div>
+                      <div className="settings-row-desc">{settings.language==="en"?"For WeChat rich text, enter an HTTPS image URL or leave blank for a jade pattern. File → Copy image with background preserves the portrait.":"复制到公众号时可使用微信素材的 HTTPS 图片地址，留空则显示浅玉色点阵。要保留原图，请选「文件 → 复制带背景长图」。"}</div>
+                    </div>
+                    <input className="text-input settings-url-input shiryu-url" type="url"
+                      value={settings.shiryuBgUrl || ""} placeholder="https://mmbiz.qpic.cn/…"
+                      onChange={e=>onUpdateSettings({shiryuBgUrl:e.target.value})}/>
+                  </div>
+                  <div className="settings-row settings-row-stack">
+                    <div>
+                      <div className="settings-row-title">{settings.language==="en"?"Judy Hopps background URL (optional)":"朱迪警官背景图地址（可选）"}</div>
+                      <div className="settings-row-desc">{settings.language==="en"?"For WeChat rich text, enter an HTTPS image URL or leave blank for a star pattern. File → Copy image with background preserves the portrait.":"复制到公众号时可使用微信素材的 HTTPS 图片地址，留空则显示星点背景。要保留原图，请选「文件 → 复制带背景长图」。"}</div>
+                    </div>
+                    <input className="text-input settings-url-input judy-url" type="url"
+                      value={settings.judyBgUrl || ""} placeholder="https://mmbiz.qpic.cn/…"
+                      onChange={e=>onUpdateSettings({judyBgUrl:e.target.value})}/>
+                  </div>
+                  <div className="settings-row settings-row-stack">
+                    <div>
+                      <div className="settings-row-title">{settings.language==="en"?"Seiya background URL (optional)":"星矢背景图地址（可选）"}</div>
+                      <div className="settings-row-desc">{settings.language==="en"?"For WeChat rich text, enter an HTTPS image URL or leave blank for a star pattern. File → Copy image with background preserves the portrait.":"复制到公众号时可使用微信素材的 HTTPS 图片地址，留空则显示星点背景。要保留原图，请选「文件 → 复制带背景长图」。"}</div>
+                    </div>
+                    <input className="text-input settings-url-input seiya-url" type="url"
+                      value={settings.seiyaBgUrl || ""} placeholder="https://mmbiz.qpic.cn/…"
+                      onChange={e=>onUpdateSettings({seiyaBgUrl:e.target.value})}/>
+                  </div>
+                  <div className="settings-row settings-row-stack">
+                    <div>
                       <div className="settings-row-title">皮卡丘背景图公网地址（可选）</div>
                       <div className="settings-row-desc">
-                        复制到公众号时使用；留空则自动改用公众号兼容的浅黄渐变图案。可填入上传到图床的 pikachu-bg.svg 地址。
+                        复制到公众号时可填写微信素材的 HTTPS 图片地址，留空则显示浅黄渐变。要保留皮卡丘人物，请选「文件 → 复制带背景长图」。
                       </div>
                     </div>
                     <input
@@ -275,7 +302,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                       type="url"
                       value={settings.pikachuBgUrl || ""}
                       onChange={(e) => onUpdateSettings({pikachuBgUrl: e.target.value})}
-                      placeholder="https://example.com/pikachu-bg.svg"
+                      placeholder="https://mmbiz.qpic.cn/…"
                       aria-label="皮卡丘背景图公网地址"
                       spellCheck={false}
                     />
@@ -414,7 +441,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 <BrandMark size={52} />
                 <div>
                   <div className="about-name">浩Nice 本地版</div>
-                  <div className="about-version">Version 2.0.1 · 离线可用的公众号排版工作台</div>
+                  <div className="about-version">Version 2.1.0 · 离线可用的公众号排版工作台</div>
                 </div>
               </div>
               <p className="about-desc">

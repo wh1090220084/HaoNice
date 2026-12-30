@@ -1,3 +1,4 @@
+import {backgroundStyle, type Background} from "./background";
 import {escapeHtml} from "./markdown";
 import {downloadBlob, downloadText, safeFileName} from "./utils";
 
@@ -674,6 +675,7 @@ const normalizeMathForExport = (root: Element, doc: Document): void => {
 };
 
 export interface InlineExportInput {
+  background?: Background;
   html: string;
   themeId: string;
   codeTheme: string;
@@ -686,6 +688,9 @@ export interface InlineExportInput {
   /** 皮卡丘背景图的公网地址（可选，公众号复制时使用） */
   pikachuBgUrl?: string;
   whaleBgUrl?: string;
+  seiyaBgUrl?: string;
+  judyBgUrl?: string;
+  shiryuBgUrl?: string;
 }
 
 export interface InlineExportResult {
@@ -775,26 +780,37 @@ export const buildInlineExport = async (input: InlineExportInput): Promise<Inlin
       if (input.mathImages) await renderEquations(root);
       normalizeMathForExport(root, doc);
     }
-    // 皮卡丘背景：公众号会过滤 data URI 背景图，复制时改用 CSS 渐变图案或用户提供的公网图片
-    if (input.wechatSafe && input.themeId === "pikachu") {
-      const remote = (input.pikachuBgUrl || "").trim();
-      if (/^https?:\/\//i.test(remote)) {
-        root.style.backgroundImage = `url("${remote.replace(/"/g, "%22")}")`;
-        root.style.backgroundSize = "300px 300px";
+    const background = backgroundStyle(input.themeId,input.background);
+    const hidden = background.backgroundImage === "none";
+    if (!input.wechatSafe || hidden) Object.assign(root.style,background);
+    // 微信会过滤内嵌图片。优先使用用户指定的素材，否则保留主题配色。
+    const backgrounds = new Map([
+      ["pikachu", {url: input.pikachuBgUrl, tint: "#fffdf5bd", width: "min(92%, 480px)",
+        pattern: WECHAT_PIKACHU_BG, size: "48px 48px, 28px 28px"}],
+      ["saint-seiya", {url: input.seiyaBgUrl, tint: "#060e2bc4", width: "100%",
+        pattern: WECHAT_SAINT_BG, size: "44px 44px, 64px 64px, 32px 32px"}],
+      ["dragon-shiryu", {url: input.shiryuBgUrl, tint: "#f4fcf8d6", width: "100%",
+        pattern: "radial-gradient(circle, #c4e6da 1px, transparent 1.5px)", size: "26px 26px"}],
+      ["judy-hopps", {url: input.judyBgUrl, tint: "#f2f8ffca", width: "min(92%, 350px)",
+        pattern: "radial-gradient(circle, #d5e6f8 1px, transparent 1.5px)", size: "24px 24px"}],
+    ]);
+    const bg = backgrounds.get(input.themeId);
+    if (input.wechatSafe && !hidden && bg && !input.customCss?.includes("/* HN studio ")) {
+      const remote = typeof bg.url === "string" ? bg.url.trim() : "";
+      if (/^https:\/\/[^\s"'\\<>]+$/i.test(remote) && URL.canParse(remote)) {
+        root.style.backgroundImage = 'linear-gradient(' + bg.tint + ', ' + bg.tint + '), url("' + new URL(remote).href + '")';
+        root.style.backgroundSize = "100% 100%, " + bg.width + " auto";
+        root.style.backgroundRepeat = "no-repeat, repeat-y";
       } else {
-        root.style.backgroundImage = WECHAT_PIKACHU_BG;
-        root.style.backgroundSize = "48px 48px, 28px 28px";
+        if (input.themeId === "judy-hopps") root.style.backgroundColor = "#f5faff";
+        root.style.backgroundImage = bg.pattern;
+        root.style.backgroundSize = bg.size;
+        root.style.backgroundRepeat = "repeat";
       }
-      root.style.backgroundRepeat = "repeat";
-    } else if (input.wechatSafe && input.themeId === "saint-seiya") {
-      root.style.backgroundImage = WECHAT_SAINT_BG;
-      root.style.backgroundSize = "44px 44px, 64px 64px, 32px 32px";
-      root.style.backgroundRepeat = "repeat";
     }
     // 在样式内联后替换内嵌水印。自定义背景和独立导出保持原样。
-    const whale = input.wechatSafe && input.themeId === "whale-girl" &&
-      !input.customCss?.includes("/* HN studio ") &&
-      doc.defaultView!.getComputedStyle(root).backgroundImage.includes("data:image/webp");
+    const whale = input.wechatSafe && !hidden && input.themeId === "whale-girl" &&
+      !input.customCss?.includes("/* HN studio ");
     // 微信过滤内嵌背景，保留设计器设置的纯色底。
     if (input.wechatSafe && input.customCss?.includes("/* HN studio ") &&
         /url\(["']?data:image/i.test(doc.defaultView!.getComputedStyle(root).backgroundImage)) {

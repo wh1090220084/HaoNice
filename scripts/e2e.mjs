@@ -87,7 +87,7 @@ const openTheme = async () => {
 /* ---------- 主题库 ---------- */
 await openTheme();
 await wait(300);
-check("主题库 33 套（每页 12 套）", (await page.locator(".theme-card").count()) === 12 && (await page.locator(".page-num").count()) === 3, `第一页卡片数=${await page.locator(".theme-card").count()}`);
+check("主题库 35 套（每页 12 套）", (await page.locator(".theme-card").count()) === 12 && (await page.locator(".page-num").count()) === 3, `第一页卡片数=${await page.locator(".theme-card").count()}`);
 await shot("03-theme-modal.png");
 await page.locator(".page-num", {hasText: /^3$/}).click();
 await wait(250);
@@ -98,7 +98,7 @@ const bgObs = await page.locator(".preview-paper .nice-content").evaluate((el) =
 check("Obsidian 背景为深色", bgObs === "rgb(22, 23, 29)", bgObs);
 await shot("04-obsidian.png");
 
-// 遍历所有主题，确认 30 套均可应用
+// 遍历所有主题，确认 35 套均可应用
 const appliedThemes = [];
 const openThemePage = async (pageNo) => {
   if ((await page.locator(".theme-modal").count()) === 0) {
@@ -122,7 +122,7 @@ for (let pageNo = 1; pageNo <= 3; pageNo++) {
     appliedThemes.push(`${name}:${themeId}`);
   }
 }
-check("33 套主题全部可应用（含鲸娘、星矢、皮卡丘）", appliedThemes.length === 33 && appliedThemes[0] === "鲸娘:whale-girl" && appliedThemes[1] === "星矢:saint-seiya" && appliedThemes[2] === "皮卡丘:pikachu", `count=${appliedThemes.length}`);
+check("35 套主题全部可应用", appliedThemes.length === 35 && appliedThemes.slice(0,5).join() === "紫龙:dragon-shiryu,朱迪警官:judy-hopps,鲸娘:whale-girl,星矢:saint-seiya,皮卡丘:pikachu", appliedThemes.length);
 fs.writeFileSync(path.join(OUT, "themes-applied.json"), JSON.stringify(appliedThemes, null, 2));
 
 // 切回橙心，方便后续截图与复制验证

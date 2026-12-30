@@ -1,3 +1,4 @@
+import {backgroundStyle} from "../lib/background";
 import React, {useEffect, useRef} from "react";
 import type {CSSProperties} from "react";
 import type {EditorView} from "@codemirror/view";
@@ -105,6 +106,7 @@ export const PreviewPane: React.FC<PreviewPaneProps> = ({
 
   const isEmpty = doc.content.trim().length === 0;
   const contentStyle = {
+    ...backgroundStyle(doc.themeId,settings.backgrounds?.[doc.themeId]),
     "--nice-font-size": `${settings.fontSize}px`,
     "--nice-line-height": settings.lineHeight,
   } as CSSProperties;

@@ -1,9 +1,11 @@
+import {backgroundStyle, type Background} from "../lib/background";
 import React, {useEffect, useMemo, useState} from "react";
 import {ChevronLeft, ChevronRight, Eye, Heart, Search, Sparkles, X} from "lucide-react";
 import {Modal} from "./Modal";
 import {THEMES, type Theme, type ThemeMood} from "../lib/themes";
 
 interface ThemeModalProps {
+  backgrounds?: Record<string,Background>;
   currentThemeId: string;
   favoriteThemes: string[];
   onApply: (themeId: string) => void;
@@ -23,6 +25,7 @@ const MOOD_LABEL: Record<ThemeMood, string> = {
 const PAGE_SIZE = 12;
 
 export const ThemeModal: React.FC<ThemeModalProps> = ({
+  backgrounds,
   currentThemeId,
   favoriteThemes,
   onApply,
@@ -161,7 +164,7 @@ export const ThemeModal: React.FC<ThemeModalProps> = ({
                 aria-label={`使用主题 ${theme.name}`}
               >
                 <div className="theme-card-preview">
-                  <div className="nice-content theme-sample" data-theme={theme.id} aria-hidden="true">
+                  <div className="nice-content theme-sample" data-theme={theme.id} style={backgroundStyle(theme.id,backgrounds?.[theme.id])} aria-hidden="true">
                     <h2>{theme.name}</h2>
                     <p>浩Nice · <strong>Markdown</strong> / 01</p>
                     <blockquote>Less noise, more focus.</blockquote>

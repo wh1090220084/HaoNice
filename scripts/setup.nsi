@@ -1,18 +1,20 @@
 Unicode true
 RequestExecutionLevel user
-SetCompressor /SOLID lzma
-SetCompressorDictSize 32
+!ifndef TEST_BUILD
+  SetCompressor /SOLID lzma
+  SetCompressorDictSize 32
+!endif
 !include "MUI2.nsh"
 !include "x64.nsh"
 !define PRODUCT "浩Nice"
 !define SOURCE "..\release\HaoNice-${VERSION}-win32-x64"
 !ifdef TEST_BUILD
-  OutFile "..\test-output\Setup-test.exe"
+  OutFile "..\test-output\Setup-lock-test.exe"
   !define HOME "$EXEDIR\setup-fixture"
   !define DESK "$EXEDIR\setup-fixture\Desktop"
   !define MENU "$EXEDIR\setup-fixture\Start"
   !define KEY "Software\HaoNiceSetupTest_v200"
-  SetCompressorDictSize 16
+  SetCompress off
 !else
   OutFile "..\release\HaoNice-${VERSION}-win32-x64-Setup.exe"
   !define HOME "$LOCALAPPDATA\Programs\HaoNice"
@@ -39,6 +41,7 @@ VIAddVersionKey "LegalCopyright" "HaoNice"
 !define MUI_FINISHPAGE_RUN "$INSTDIR\HaoNice.exe"
 !define MUI_FINISHPAGE_RUN_TEXT "启动浩Nice"
 !insertmacro MUI_PAGE_FINISH
+!define MUI_UNCONFIRMPAGE_TEXT_TOP "将删除浩Nice程序和快捷方式，保留文章、历史版本和设置。请先保存文章并关闭浩Nice。"
 !insertmacro MUI_UNPAGE_CONFIRM
 !insertmacro MUI_UNPAGE_INSTFILES
 !insertmacro MUI_LANGUAGE "SimpChinese"
@@ -80,22 +83,81 @@ SectionEnd
   !insertmacro MUI_DESCRIPTION_TEXT ${desktop} "在桌面创建浩Nice快捷方式。"
 !insertmacro MUI_FUNCTION_DESCRIPTION_END
 
+
+Function un.Blocked
+  MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "无法删除以下文件：$\r$\n$1$\r$\n请关闭浩Nice和占用文件的程序，检查目录权限后重试。取消会保留卸载入口。" /SD IDCANCEL IDRETRY retry
+  SetErrorLevel 2
+  Abort
+  retry:
+FunctionEnd
+
+Function un.CheckFile
+  again:
+    ; Probe DELETE access without altering the file. Accept missing files on retry.
+    StrCpy $6 0x10000
+    ; An executable mapped into a running process can still allow DELETE access.
+    StrCmp $1 "$INSTDIR\HaoNice.exe" 0 +2
+      StrCpy $6 0x40010000
+    System::Call 'kernel32::CreateFileW(w r1, i r6, i 7, p 0, i 3, i 0, p 0) p.r2 ?e'
+    Pop $3
+    StrCmp $2 -1 failed
+    System::Call 'kernel32::CloseHandle(p r2)'
+    Return
+  failed:
+    StrCmp $3 2 done
+    StrCmp $3 3 done
+    Call un.Blocked
+    Goto again
+  done:
+FunctionEnd
+
+Function un.RemoveFile
+  again:
+    ClearErrors
+    Delete "$1"
+    IfErrors 0 done
+    Call un.Blocked
+    Goto again
+  done:
+FunctionEnd
+
 Section "Uninstall"
   SetShellVarContext current
+  SetOutPath "$TEMP"
   ReadRegStr $0 HKCU "${KEY}" "InstallLocation"
-  StrCmp $0 "$INSTDIR" +2
+  StrCmp $0 "$INSTDIR" +3
+    SetErrorLevel 3
     Abort
+  !ifndef TEST_BUILD
+    StrCmp $INSTDIR "${HOME}" +3
+      SetErrorLevel 3
+      Abort
+  !endif
   !ifdef TEST_BUILD
-    Delete "$INSTDIR\Desktop\浩Nice.lnk"
-    Delete "$INSTDIR\Start\浩Nice.lnk"
+    StrCpy $4 "$INSTDIR\Desktop\浩Nice.lnk"
+    StrCpy $5 "$INSTDIR\Start\浩Nice.lnk"
+  !else
+    StrCpy $4 "${DESK}\浩Nice.lnk"
+    StrCpy $5 "${MENU}\浩Nice.lnk"
+  !endif
+  StrCpy $1 $4
+  Call un.CheckFile
+  StrCpy $1 $5
+  Call un.CheckFile
+  !include "..\test-output\setup-uninstall.nsh"
+  StrCpy $1 $4
+  Call un.RemoveFile
+  StrCpy $1 $5
+  Call un.RemoveFile
+  !ifdef TEST_BUILD
     RMDir "$INSTDIR\Desktop"
     RMDir "$INSTDIR\Start"
-  !else
-    Delete "${DESK}\浩Nice.lnk"
-    Delete "${MENU}\浩Nice.lnk"
   !endif
-  !include "..\test-output\setup-uninstall.nsh"
+  StrCpy $1 "$INSTDIR\Uninstall.exe"
+  Call un.RemoveFile
   DeleteRegKey HKCU "${KEY}"
-  Delete "$INSTDIR\Uninstall.exe"
   RMDir "$INSTDIR"
+  IfFileExists "$INSTDIR\*.*" 0 done
+    MessageBox MB_ICONINFORMATION "程序已移除。安装目录中仍有其他文件，请检查：$\r$\n$INSTDIR" /SD IDOK
+  done:
 SectionEnd

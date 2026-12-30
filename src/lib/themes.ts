@@ -1,3 +1,4 @@
+import pikachuCover from "../styles/pikachu.svg?inline";
 import type {CodeThemeId} from "./types";
 
 export type ThemeMood = "light" | "dark" | "minimal" | "creative";
@@ -15,10 +16,32 @@ export interface Theme {
 }
 
 /**
- * 主题顺序：3 套本地定制主题（鲸娘、星矢、皮卡丘）+ 参考站点主题，每页 12 套，共 33 套。
- * 封面图保存在 public/themes 下，离线可用。
+ * 主题顺序：5 套本地定制主题（紫龙、朱迪警官、鲸娘、星矢、皮卡丘）+ 参考站点主题，每页 12 套，共 35 套。
+ * 封面图随应用打包，离线可用。
  */
 export const THEMES: Theme[] = [
+  {
+    id: "dragon-shiryu",
+    name: "紫龙",
+    author: "浩Nice 定制",
+    description: "圣斗士星矢 · 天龙座紫龙、翡翠圣衣与腾空青龙",
+    cover: "./themes/shiryu.png",
+    mood: "creative",
+    accent: "#087363",
+    isNew: true,
+    defaultCodeTheme: "github-light",
+  },
+  {
+    id: "judy-hopps",
+    name: "朱迪警官",
+    author: "浩Nice 定制",
+    description: "疯狂动物城 · 朱迪警官、金色警徽与浅蓝人物水印",
+    cover: "./themes/judy.png",
+    mood: "creative",
+    accent: "#2365a4",
+    isNew: true,
+    defaultCodeTheme: "github-light",
+  },
   {
     id: "whale-girl",
     name: "鲸娘",
@@ -34,8 +57,8 @@ export const THEMES: Theme[] = [
     id: "saint-seiya",
     name: "星矢",
     author: "浩Nice 定制",
-    description: "圣斗士星矢 · 燃烧吧，小宇宙！天马座星图、流星拳轨迹与鎏金圣衣，热血与史诗感并存",
-    cover: "./themes/saint-seiya.png",
+    description: "星矢 · 天马圣衣、蓝紫星空与鎏金标题",
+    cover: "./themes/seiya.webp",
     mood: "dark",
     accent: "#f2c14e",
     isNew: true,
@@ -45,8 +68,8 @@ export const THEMES: Theme[] = [
     id: "pikachu",
     name: "皮卡丘",
     author: "浩Nice 定制",
-    description: "电力满格！明黄闪电、红脸颊点缀与漫画描边，元气满满",
-    cover: "./themes/pikachu.png",
+    description: "皮卡丘 · 挥手的皮卡丘、闪电尾巴与奶油色漫画排版",
+    cover: pikachuCover,
     mood: "creative",
     accent: "#f5c400",
     isNew: true,

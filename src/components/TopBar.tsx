@@ -176,6 +176,7 @@ export const TopBar: React.FC<TopBarProps> = ({
         id: "style",
         label: "样式",
         items: [
+          {label: "背景设置…", icon: ImageIcon, onClick: actions.openBackground},
           {label: "排版与自定义 CSS…", icon: SlidersHorizontal, hint: `${settings.fontSize}px`, onClick: actions.openStyle},
           {divider: true},
           {

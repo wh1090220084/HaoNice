@@ -1,6 +1,6 @@
 /**
  * HaoNice 浩Nice 桌面版端到端测试
- * 默认测试开发目录（electron .）；设置 MN_EXE=release/HaoNice-2.0.1-win32-x64/HaoNice.exe 可测试打包后的真实 exe。
+ * 默认测试开发目录（electron .）；设置 MN_EXE=release/HaoNice-2.1.0-win32-x64/HaoNice.exe 可测试打包后的真实 exe。
  */
 import {_electron as electron} from "playwright-core";
 import fs from "node:fs";
@@ -165,9 +165,136 @@ await openTheme(page);
 await page.waitForTimeout(350);
 const themeNames = (await page.locator(".theme-card-name").allInnerTexts()).map((t) => t.trim());
 const themePages = await page.locator(".page-num").count();
-check("主题库包含鲸娘、星矢与皮卡丘（33 套 / 3 页）", themeNames[0] === "鲸娘" && themeNames[1] === "星矢" && themeNames[2] === "皮卡丘" && themePages === 3, `first=${themeNames[0]}, second=${themeNames[1]}, third=${themeNames[2]}, pages=${themePages}`);
+check("主题库首屏包含五套角色主题，共 3 页", themeNames.slice(0,5).join() === "紫龙,朱迪警官,鲸娘,星矢,皮卡丘" && themePages === 3, themeNames.join());
 await page.locator(".theme-grid").screenshot({path: path.join(ROOT, "test-output", "theme-gallery.png")});
 check("主题卡片使用实时排版", await page.locator(".theme-card .theme-sample[data-theme] h2").count() === 12);
+await page.locator(".theme-card", {hasText: "紫龙"}).click();
+await page.waitForTimeout(500);
+check("紫龙：离线人物水印和翡翠绿标题", await page.locator(".preview-paper .nice-content").evaluate(el =>
+  el.dataset.theme === "dragon-shiryu" && getComputedStyle(el).backgroundImage.includes("data:image/svg+xml") &&
+  getComputedStyle(el).backgroundSize.startsWith("100% 50%, 100% 50%") &&
+  getComputedStyle(el.querySelector("h1")).backgroundColor === "rgb(6, 73, 63)"));
+await app.evaluate(({clipboard}) => clipboard.clear());
+await page.locator(".copy-btn").click();
+await page.waitForTimeout(850);
+const shiryuHtml = await page.evaluate(async () => {
+  const items = await navigator.clipboard.read();
+  for (const item of items) {
+    if (item.types.includes("text/html")) return await (await item.getType("text/html")).text();
+  }
+  return "";
+});
+
+check("紫龙：公众号复制保留浅玉色点阵和标题配色", shiryuHtml.includes("26px 26px") &&
+  shiryuHtml.includes("rgb(6, 73, 63)") && !shiryuHtml.includes("data:image/"));
+await menuClick(page,"文件","复制带背景长图");
+const shiryuPng = await waitFor(()=>page.evaluate(async()=>{
+  for(const item of await navigator.clipboard.read())if(item.types.includes("image/png")){
+    const blob=await item.getType("image/png");
+    return Array.from(new Uint8Array(await blob.arrayBuffer()));
+  }
+  return null;
+}),20000);
+check("紫龙：剪贴板 PNG 可用",!!shiryuPng && shiryuPng.length>5000);
+if(shiryuPng)fs.writeFileSync(path.join(ROOT,"test-output","shiryu-clipboard.png"),Buffer.from(shiryuPng));
+const bgMenu = () => menuClick(page,"样式","背景设置");
+const bgNode = page.locator(".preview-paper .nice-content");
+const bgApply = () => page.locator(".bg-apply").click();
+await bgMenu();
+await page.locator(".bg-modal").screenshot({path:path.join(ROOT,"test-output","background-settings.png")});
+await page.locator('[data-mode="tile"]').click();
+await page.locator('[data-align="left"]').click();
+await page.locator('.bg-modal input[name="size"]').fill("70");
+await page.locator('.bg-modal input[name="fade"]').fill("35");
+await bgApply();
+check("渐隐平铺使用独立尺寸、位置和重复方式",await bgNode.evaluate(el=>{
+  const cs=getComputedStyle(el);
+  return cs.backgroundRepeat==="repeat-y" && cs.backgroundSize.startsWith("70%") && cs.backgroundPosition==="0% 0%";
+}));
+await bgMenu();
+check("主题背景设置已保留",await page.locator('.bg-modal input[name="fade"]').inputValue()==="35");
+await page.locator('[data-mode="off"]').click();
+await bgApply();
+check("关闭主题背景",await bgNode.evaluate(el=>getComputedStyle(el).backgroundImage==="none"));
+await bgMenu();
+await page.locator('.bg-modal [data-slot="first"]').setInputFiles(path.join(ROOT,"public","themes","judy.png"));
+await page.locator(".bg-upload button").first().waitFor();
+await bgApply();
+check("替换本地主图后切换到单图",await bgNode.evaluate(el=>getComputedStyle(el).backgroundRepeat==="no-repeat" && getComputedStyle(el).backgroundImage.startsWith("url(")));
+await bgMenu();
+await page.locator(".bg-modal .modal-foot .ghost-btn").click();
+await bgApply();
+check("恢复首尾双图",await bgNode.evaluate(el=>getComputedStyle(el).backgroundSize.startsWith("100% 50%, 100% 50%")));
+// Render a long, unclipped proof at phone width, independent of the scroll container.
+await bgNode.evaluate(el=>{
+  const proof=el.cloneNode(false);
+  proof.id="long-proof";
+  Object.assign(proof.style,{position:"fixed",top:"0",left:"0",width:"420px",height:"1750px",transform:"scale(.48)",transformOrigin:"0 0",zIndex:"9999"});
+  proof.innerHTML="<h1>天龙座 · 紫龙</h1><p>青龙从水面腾起，穿过云层。</p><h2 style='margin-top:650px'>五老峰</h2><p>山间的雾散开了，瀑布声越来越近。</p><p style='margin-top:610px'>山谷回响，星光落在肩头。</p>";
+  document.body.append(proof);
+});
+await page.locator("#long-proof").screenshot({path:path.join(ROOT,"test-output","shiryu-long.png")});
+await page.locator("#long-proof").evaluate(el=>el.remove());
+await menuClick(page,"文件","导出 HTML");
+const proofFile = await waitFor(()=>fs.readdirSync(AUTO_DIR).find(f=>f.endsWith(".html")));
+if (proofFile) {
+  const file=path.join(AUTO_DIR,proofFile);
+  const html=fs.readFileSync(file,"utf8");
+  check("独立 HTML 内嵌首尾渐隐图",html.includes("data:image/svg+xml;base64,") && html.includes("100% 50%, 100% 50%"));
+  fs.renameSync(file,path.join(AUTO_DIR,"proof.html.checked"));
+} else check("独立 HTML 内嵌首尾渐隐图",false);
+await menuClick(page,"设置","打开设置");
+await page.locator(".shiryu-url").fill("https://mmbiz.qpic.cn/shiryu/640?wx_fmt=png");
+await page.locator(".settings-modal .modal-close").click();
+await page.locator(".copy-btn").click();
+await page.waitForTimeout(850);
+check("紫龙：可使用微信素材水印",await page.evaluate(async()=>{
+  for(const item of await navigator.clipboard.read())if(item.types.includes("text/html"))
+    return (await (await item.getType("text/html")).text()).includes("mmbiz.qpic.cn/shiryu/640");
+  return false;
+}));
+
+await openTheme(page);
+await page.locator(".theme-card", {hasText: "朱迪警官"}).click();
+await page.waitForTimeout(500);
+check("朱迪警官：离线人物水印和警服蓝标题", await page.locator(".preview-paper .nice-content").evaluate(el =>
+  el.dataset.theme === "judy-hopps" && getComputedStyle(el).backgroundImage.includes("data:image/svg+xml") &&
+  getComputedStyle(el.querySelector("h1")).backgroundColor === "rgb(22, 55, 99)"));
+await app.evaluate(({clipboard}) => clipboard.clear());
+await page.locator(".copy-btn").click();
+await page.waitForTimeout(850);
+const judyHtml = await page.evaluate(async () => {
+  const items = await navigator.clipboard.read();
+  for (const item of items) {
+    if (item.types.includes("text/html")) return await (await item.getType("text/html")).text();
+  }
+  return "";
+});
+
+check("朱迪警官：公众号复制保留浅蓝点阵和标题配色", judyHtml.includes("24px 24px") &&
+  judyHtml.includes("rgb(22, 55, 99)") && !judyHtml.includes("data:image/"));
+await menuClick(page,"文件","复制带背景长图");
+const judyPng = await waitFor(()=>page.evaluate(async()=>{
+  for(const item of await navigator.clipboard.read())if(item.types.includes("image/png")){
+    const blob=await item.getType("image/png");
+    return Array.from(new Uint8Array(await blob.arrayBuffer()));
+  }
+  return null;
+}),20000);
+check("朱迪警官：剪贴板 PNG 可用",!!judyPng && judyPng.length>5000);
+if(judyPng)fs.writeFileSync(path.join(ROOT,"test-output","judy-clipboard.png"),Buffer.from(judyPng));
+await menuClick(page,"设置","打开设置");
+await page.locator(".judy-url").fill("https://mmbiz.qpic.cn/judy/640?wx_fmt=png");
+await page.locator(".settings-modal .modal-close").click();
+await page.locator(".copy-btn").click();
+await page.waitForTimeout(850);
+check("朱迪警官：可使用微信素材水印",await page.evaluate(async()=>{
+  for(const item of await navigator.clipboard.read())if(item.types.includes("text/html"))
+    return (await (await item.getType("text/html")).text()).includes("mmbiz.qpic.cn/judy/640");
+  return false;
+}));
+
+await openTheme(page);
 // 鲸娘主题
 await page.locator(".theme-card", {hasText: "鲸娘"}).click();
 await page.waitForTimeout(600);
@@ -176,7 +303,7 @@ const whalePreview = await page.locator(".preview-paper .nice-content").evaluate
   const cs = getComputedStyle(el);
   return {bg: cs.backgroundColor, image: cs.backgroundImage, size: cs.backgroundSize, h1: getComputedStyle(el.querySelector("h1")).color};
 });
-check("鲸娘：冰白蓝底 + 自适应人物水印 + 深蓝金边标题", whalePreview.bg === "rgb(248, 251, 255)" && whalePreview.image.includes("data:image/webp") && whalePreview.size.includes("84%") && whalePreview.h1 === "rgb(255, 255, 255)", `${whalePreview.bg} / ${whalePreview.size}`);
+check("鲸娘：冰白蓝底 + 自适应人物水印 + 深蓝金边标题", whalePreview.bg === "rgb(248, 251, 255)" && whalePreview.image.includes("data:image/svg+xml") && whalePreview.size.includes("76% 50%") && whalePreview.h1 === "rgb(255, 255, 255)", `${whalePreview.bg} / ${whalePreview.size}`);
 await page.locator(".preview-paper").screenshot({path: path.join(ROOT, "test-output", "whale-preview.png")});
 await app.evaluate(({clipboard}) => clipboard.clear());
 await page.locator(".copy-btn").click();
@@ -220,7 +347,7 @@ const pikachuPreviewPattern = await page.locator(".preview-paper .nice-content")
   const cs = getComputedStyle(el);
   return {image: cs.backgroundImage, size: cs.backgroundSize};
 });
-check("皮卡丘预览保留 SVG 平铺图案", pikachuPreviewPattern.image.includes("data:image/svg+xml") && pikachuPreviewPattern.size === "300px 300px", pikachuPreviewPattern.size);
+check("皮卡丘预览保留全身 SVG 水印", pikachuPreviewPattern.image.includes("data:image/svg+xml") && pikachuPreviewPattern.size.includes("93% 50%"), pikachuPreviewPattern.size);
 await app.evaluate(({clipboard}) => clipboard.clear());
 await page.locator(".copy-btn").click();
 await page.waitForTimeout(800);
@@ -233,6 +360,45 @@ const pikaClipHtml = await page.evaluate(async () => {
 });
 check("皮卡丘主题复制为内联样式（明黄标题 + 暖奶油底色）", pikaClipHtml.includes("rgb(255, 217, 59)") && pikaClipHtml.includes("rgb(255, 253, 245)"), `html=${pikaClipHtml.length}`);
 check("皮卡丘主题复制改用公众号兼容的 CSS 渐变背景", pikaClipHtml.includes("linear-gradient") && pikaClipHtml.includes("radial-gradient") && !pikaClipHtml.includes("data:image/svg+xml") && pikaClipHtml.includes("48px 48px"));
+await menuClick(page,"文件","复制带背景长图");
+const pikachuPng = await waitFor(()=>page.evaluate(async()=>{
+  for(const item of await navigator.clipboard.read())if(item.types.includes("image/png")){
+    const blob=await item.getType("image/png");
+    return Array.from(new Uint8Array(await blob.arrayBuffer()));
+  }
+  return null;
+}),20000);
+check("皮卡丘：剪贴板 PNG 可用",!!pikachuPng && pikachuPng.length>5000);
+check("皮卡丘：长图中的人物保持明黄色", await page.evaluate(async () => {
+  const [item] = await navigator.clipboard.read();
+  const bitmap = await createImageBitmap(await item.getType("image/png"));
+  const canvas = document.createElement("canvas");
+  canvas.width = bitmap.width;
+  canvas.height = Math.floor(bitmap.height * 0.4);
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(bitmap, 0, 0);
+  bitmap.close();
+  const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+  let yellow = 0;
+  for (let i = 0; i < pixels.length; i += 4) {
+    if (pixels[i] > 248 && pixels[i+1] > 230 && pixels[i+1] < 246 &&
+        pixels[i+2] > 170 && pixels[i+2] < 206) yellow++;
+  }
+  return yellow > canvas.width * canvas.height * 0.04;
+}));
+if(pikachuPng)fs.writeFileSync(path.join(ROOT,"test-output","pikachu-clipboard.png"),Buffer.from(pikachuPng));
+await menuClick(page,"设置","打开设置");
+await page.locator('[aria-label="皮卡丘背景图公网地址"]').fill("https://mmbiz.qpic.cn/pikachu/640?wx_fmt=png");
+await page.locator(".settings-modal .modal-close").click();
+await page.locator(".copy-btn").click();
+await page.waitForTimeout(850);
+check("皮卡丘：可使用微信素材水印",await page.evaluate(async()=>{
+  for(const item of await navigator.clipboard.read())if(item.types.includes("text/html"))
+    return (await (await item.getType("text/html")).text()).includes("mmbiz.qpic.cn/pikachu/640");
+  return false;
+}));
+
+
 // 圣斗士星矢主题
 await openTheme(page);
 await page.waitForTimeout(300);
@@ -243,7 +409,7 @@ const seiyaPreview = await page.locator(".preview-paper .nice-content").evaluate
   const cs = getComputedStyle(el);
   return {bg: cs.backgroundColor, image: cs.backgroundImage, size: cs.backgroundSize, h1: getComputedStyle(el.querySelector("h1")).color};
 });
-check("星矢：深蓝银河底 + 星空 SVG 图案 + 金色标题", seiyaPreview.bg === "rgb(11, 18, 48)" && seiyaPreview.image.includes("data:image/svg+xml") && seiyaPreview.size === "300px 300px" && seiyaPreview.h1 === "rgb(26, 20, 48)", `${seiyaPreview.bg} / ${seiyaPreview.size}`);
+check("星矢：深蓝银河底 + 星矢人物背景 + 金色标题", seiyaPreview.bg === "rgb(11, 18, 48)" && seiyaPreview.image.includes("data:image/svg+xml") && seiyaPreview.size.startsWith("100% 50%, 100% 50%") && seiyaPreview.h1 === "rgb(26, 20, 48)", `${seiyaPreview.bg} / ${seiyaPreview.size}`);
 await app.evaluate(({clipboard}) => clipboard.clear());
 await page.locator(".copy-btn").click();
 await page.waitForTimeout(800);
@@ -254,7 +420,28 @@ const seiyaClipHtml = await page.evaluate(async () => {
   }
   return "";
 });
-check("星矢：复制保留金色标题并改用公众号兼容渐变背景", seiyaClipHtml.includes("rgb(255, 215, 106)") && seiyaClipHtml.includes("radial-gradient") && seiyaClipHtml.includes("linear-gradient") && !seiyaClipHtml.includes("data:image/svg+xml") && seiyaClipHtml.includes("44px 44px"), `html=${seiyaClipHtml.length}`);
+check("星矢：复制保留金色标题并改用公众号兼容渐变背景", seiyaClipHtml.includes("rgb(255, 215, 106)") && seiyaClipHtml.includes("radial-gradient") && seiyaClipHtml.includes("linear-gradient") && !seiyaClipHtml.includes("data:image/") && seiyaClipHtml.includes("44px 44px"), `html=${seiyaClipHtml.length}`);
+await menuClick(page,"文件","复制带背景长图");
+const seiyaPng = await waitFor(()=>page.evaluate(async()=>{
+  for(const item of await navigator.clipboard.read())if(item.types.includes("image/png")){
+    const blob=await item.getType("image/png");
+    return Array.from(new Uint8Array(await blob.arrayBuffer()));
+  }
+  return null;
+}),20000);
+check("星矢：剪贴板 PNG 可用",!!seiyaPng && seiyaPng.length>5000);
+if(seiyaPng)fs.writeFileSync(path.join(ROOT,"test-output","seiya-clipboard.png"),Buffer.from(seiyaPng));
+await menuClick(page,"设置","打开设置");
+await page.locator(".seiya-url").fill("https://mmbiz.qpic.cn/seiya/640?wx_fmt=png");
+await page.locator(".settings-modal .modal-close").click();
+await page.locator(".copy-btn").click();
+await page.waitForTimeout(850);
+check("星矢：可使用微信素材水印",await page.evaluate(async()=>{
+  for(const item of await navigator.clipboard.read())if(item.types.includes("text/html"))
+    return (await (await item.getType("text/html")).text()).includes("mmbiz.qpic.cn/seiya/640");
+  return false;
+}));
+
 await openTheme(page);
 await page.locator(".page-num", {hasText: /^3$/}).click();
 await page.waitForTimeout(200);

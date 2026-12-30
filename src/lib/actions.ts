@@ -23,6 +23,7 @@ export interface AppActions {
   runFormat: (cmd: FormatCommand) => void;
   pickImage: () => void;
   openTheme: () => void;
+  openBackground: () => void;
   openStyle: () => void;
   openSettings: () => void;
   openHistory: () => void;

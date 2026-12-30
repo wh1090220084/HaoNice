@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480">
+  <defs>
+    <path id="spark" d="M0-21Q3-3 16 0Q3 3 0 21Q-3 3-16 0Q-3-3 0-21" fill="#ffb300"/>
+  </defs>
+  <use href="#spark" x="45" y="244"/><use href="#spark" x="332" y="64"/>
+  <use href="#spark" transform="translate(395 370) scale(.7)"/>
+  <use href="#spark" transform="translate(134 81) scale(.55)"/>
+  <ellipse cx="220" cy="411" rx="133" ry="15" fill="#de8b12" opacity=".32"/>
+  <g stroke="#432918" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="#ffca15">
+    <path d="M277 355L335 301 308 260 427 155 464 244 366 277 390 318 291 379Z"/>
+    <path fill="#995224" d="M277 355L320 315 321 335 345 326 338 344 357 339 291 379Z"/>
+    <path d="M153 247Q126 286 118 333C102 418 182 408 217 405C309 414 346 394 315 325L279 241Z"/>
+    <ellipse cx="207" cy="344" rx="67" ry="53" fill="#ffe456" stroke="none"/>
+    <path d="M174 397Q145 352 106 369C79 384 118 420 165 413Q181 410 174 397ZM253 400C278 360 309 356 327 373C341 394 304 417 262 414Q248 412 253 400Z"/>
+    <path d="M106 382l13 5m-6-14 13 6m193 4-12 5m5-14-12 6" stroke-width="3"/>
+    <path d="M141 306Q166 367 197 348L200 343 205 341 208 335Q228 334 180 277M273 302Q352 286 353 216L347 214 347 207 339 207 335 201 328 205 323 202Q313 202 302 226L267 248"/>
+    <g transform="rotate(-9 201 197)">
+      <path d="M112 170C51 135 40 58 48 22Q110 50 151 141M244 137Q315 65 402 86Q365 144 285 170"/>
+      <path fill="#302620" d="M48 22Q75 34 99 62L56 88Q44 50 48 22ZM402 86Q383 116 350 135L330 89Q369 78 402 86Z"/>
+      <path d="M100 187C103 82 282 79 296 188C327 245 284 282 202 283C115 285 70 248 100 187Z"/>
+      <g fill="#31201d" stroke="none">
+        <ellipse cx="145" cy="191" rx="15" ry="18"/><ellipse cx="253" cy="191" rx="15" ry="18"/>
+        <circle fill="white" cx="150" cy="184" r="6"/><circle fill="white" cx="258" cy="184" r="6"/>
+        <path d="M192 202Q199 198 206 202L199 208Z"/>
+        <circle fill="#fa4330" cx="119" cy="229" r="19"/><circle fill="#fa4330" cx="278" cy="229" r="19"/>
+      </g>
+      <path fill="#932e2e" stroke-width="3" d="M178 220Q198 281 221 220Q209 224 199 215Q189 224 178 220Z"/>
+      <path fill="#ff8380" stroke="none" d="M187 236Q199 228 211 236Q199 260 187 236"/>
+      <path fill="none" stroke-width="3.5" d="M169 217Q184 226 199 215Q213 226 229 217"/>
+    </g>
+  </g>
+</svg>

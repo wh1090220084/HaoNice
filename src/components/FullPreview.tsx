@@ -1,3 +1,4 @@
+import {backgroundStyle} from "../lib/background";
 import React, {useEffect} from "react";
 import {createPortal} from "react-dom";
 import type {CSSProperties} from "react";
@@ -28,6 +29,7 @@ export const FullPreview: React.FC<FullPreviewProps> = ({doc, settings, rendered
   }, [onClose]);
 
   const style = {
+    ...backgroundStyle(doc.themeId,settings.backgrounds?.[doc.themeId]),
     "--nice-font-size": `${settings.fontSize}px`,
     "--nice-line-height": settings.lineHeight,
   } as CSSProperties;

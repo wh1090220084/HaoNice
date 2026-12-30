@@ -842,6 +842,130 @@
     font-weight: 700;
   }
 
+  /* 紫龙 */
+  .nice-content[data-theme="dragon-shiryu"] {
+    --nice-primary: #087363;
+    --nice-text: #173d38;
+    --nice-heading: #094e46;
+    --nice-strong: #006255;
+    --nice-soft: #e5f6ee;
+    --nice-bg: #f4fcf8;
+    --nice-border: #b9dcd1;
+    --nice-muted: #476a61;
+    --nice-quote-bg: #e5f6ee;
+    --nice-quote-text: #245247;
+    --nice-quote-border: #087363;
+    --nice-th-bg: #06493f;
+    --nice-th-color: #ffffff;
+    --nice-td-border: #bcded3;
+    --nice-tr-even: #edf9f3;
+    --nice-code-fg: #006255;
+    --nice-code-bg: #def3e9;
+    --nice-toc-bg: #eaf7ef;
+    --nice-link: #006354;
+    --nice-img-radius: 12px;
+    background-color: #f4fcf8;
+  }
+  .nice-content[data-theme="dragon-shiryu"] h1 {
+    display: table;
+    max-width: 100%;
+    padding: .32em 1em;
+    background: #06493f;
+    color: #ffe7aa;
+    border: 2px solid #caa04b;
+    border-radius: 20px 3px;
+    box-shadow: 3px 4px 0 #afd9c9;
+    font-size: 1.46em;
+    letter-spacing: .06em;
+    line-height: 1.45;
+  }
+  .nice-content[data-theme="dragon-shiryu"] h2 {
+    display: table;
+    max-width: 100%;
+    padding: .22em 1.1em .22em .6em;
+    background: linear-gradient(105deg, #c8efde, #eaf8ef);
+    border-left: 5px solid #087363;
+    border-bottom: 2px solid #caa04b;
+    border-radius: 0 18px 0 0;
+    color: #06493f;
+    font-size: 1.24em;
+  }
+  .nice-content[data-theme="dragon-shiryu"] h3 { color: #086654; }
+  .nice-content[data-theme="dragon-shiryu"] blockquote {
+    border-left: 4px solid #c09840;
+    border-radius: 0 12px 0 12px;
+    background: rgba(222, 244, 234, .82);
+  }
+  .nice-content[data-theme="dragon-shiryu"] .code-block,
+  .nice-content[data-theme="dragon-shiryu"] .md-toc {
+    border: 1px solid #9acdbb;
+    border-top: 3px solid #087363;
+    border-radius: 12px 2px;
+  }
+  .nice-content[data-theme="dragon-shiryu"] li::marker { color: #087363; }
+
+  /* 朱迪警官 */
+  .nice-content[data-theme="judy-hopps"] {
+    --nice-primary: #2365a4;
+    --nice-text: #1a304c;
+    --nice-heading: #1f2c5e;
+    --nice-strong: #154d94;
+    --nice-soft: #eef5ff;
+    --nice-bg: #f5faff;
+    --nice-border: #cfe0fb;
+    --nice-muted: #526787;
+    --nice-quote-bg: #eef5ff;
+    --nice-quote-text: #33446b;
+    --nice-quote-border: #2365a4;
+    --nice-th-bg: #183862;
+    --nice-th-color: #ffffff;
+    --nice-td-border: #c9d8f2;
+    --nice-tr-even: #f4f8ff;
+    --nice-code-fg: #154d94;
+    --nice-code-bg: #e8f1ff;
+    --nice-toc-bg: #f2f7ff;
+    --nice-link: #1859a5;
+    --nice-img-radius: 12px;
+    background-color: #f5faff;
+  }
+  .nice-content[data-theme="judy-hopps"] h1 {
+    display: table;
+    max-width: 100%;
+    padding: .35em .85em;
+    background: #163763;
+    color: #fff7da;
+    border: 2px solid #edbb55;
+    border-radius: 6px 6px 18px 18px;
+    box-shadow: 0 3px 0 #163763;
+    letter-spacing: .035em;
+    font-size: 1.45em;
+    line-height: 1.45;
+  }
+  .nice-content[data-theme="judy-hopps"] h2 {
+    display: table;
+    max-width: 100%;
+    padding: .2em .85em .2em .6em;
+    border-left: 5px solid #296cb0;
+    border-bottom: 2px solid #e5af42;
+    background: #e0eeff;
+    border-radius: 0 12px 2px 0;
+    color: #163763;
+    font-size: 1.22em;
+  }
+  .nice-content[data-theme="judy-hopps"] h3 { color: #51448c; }
+  .nice-content[data-theme="judy-hopps"] blockquote {
+    border-left: 4px solid #e8a836;
+    border-radius: 0 10px 10px 0;
+    background: rgba(231, 242, 255, .83);
+  }
+  .nice-content[data-theme="judy-hopps"] .code-block,
+  .nice-content[data-theme="judy-hopps"] .md-toc {
+    border: 1px solid #abc9ea;
+    border-top: 3px solid #295785;
+    border-radius: 10px;
+  }
+  .nice-content[data-theme="judy-hopps"] li::marker { color: #2365a4; }
+
   /* =========================================================
      主题：鲸娘（本地定制 · 深海蓝白）
      ========================================================= */
@@ -867,10 +991,6 @@
     --nice-link: #2f6fd0;
     --nice-img-radius: 12px;
     background-color: #f8fbff;
-    background-image: url("./whale-girl.webp?inline");
-    background-repeat: repeat-y;
-    background-position: center top;
-    background-size: min(84%, 300px) auto;
   }
   .nice-content[data-theme="whale-girl"] h1 {
     display: table;
@@ -959,13 +1079,13 @@
      ========================================================= */
   .nice-content[data-theme="saint-seiya"] {
     --nice-primary: #f2c14e;
-    --nice-text: #e9e2cf;
+    --nice-text: #f3f6ff;
     --nice-heading: #ffd76a;
     --nice-strong: #ffd15c;
     --nice-soft: rgba(255, 207, 74, 0.08);
     --nice-bg: #0b1230;
     --nice-border: rgba(255, 207, 74, 0.26);
-    --nice-muted: #aaa68f;
+    --nice-muted: #c6d4ee;
     --nice-quote-bg: rgba(255, 207, 74, 0.08);
     --nice-quote-text: #fff2ce;
     --nice-quote-border: #f2c14e;
@@ -979,9 +1099,6 @@
     --nice-link: #ffd76a;
     --nice-img-radius: 8px;
     background-color: #0b1230;
-    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22300%22%20viewBox%3D%220%200%20300%20300%22%3E%20%3Cdefs%3E%20%3Cg%20id%3D%22s%22%3E%20%3Cpath%20d%3D%22M0%2C-12%20C1.8%2C-4%204%2C-1.8%2012%2C0%20C4%2C1.8%201.8%2C4%200%2C12%20C-1.8%2C4%20-4%2C1.8%20-12%2C0%20C-4%2C-1.8%20-1.8%2C-4%200%2C-12%20Z%22%20fill%3D%22%23ffd66b%22%2F%3E%20%3C%2Fg%3E%20%3Cg%20id%3D%22d%22%3E%20%3Cpath%20d%3D%22M0%2C-7%20C1%2C-2.5%202.5%2C-1%207%2C0%20C2.5%2C1%201%2C2.5%200%2C7%20C-1%2C2.5%20-2.5%2C1%20-7%2C0%20C-2.5%2C-1%20-1%2C-2.5%200%2C-7%20Z%22%20fill%3D%22%23cfe0ff%22%2F%3E%20%3C%2Fg%3E%20%3C%2Fdefs%3E%20%3Cg%20opacity%3D%220.23%22%3E%20%3Cpath%20d%3D%22M34%2C76%20L74%2C56%20L112%2C88%20L98%2C130%20L52%2C142%20Z%22%20fill%3D%22none%22%20stroke%3D%22%237fb2ff%22%20stroke-width%3D%221.2%22%20stroke-dasharray%3D%223%204%22%20opacity%3D%220.58%22%2F%3E%20%3Cpath%20d%3D%22M198%2C114%20C216%2C88%20242%2C70%20278%2C64%20C254%2C78%20234%2C94%20218%2C116%20C240%2C104%20262%2C102%20282%2C108%20C256%2C114%20232%2C126%20212%2C144%20C228%2C138%20244%2C138%20260%2C144%20C234%2C152%20214%2C166%20200%2C182%22%20fill%3D%22none%22%20stroke%3D%22%23ffd66b%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.62%22%2F%3E%20%3Cpath%20d%3D%22M198%2C114%20C184%2C98%20166%2C90%20146%2C90%22%20fill%3D%22none%22%20stroke%3D%22%23ffd66b%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.45%22%2F%3E%20%3Cpath%20d%3D%22M22%2C38%20L58%2C24%20M16%2C50%20L44%2C40%20M40%2C24%20L62%2C16%22%20fill%3D%22none%22%20stroke%3D%22%23cfe0ff%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.5%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(34%2076)%20scale(0.65)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(74%2056)%20scale(0.9)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(112%2088)%20scale(0.55)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(98%20130)%20scale(0.65)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(52%20142)%20scale(0.5)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(198%20114)%20scale(1.05)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(278%2064)%20scale(0.6)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(260%20144)%20scale(0.55)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(232%20208)%20scale(0.95)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(266%20250)%20scale(0.6)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(196%20268)%20scale(0.7)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(38%20228)%20scale(0.8)%22%2F%3E%20%3Cuse%20href%3D%22%23d%22%20transform%3D%22translate(152%20196)%20scale(1.0)%22%2F%3E%20%3Cuse%20href%3D%22%23d%22%20transform%3D%22translate(252%2034)%20scale(1.1)%22%2F%3E%20%3Cuse%20href%3D%22%23d%22%20transform%3D%22translate(14%20160)%20scale(0.8)%22%2F%3E%20%3Cuse%20href%3D%22%23d%22%20transform%3D%22translate(88%20276)%20scale(0.9)%22%2F%3E%20%3Cuse%20href%3D%22%23d%22%20transform%3D%22translate(126%20162)%20scale(0.7)%22%2F%3E%20%3Ccircle%20cx%3D%2220%22%20cy%3D%2268%22%20r%3D%221.5%22%20fill%3D%22%23ffe7a8%22%2F%3E%20%3Ccircle%20cx%3D%22270%22%20cy%3D%22120%22%20r%3D%221.8%22%20fill%3D%22%23cfe0ff%22%2F%3E%20%3Ccircle%20cx%3D%22154%22%20cy%3D%22170%22%20r%3D%221.4%22%20fill%3D%22%23ffe7a8%22%2F%3E%20%3Ccircle%20cx%3D%22240%22%20cy%3D%22184%22%20r%3D%221.2%22%20fill%3D%22%23ffe7a8%22%2F%3E%20%3Ccircle%20cx%3D%22134%22%20cy%3D%22232%22%20r%3D%221.5%22%20fill%3D%22%23cfe0ff%22%2F%3E%20%3Ccircle%20cx%3D%2212%22%20cy%3D%22252%22%20r%3D%221.4%22%20fill%3D%22%23ffe7a8%22%2F%3E%20%3Ccircle%20cx%3D%22118%22%20cy%3D%2218%22%20r%3D%221.3%22%20fill%3D%22%23cfe0ff%22%2F%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E");
-    background-repeat: repeat;
-    background-size: 300px 300px;
   }
   .nice-content[data-theme="saint-seiya"] h1 {
     display: table;
@@ -1090,9 +1207,6 @@
     --nice-link: #c43c2d;
     --nice-img-radius: 10px;
     background-color: #fffdf5;
-    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22300%22%20viewBox%3D%220%200%20300%20300%22%3E%20%3Cdefs%3E%20%3Cg%20id%3D%22f%22%3E%20%3Cpath%20d%3D%22M-28%2C-16%20C-38%2C-34%20-46%2C-52%20-44%2C-64%20C-42%2C-70%20-34%2C-66%20-28%2C-56%20C-20%2C-43%20-14%2C-30%20-10%2C-20%20Z%22%20fill%3D%22%23ffe066%22%20stroke%3D%22%23d9b23a%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3Cpath%20d%3D%22M-44%2C-64%20C-42%2C-70%20-34%2C-66%20-28%2C-56%20C-25%2C-50%20-22%2C-45%20-20%2C-40%20C-28%2C-42%20-38%2C-52%20-44%2C-64%20Z%22%20fill%3D%22%234a3d28%22%2F%3E%20%3Cpath%20d%3D%22M28%2C-16%20C38%2C-34%2046%2C-52%2044%2C-64%20C42%2C-70%2034%2C-66%2028%2C-56%20C20%2C-43%2014%2C-30%2010%2C-20%20Z%22%20fill%3D%22%23ffe066%22%20stroke%3D%22%23d9b23a%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3Cpath%20d%3D%22M44%2C-64%20C42%2C-70%2034%2C-66%2028%2C-56%20C25%2C-50%2022%2C-45%2020%2C-40%20C28%2C-42%2038%2C-52%2044%2C-64%20Z%22%20fill%3D%22%234a3d28%22%2F%3E%20%3Cellipse%20cx%3D%220%22%20cy%3D%220%22%20rx%3D%2235%22%20ry%3D%2229%22%20fill%3D%22%23ffe270%22%20stroke%3D%22%23d9b23a%22%20stroke-width%3D%222.2%22%2F%3E%20%3Ccircle%20cx%3D%22-14%22%20cy%3D%22-4%22%20r%3D%224.4%22%20fill%3D%22%234a3d28%22%2F%3E%20%3Ccircle%20cx%3D%22-15.4%22%20cy%3D%22-5.6%22%20r%3D%221.4%22%20fill%3D%22%23fffdf5%22%2F%3E%20%3Ccircle%20cx%3D%2214%22%20cy%3D%22-4%22%20r%3D%224.4%22%20fill%3D%22%234a3d28%22%2F%3E%20%3Ccircle%20cx%3D%2212.6%22%20cy%3D%22-5.6%22%20r%3D%221.4%22%20fill%3D%22%23fffdf5%22%2F%3E%20%3Ccircle%20cx%3D%22-22%22%20cy%3D%229%22%20r%3D%227.2%22%20fill%3D%22%23ff8f80%22%2F%3E%20%3Ccircle%20cx%3D%2222%22%20cy%3D%229%22%20r%3D%227.2%22%20fill%3D%22%23ff8f80%22%2F%3E%20%3Cellipse%20cx%3D%220%22%20cy%3D%224%22%20rx%3D%221.8%22%20ry%3D%221.3%22%20fill%3D%22%238a6a3a%22%2F%3E%20%3Cpath%20d%3D%22M0%2C5.5%20C-2%2C9%20-6%2C9.5%20-8%2C7%20M0%2C5.5%20C2%2C9%206%2C9.5%208%2C7%22%20fill%3D%22none%22%20stroke%3D%22%238a6a3a%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%2F%3E%20%3C%2Fg%3E%20%3Cg%20id%3D%22b%22%3E%20%3Cpath%20d%3D%22M4%2C-34%20L-18%2C-2%20L-4%2C-2%20L-14%2C34%20L20%2C-8%20L5%2C-8%20Z%22%20fill%3D%22%23ffe066%22%20stroke%3D%22%23d9b23a%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3C%2Fg%3E%20%3Cg%20id%3D%22s%22%3E%20%3Cpath%20d%3D%22M0%2C-10%20C1.5%2C-3%203%2C-1.5%2010%2C0%20C3%2C1.5%201.5%2C3%200%2C10%20C-1.5%2C3%20-3%2C1.5%20-10%2C0%20C-3%2C-1.5%20-1.5%2C-3%200%2C-10%20Z%22%20fill%3D%22%23f2c94c%22%2F%3E%20%3C%2Fg%3E%20%3C%2Fdefs%3E%20%3Cg%20opacity%3D%220.19%22%3E%20%3Cuse%20href%3D%22%23f%22%20transform%3D%22translate(76%2086)%20rotate(-12)%20scale(0.92)%22%2F%3E%20%3Cuse%20href%3D%22%23b%22%20transform%3D%22translate(212%2062)%20rotate(18)%20scale(0.72)%22%2F%3E%20%3Cuse%20href%3D%22%23f%22%20transform%3D%22translate(226%20224)%20rotate(12)%20scale(0.78)%22%2F%3E%20%3Cuse%20href%3D%22%23b%22%20transform%3D%22translate(62%20226)%20rotate(-16)%20scale(0.66)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(156%20152)%20scale(0.95)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(20%20164)%20scale(0.55)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(284%20156)%20scale(0.6)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(152%2018)%20scale(0.55)%22%2F%3E%20%3Cuse%20href%3D%22%23s%22%20transform%3D%22translate(150%20286)%20scale(0.6)%22%2F%3E%20%3Ccircle%20cx%3D%22182%22%20cy%3D%22112%22%20r%3D%222.2%22%20fill%3D%22%23f2c94c%22%2F%3E%20%3Ccircle%20cx%3D%2240%22%20cy%3D%2242%22%20r%3D%222.4%22%20fill%3D%22%23f2c94c%22%2F%3E%20%3Ccircle%20cx%3D%22272%22%20cy%3D%22272%22%20r%3D%222.4%22%20fill%3D%22%23f2c94c%22%2F%3E%20%3Ccircle%20cx%3D%22110%22%20cy%3D%22264%22%20r%3D%222%22%20fill%3D%22%23f2c94c%22%2F%3E%20%3C%2Fg%3E%20%3C%2Fsvg%3E");
-    background-repeat: repeat;
-    background-size: 300px 300px;
   }
   .nice-content[data-theme="pikachu"] h1 {
     display: table;

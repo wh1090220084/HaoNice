@@ -21,7 +21,12 @@ function scan(dir){
 }
 scan(source);
 if(!files.includes("HaoNice.exe")||!files.includes("resources\\app.asar"))throw Error("Build desktop first");
-const manifest=files.map(f=>'Delete "$INSTDIR\\'+f+'"').concat(dirs.map(f=>'RMDir "$INSTDIR\\'+f+'"'));
+const calls=(list,op)=>list.map(f=>'StrCpy $1 "$INSTDIR\\'+f+'"\r\nCall un.'+op);
+const manifest=[
+  ...calls([...files,"Uninstall.exe"],"CheckFile"),
+  ...calls(files,"RemoveFile"),
+  ...dirs.map(f=>'RMDir "$INSTDIR\\'+f+'"')
+];
 fs.writeFileSync(path.join(out,"setup-uninstall.nsh"),manifest.join("\r\n")+"\r\n");
 const compiler=process.env.MAKENSIS||path.join(out,"nsis","Bin","makensis.exe");
 const flags=["/V2","/INPUTCHARSET","UTF8","/DVERSION="+version];

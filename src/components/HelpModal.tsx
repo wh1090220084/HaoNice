@@ -228,7 +228,7 @@ export const HelpModal: React.FC<HelpModalProps> = ({initialTab = "guide", canIn
             <BrandMark size={52} />
             <div>
               <div className="about-name">浩Nice 本地版</div>
-              <div className="about-version">Version 2.0.1 · 让 Markdown 排版变 Nice</div>
+              <div className="about-version">Version 2.1.0 · 让 Markdown 排版变 Nice</div>
             </div>
           </div>
           <p className="about-desc">

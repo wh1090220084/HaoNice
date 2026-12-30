@@ -1,3 +1,5 @@
+import {BackgroundModal} from "./components/BackgroundModal";
+import {backgroundStyle} from "./lib/background";
 import React, {useCallback, useEffect, useMemo, useRef, useState} from "react";
 import type {EditorView} from "@codemirror/view";
 import {Loader2, Minimize2, PenLine, Eye} from "lucide-react";
@@ -59,6 +61,7 @@ import {
 
 type ModalState =
   | {type: "theme"}
+  | {type: "background"}
   | {type: "style"}
   | {type: "settings"}
   | {type: "history"}
@@ -662,7 +665,11 @@ export default function App() {
       lineHeight: st.lineHeight,
       wechatSafe,
       mathImages: st.mathImages,
+      background: st.backgrounds?.[doc.themeId],
       whaleBgUrl: st.whaleBgUrl,
+      seiyaBgUrl: st.seiyaBgUrl,
+      judyBgUrl: st.judyBgUrl,
+      shiryuBgUrl: st.shiryuBgUrl,
       pikachuBgUrl: st.pikachuBgUrl || "",
     });
   }, []);
@@ -772,6 +779,7 @@ export default function App() {
     const node = document.createElement("div");
     node.className = "nice-content mn-png-export";
     node.dataset.theme = doc.themeId;
+    Object.assign(node.style,backgroundStyle(doc.themeId,st.backgrounds?.[doc.themeId]));
     node.dataset.codeTheme = st.codeTheme;
     node.style.setProperty("--nice-font-size", `${st.fontSize}px`);
     node.style.setProperty("--nice-line-height", String(st.lineHeight));
@@ -1156,6 +1164,7 @@ export default function App() {
     runFormat,
     pickImage,
     openTheme: () => setModal({type: "theme"}),
+    openBackground: () => setModal({type: "background"}),
     openStyle: () => setModal({type: "style"}),
     openSettings: () => setModal({type: "settings"}),
     openHistory: () => setModal({type: "history"}),
@@ -1358,11 +1367,15 @@ export default function App() {
       {modal?.type === "theme" && (
         <ThemeModal
           currentThemeId={activeDoc.themeId}
+          backgrounds={settings.backgrounds}
           favoriteThemes={settings.favoriteThemes}
           onApply={handleApplyTheme}
           onToggleFavorite={handleToggleFavoriteTheme}
           onClose={() => setModal(null)}
         />
+      )}
+      {modal?.type === "background" && (
+        <BackgroundModal doc={activeDoc} settings={settings} save={updateSettings} close={() => setModal(null)}/>
       )}
       {modal?.type === "style" && (
         <StyleModal
